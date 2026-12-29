@@ -4,11 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
-  Award,
   ChevronDown,
   ChevronRight,
   Compass,
-  Gauge,
   Headphones,
   LogOut,
   Moon,
@@ -105,14 +103,30 @@ export function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
               aria-label="Menu da conta"
               onClick={() => setProfileOpen((v) => !v)}
             >
-              {state.profile.initials}
+              {state.profile.avatarUrl ? (
+                <img
+                  src={state.profile.avatarUrl}
+                  alt={state.profile.name}
+                  className={styles.avatarImg}
+                />
+              ) : (
+                state.profile.initials
+              )}
             </button>
 
             {profileOpen && (
               <div className={styles.popover} role="menu">
                 <div className={styles.profileHead}>
                   <span className={styles.profileAvatar}>
-                    {state.profile.initials}
+                    {state.profile.avatarUrl ? (
+                      <img
+                        src={state.profile.avatarUrl}
+                        alt={state.profile.name}
+                        className={styles.avatarImg}
+                      />
+                    ) : (
+                      state.profile.initials
+                    )}
                   </span>
                   <div>
                     <div className={styles.profileName}>{state.profile.name}</div>
@@ -127,24 +141,7 @@ export function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
                   <Link href="/conta" className={styles.menuItem}>
                     <span className={styles.menuLeft}>
                       <User size={16} />
-                      <span>Minha conta & Branding A/B</span>
-                    </span>
-                  </Link>
-                  <Link href="/conta/uso" className={styles.menuItem}>
-                    <span className={styles.menuLeft}>
-                      <Gauge size={16} />
-                      <span>
-                        Uso do plano
-                        <span className={styles.menuSub}>
-                          Franquias mensais e check-ins
-                        </span>
-                      </span>
-                    </span>
-                  </Link>
-                  <Link href="/conquistas" className={styles.menuItem}>
-                    <span className={styles.menuLeft}>
-                      <Award size={16} />
-                      <span>Conquistas e certificado</span>
+                      <span>Meu perfil</span>
                     </span>
                   </Link>
                   <Link href="/suporte" className={styles.menuItem}>

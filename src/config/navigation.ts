@@ -23,11 +23,62 @@ export const NAV_PHASES: NavPhase[] = [
     subItems: [],
   },
   {
+    id: "caixa-rapido",
+    label: "Caixa Rápido",
+    href: "/caixa-rapido/aula/cr-0",
+    directHref: "/caixa-rapido/aula/cr-0",
+    phaseNumber: 1,
+    subItems: [
+      {
+        label: "0 · Comece aqui",
+        href: "/caixa-rapido/aula/cr-0",
+        description: "Orientação inicial e visão geral das aulas do Caixa Rápido",
+        keywords: ["caixa rapido", "comece aqui", "inicio", "aula 0"],
+      },
+      {
+        label: "1 · Produto e oferta",
+        href: "/caixa-rapido/aula/cr-1",
+        description: "Fábrica de receita, Operação com IA, Modelo de gestão",
+        keywords: ["produto", "oferta", "fabrica de receita", "operacao com ia", "gestao", "aula 1"],
+      },
+      {
+        label: "2 · Como funciona a IA",
+        href: "/caixa-rapido/aula/cr-2",
+        description: "Como funciona a inteligência artificial",
+        keywords: ["inteligencia artificial", "como funciona", "ia", "aula 2"],
+      },
+      {
+        label: "3 · Contexto da IA",
+        href: "/caixa-rapido/aula/cr-3",
+        description: "Como estruturar o contexto certo para a IA operar com precisão",
+        keywords: ["contexto", "ia", "prompt", "aula 3"],
+      },
+      {
+        label: "4 · Tráfego com IA",
+        href: "/caixa-rapido/aula/cr-4",
+        description: "Como subir campanhas com IA e como achar os criativos campeões",
+        keywords: ["trafego", "campanhas", "criativos", "campeoes", "anuncios", "aula 4"],
+      },
+      {
+        label: "5 · Atendimento com IA",
+        href: "/caixa-rapido/aula/cr-5",
+        description: "Coloca a IA para fazer o atendimento dos leads e vender",
+        keywords: ["atendimento", "leads", "vender", "vendas", "whatsapp", "aula 5"],
+      },
+      {
+        label: "6 · Produto",
+        href: "/caixa-rapido/aula/cr-6",
+        description: "O que é o produto, margem, como calcular o lucro",
+        keywords: ["produto", "margem", "lucro", "calculo", "precificacao", "aula 6"],
+      },
+    ],
+  },
+  {
     id: "trilha",
     label: "Trilha",
     href: "/trilha/inicio",
     directHref: "/trilha/modulos",
-    phaseNumber: 1,
+    phaseNumber: 2,
     subItems: [
       {
         label: "Início",
@@ -54,7 +105,7 @@ export const NAV_PHASES: NavPhase[] = [
     label: "Agentes",
     href: "/agentes/inicio",
     directHref: "/agentes",
-    phaseNumber: 2,
+    phaseNumber: 3,
     subItems: [
       {
         label: "Início",
@@ -73,57 +124,6 @@ export const NAV_PHASES: NavPhase[] = [
         href: "/agentes/estudio",
         description: "Adapte um dos 3 agentes para um negócio real da sua Lista dos 20",
         keywords: ["estudio", "builder", "adaptar", "plano", "prompts"],
-      },
-    ],
-  },
-  {
-    id: "caixa-rapido",
-    label: "Caixa Rápido",
-    href: "/caixa-rapido",
-    directHref: "/caixa-rapido",
-    phaseNumber: 3,
-    subItems: [
-      {
-        label: "Início",
-        href: "/caixa-rapido",
-        description: "Visão geral e todas as 6 aulas da trilha Caixa Rápido",
-        keywords: ["caixa rapido", "inicio", "aulas", "visao geral"],
-      },
-      {
-        label: "0 · Produto e oferta",
-        href: "/caixa-rapido/aula/cr-0",
-        description: "Fábrica de receita, Operação com IA, Modelo de gestão",
-        keywords: ["produto", "oferta", "fabrica de receita", "operacao com ia", "gestao", "aula 0"],
-      },
-      {
-        label: "1 · Como funciona a IA",
-        href: "/caixa-rapido/aula/cr-1",
-        description: "Como funciona a inteligência artificial (Kayo)",
-        keywords: ["inteligencia artificial", "kayo", "como funciona", "ia", "aula 1"],
-      },
-      {
-        label: "2 · Contexto da IA",
-        href: "/caixa-rapido/aula/cr-2",
-        description: "Como estruturar o contexto certo para a IA operar com precisão",
-        keywords: ["contexto", "ia", "prompt", "aula 2"],
-      },
-      {
-        label: "3 · Tráfego com IA",
-        href: "/caixa-rapido/aula/cr-3",
-        description: "Como subir campanhas com IA e como achar os criativos campeões",
-        keywords: ["trafego", "campanhas", "criativos", "campeoes", "anuncios", "aula 3"],
-      },
-      {
-        label: "4 · Atendimento com IA",
-        href: "/caixa-rapido/aula/cr-4",
-        description: "Coloca a IA para fazer o atendimento dos leads e vender",
-        keywords: ["atendimento", "leads", "vender", "vendas", "whatsapp", "aula 4"],
-      },
-      {
-        label: "5 · Produto",
-        href: "/caixa-rapido/aula/cr-5",
-        description: "O que é o produto, margem, como calcular o lucro",
-        keywords: ["produto", "margem", "lucro", "calculo", "precificacao", "aula 5"],
       },
     ],
   },
@@ -162,13 +162,6 @@ export const ALL_SEARCHABLE_ROUTES: SearchableRoute[] = [
     keywords: ["mentor", "consultor", "ia", "chat", "ajuda", "duvida"],
   },
   {
-    label: "Conquistas e Certificado",
-    section: "Progresso",
-    href: "/conquistas",
-    description: "Marcos reais (1º agente, 20 negócios, 1º contrato) e curso livre",
-    keywords: ["certificados", "conquistas", "marcos", "diploma", "linkedin"],
-  },
-  {
     label: "Central de Ajuda",
     section: "Suporte",
     href: "/suporte",
@@ -176,18 +169,11 @@ export const ALL_SEARCHABLE_ROUTES: SearchableRoute[] = [
     keywords: ["ajuda", "suporte", "faq", "guias", "chamado", "lgpd", "whatsapp"],
   },
   {
-    label: "Minha Conta & Branding A/B",
+    label: "Meu Perfil",
     section: "Conta",
     href: "/conta",
-    description: "Perfil, fuso horário, visual da proposta e teste A/B de nome da marca",
-    keywords: ["conta", "perfil", "fuso", "cores", "marca", "logo", "google agenda"],
-  },
-  {
-    label: "Uso do Plano e Limites",
-    section: "Conta",
-    href: "/conta/uso",
-    description: "Franquias mensais de propostas, reuniões, adaptador e check-ins",
-    keywords: ["uso", "plano", "limites", "franquias", "cotas"],
+    description: "Foto de perfil, dados pessoais e fuso horário",
+    keywords: ["conta", "perfil", "foto", "avatar", "fuso", "dados"],
   },
   {
     label: "Privacidade, LGPD e Cookies",
@@ -230,10 +216,8 @@ export function getBreadcrumbs(pathname: string): { label: string; href?: string
   }
 
   if (pathname === "/mentor") return [{ label: "Painel", href: "/inicio" }, { label: "Mentor IA" }];
-  if (pathname === "/conquistas") return [{ label: "Painel", href: "/inicio" }, { label: "Conquistas" }];
   if (pathname === "/suporte") return [{ label: "Painel", href: "/inicio" }, { label: "Central de Ajuda" }];
   if (pathname === "/conta") return [{ label: "Painel", href: "/inicio" }, { label: "Minha Conta" }];
-  if (pathname === "/conta/uso") return [{ label: "Minha Conta", href: "/conta" }, { label: "Uso do Plano" }];
   if (pathname === "/conta/privacidade") return [{ label: "Minha Conta", href: "/conta" }, { label: "Privacidade e LGPD" }];
 
   return [{ label: "Painel", href: "/inicio" }];

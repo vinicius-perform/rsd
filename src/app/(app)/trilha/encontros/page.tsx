@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   Calendar,
@@ -48,9 +47,9 @@ export default function EncontrosPage() {
           </p>
         </div>
 
-        <Link href="/conta/uso" className="rsd-badge rsd-badge-brand">
+        <span className="rsd-badge rsd-badge-brand">
           Restam {state.quotas.mentorshipCheckinsRemaining} check-ins ({state.quotas.mentorshipCheckinsRollover} guardados)
-        </Link>
+        </span>
       </header>
 
       <div className={styles.controls}>

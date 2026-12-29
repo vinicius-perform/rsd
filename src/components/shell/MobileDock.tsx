@@ -35,6 +35,13 @@ export function MobileDock() {
             <span>Painel</span>
           </Link>
           <Link
+            href="/caixa-rapido/aula/cr-0"
+            className={`${styles.item} ${active === "caixa-rapido" ? styles.active : ""}`}
+          >
+            <Zap size={18} />
+            <span>Caixa Rápido</span>
+          </Link>
+          <Link
             href="/trilha/modulos"
             className={`${styles.item} ${active === "trilha" ? styles.active : ""}`}
           >
@@ -47,13 +54,6 @@ export function MobileDock() {
           >
             <Bot size={18} />
             <span>Agentes</span>
-          </Link>
-          <Link
-            href="/caixa-rapido"
-            className={`${styles.item} ${active === "caixa-rapido" ? styles.active : ""}`}
-          >
-            <Zap size={18} />
-            <span>Caixa Rápido</span>
           </Link>
           <button
             type="button"
@@ -102,7 +102,6 @@ export function MobileDock() {
               <div className={styles.drawerGroupTitle}>Conta e Apoio</div>
               <div className={styles.drawerGrid}>
                 <Link href="/mentor" className={styles.drawerLink}>Mentor IA</Link>
-                <Link href="/conquistas" className={styles.drawerLink}>Conquistas</Link>
                 <Link href="/suporte" className={styles.drawerLink}>Ajuda</Link>
                 <Link href="/conta" className={styles.drawerLink}>Minha conta</Link>
               </div>

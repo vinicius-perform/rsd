@@ -292,13 +292,38 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
   {
     id: "cr-0",
     number: 0,
+    title: "Comece aqui",
+    shortTitle: "0 · Comece aqui",
+    subtitle: "Orientação inicial e visão geral de como aproveitar o Caixa Rápido na ordem certa.",
+    duration: "08:00",
+    summary:
+      "Bem-vindo ao Caixa Rápido. Veja como a sequência foi estruturada para levar você do produto e oferta até a operação com IA, tráfego, atendimento de leads e cálculo real de lucro.",
+    videoPreviewLabel: "Aula 0 · Comece aqui",
+    topics: [
+      "Visão geral da jornada do Caixa Rápido",
+      "Como aplicar cada aula na sequência certa",
+      "O que preparar antes de avançar para Produto e oferta",
+    ],
+    materials: [
+      {
+        id: "mat-cr-0",
+        name: "Guia Inicial — Mapa do Caixa Rápido",
+        type: "PDF",
+        size: "240 KB",
+        summary: "Checklist inicial para acompanhar todas as aulas do Caixa Rápido.",
+      },
+    ],
+  },
+  {
+    id: "cr-1",
+    number: 1,
     title: "Produto e oferta",
-    shortTitle: "0 · Produto e oferta",
+    shortTitle: "1 · Produto e oferta",
     subtitle: "Fábrica de receita, Operação com IA, Modelo de gestão.",
     duration: "18:00",
     summary:
       "Estruture a base do Caixa Rápido unindo fábrica de receita, operação com IA e modelo de gestão para transformar produto e oferta em resultado previsível.",
-    videoPreviewLabel: "Aula 0 · Produto e oferta",
+    videoPreviewLabel: "Aula 1 · Produto e oferta",
     topics: [
       "Fábrica de receita",
       "Operação com IA",
@@ -306,7 +331,7 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
     materials: [
       {
-        id: "mat-cr-0",
+        id: "mat-cr-1",
         name: "Mapa — Fábrica de Receita, Operação com IA e Modelo de Gestão",
         type: "PDF",
         size: "340 KB",
@@ -315,16 +340,15 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
   },
   {
-    id: "cr-1",
-    number: 1,
+    id: "cr-2",
+    number: 2,
     title: "Como funciona a inteligência artificial",
-    shortTitle: "1 · Como funciona a IA",
-    subtitle: "Entenda na prática como a inteligência artificial funciona — com Kayo.",
-    instructor: "Kayo",
+    shortTitle: "2 · Como funciona a IA",
+    subtitle: "Entenda na prática como a inteligência artificial funciona por dentro.",
     duration: "22:00",
     summary:
-      "Aula conduzida por Kayo explicando de forma clara e direta como a inteligência artificial funciona por dentro e como usá-la com segurança na sua operação.",
-    videoPreviewLabel: "Aula 1 · Como funciona a inteligência artificial (Kayo)",
+      "Entenda de forma clara e direta como a inteligência artificial funciona por dentro e como usá-la com segurança na sua operação.",
+    videoPreviewLabel: "Aula 2 · Como funciona a inteligência artificial",
     topics: [
       "Como os modelos de inteligência artificial funcionam na prática",
       "Como interpretar entradas, instruções e geração de respostas",
@@ -332,24 +356,24 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
     materials: [
       {
-        id: "mat-cr-1",
-        name: "Resumo Prático — Como Funciona a IA (Kayo)",
+        id: "mat-cr-2",
+        name: "Resumo Prático — Como Funciona a IA",
         type: "PDF",
         size: "290 KB",
-        summary: "Guia direto dos fundamentos apresentados por Kayo.",
+        summary: "Guia direto dos fundamentos práticos de inteligência artificial.",
       },
     ],
   },
   {
-    id: "cr-2",
-    number: 2,
+    id: "cr-3",
+    number: 3,
     title: "Contexto da IA",
-    shortTitle: "2 · Contexto da IA",
+    shortTitle: "3 · Contexto da IA",
     subtitle: "Como estruturar o contexto certo para a IA entregar respostas e ações precisas.",
     duration: "16:30",
     summary:
       "Aprenda a montar o contexto completo do seu negócio, produto, oferta e cliente para que a inteligência artificial opere com precisão e consistência.",
-    videoPreviewLabel: "Aula 2 · Contexto da IA",
+    videoPreviewLabel: "Aula 3 · Contexto da IA",
     topics: [
       "Por que o contexto define o nível de entrega da IA",
       "Como organizar informações de produto, oferta e público",
@@ -357,7 +381,7 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
     materials: [
       {
-        id: "mat-cr-2",
+        id: "mat-cr-3",
         name: "Template de Contexto da IA",
         type: "PDF",
         size: "260 KB",
@@ -366,22 +390,22 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
   },
   {
-    id: "cr-3",
-    number: 3,
+    id: "cr-4",
+    number: 4,
     title: "Tráfego com IA",
-    shortTitle: "3 · Tráfego com IA",
+    shortTitle: "4 · Tráfego com IA",
     subtitle: "Como subir campanhas com IA. Como achar os criativos campeões.",
     duration: "26:40",
     summary:
       "Use inteligência artificial para estruturar e subir campanhas de tráfego com agilidade e identificar os criativos campeões que trazem leads qualificados.",
-    videoPreviewLabel: "Aula 3 · Tráfego com IA",
+    videoPreviewLabel: "Aula 4 · Tráfego com IA",
     topics: [
       "Como subir campanhas com IA",
       "Como achar os criativos campeões",
     ],
     materials: [
       {
-        id: "mat-cr-3",
+        id: "mat-cr-4",
         name: "Checklist — Campanhas e Criativos Campeões com IA",
         type: "PDF",
         size: "380 KB",
@@ -390,15 +414,15 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
   },
   {
-    id: "cr-4",
-    number: 4,
+    id: "cr-5",
+    number: 5,
     title: "Atendimento com IA",
-    shortTitle: "4 · Atendimento com IA",
+    shortTitle: "5 · Atendimento com IA",
     subtitle: "Coloca a IA para fazer o atendimento dos leads e vender.",
     duration: "24:15",
     summary:
       "Coloque a inteligência artificial para assumir o atendimento dos leads, conduzir a conversa com agilidade e transformar interessados em vendas reais.",
-    videoPreviewLabel: "Aula 4 · Atendimento com IA",
+    videoPreviewLabel: "Aula 5 · Atendimento com IA",
     topics: [
       "Coloca a IA para fazer o atendimento dos leads e vender",
       "Estrutura de conversa orientada a conversão no atendimento",
@@ -406,7 +430,7 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
     materials: [
       {
-        id: "mat-cr-4",
+        id: "mat-cr-5",
         name: "Fluxo de Atendimento e Vendas com IA",
         type: "PDF",
         size: "350 KB",
@@ -415,15 +439,15 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
   },
   {
-    id: "cr-5",
-    number: 5,
+    id: "cr-6",
+    number: 6,
     title: "Produto",
-    shortTitle: "5 · Produto",
+    shortTitle: "6 · Produto",
     subtitle: "O que é o produto, margem, como calcular o lucro.",
     duration: "20:10",
     summary:
       "Entenda com clareza o que é o produto, como funciona a margem e o método exato para calcular o lucro líquido da sua operação.",
-    videoPreviewLabel: "Aula 5 · Produto",
+    videoPreviewLabel: "Aula 6 · Produto",
     topics: [
       "O que é o produto",
       "Margem",
@@ -431,7 +455,7 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
     ],
     materials: [
       {
-        id: "mat-cr-5",
+        id: "mat-cr-6",
         name: "Planilha de Margem e Cálculo de Lucro",
         type: "PDF",
         size: "310 KB",
@@ -834,6 +858,7 @@ export const INITIAL_PLATFORM_STATE: PlatformState = {
     name: "Lucas Mendes",
     firstName: "Lucas",
     initials: "LM",
+    avatarUrl: null,
     email: "lucas.mendes@email.com",
     planLabel: "Turma Piloto · Anual",
     timezone: "America/Sao_Paulo",
@@ -879,8 +904,8 @@ export const INITIAL_PLATFORM_STATE: PlatformState = {
     },
     {
       id: "dt-3",
-      title: "Assistir Aula 0 do Caixa Rápido: Produto e oferta",
-      durationMin: 18,
+      title: "Assistir Aula 0 do Caixa Rápido: Comece aqui",
+      durationMin: 8,
       category: "venda",
       href: "/caixa-rapido/aula/cr-0",
       completed: false,

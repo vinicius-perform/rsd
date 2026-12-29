@@ -45,18 +45,6 @@ export default function TrilhaInicioPage() {
           ctaLabel: "Ver Encontros",
           href: "/trilha/encontros",
         },
-        {
-          id: "conquistas",
-          chipLabel: "Conquistas",
-          title: "Marcos reais (e certificado de curso livre)",
-          description:
-            "Acompanhe seus marcos concretos: 1º agente funcionando, 20 negócios mapeados, 1ª proposta enviada e 1º contrato fechado.",
-          statLabel: "Foco no 1º contrato",
-          previewSummary:
-            "O certificado de curso livre é liberado conforme conclui as aulas — mas o marco principal é sua primeira venda.",
-          ctaLabel: "Ver Conquistas",
-          href: "/conquistas",
-        },
       ]}
       closingTitle="Pronto para ir direto à prática?"
       closingText="Você não precisa terminar todas as aulas para olhar os 3 agentes validados ou começar sua Lista dos 20 no bairro."

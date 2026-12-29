@@ -26,6 +26,7 @@ export interface UserProfile {
   name: string;
   firstName: string;
   initials: string;
+  avatarUrl?: string | null;
   email: string;
   planLabel: string;
   timezone: string;

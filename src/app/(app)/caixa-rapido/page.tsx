@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Bookmark,
   Check,
-  Clock,
   Search,
   Zap,
 } from "lucide-react";
@@ -121,7 +120,7 @@ export default function CaixaRapidoPage() {
         <div className={styles.cardHead}>
           <div>
             <span className="rsd-badge rsd-badge-neutral">
-              Sequência completa · Aulas 0 a 5
+              Sequência completa · Aulas 0 a {CAIXA_RAPIDO_LESSONS.length - 1}
             </span>
             <h2 className={styles.cardTitle}>Aulas do Caixa Rápido</h2>
             <p
@@ -194,9 +193,19 @@ export default function CaixaRapidoPage() {
                     </span>
 
                     <div style={{ minWidth: 0 }}>
+                      <div
+                        className="rsd-mono"
+                        style={{
+                          fontSize: "0.72rem",
+                          color: "var(--rsd-tinta-3)",
+                          marginBottom: 2,
+                        }}
+                      >
+                        Aula {lesson.number}
+                      </div>
                       <div className={styles.lessonTitleRow}>
                         <span className={styles.lessonTitle}>
-                          {lesson.number} — {lesson.title}
+                          {lesson.title}
                         </span>
                         {lesson.instructor && (
                           <span className={styles.instructorBadge}>
@@ -216,19 +225,6 @@ export default function CaixaRapidoPage() {
                   </Link>
 
                   <div className={styles.lessonRight}>
-                    <span
-                      className="rsd-mono"
-                      style={{
-                        fontSize: "var(--rsd-fs-micro)",
-                        color: "var(--rsd-tinta-3)",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 4,
-                      }}
-                    >
-                      <Clock size={12} /> {lesson.duration}
-                    </span>
-
                     <button
                       type="button"
                       className="rsd-btn rsd-btn-ghost rsd-btn-sm"

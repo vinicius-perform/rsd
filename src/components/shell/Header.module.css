@@ -104,8 +104,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   box-shadow: 0 0 0 2px var(--rsd-canvas), 0 0 0 3.5px var(--rsd-linha-forte);
   transition: transform var(--app-motion-touch) var(--rsd-ease-snap);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .avatarBtn:active {
@@ -145,6 +153,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
 }
 

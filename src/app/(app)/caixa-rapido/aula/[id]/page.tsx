@@ -102,15 +102,19 @@ export default function CaixaRapidoAulaPage() {
               </span>
 
               <div style={{ minWidth: 0 }}>
+                <div
+                  style={{
+                    fontSize: "0.7rem",
+                    opacity: 0.72,
+                    marginBottom: 2,
+                  }}
+                  className="rsd-mono"
+                >
+                  Aula {item.number}
+                </div>
                 <div>
                   {item.title}
                   {item.instructor ? ` (${item.instructor})` : ""}
-                </div>
-                <div
-                  style={{ fontSize: "0.7rem", opacity: 0.7 }}
-                  className="rsd-mono"
-                >
-                  Aula {item.number} · {item.duration}
                 </div>
               </div>
             </Link>
@@ -143,7 +147,6 @@ export default function CaixaRapidoAulaPage() {
               }}
             >
               <span>{lesson.videoPreviewLabel}</span>
-              <span className="rsd-mono">{lesson.duration}</span>
             </div>
 
             <button
@@ -182,13 +185,8 @@ export default function CaixaRapidoAulaPage() {
 
           <div className={styles.headRow}>
             <div>
-              <div className={styles.eyebrow}>
-                Caixa Rápido · Aula {lesson.number} de{" "}
-                {CAIXA_RAPIDO_LESSONS.length - 1} · {lesson.duration}
-                {lesson.instructor ? ` · ${lesson.instructor}` : ""}
-              </div>
               <h1 className={styles.title}>
-                {lesson.number} — {lesson.title}
+                {lesson.title}
                 {lesson.instructor ? ` (${lesson.instructor})` : ""}
               </h1>
               <p className={styles.subtitle}>{lesson.subtitle}</p>

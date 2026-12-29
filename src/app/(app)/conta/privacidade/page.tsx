@@ -20,7 +20,6 @@ export default function ContaPrivacidadePage() {
         </div>
         <nav style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Link href="/conta" className="rsd-btn rsd-btn-outline rsd-btn-sm">Perfil</Link>
-          <Link href="/conta/uso" className="rsd-btn rsd-btn-outline rsd-btn-sm">Uso do plano</Link>
           <Link href="/conta/privacidade" className="rsd-btn rsd-btn-primary rsd-btn-sm">Privacidade & LGPD</Link>
         </nav>
       </header>

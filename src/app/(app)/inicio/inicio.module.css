@@ -13,14 +13,8 @@
 
 .mosaic {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.92fr);
-  grid-template-areas:
-    "video boas"
-    "hoje1h termometro"
-    "curso passo"
-    "curso hoje";
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
 }
 
 .mosaic > * {
@@ -28,8 +22,7 @@
 }
 
 .videoCard {
-  grid-area: video;
-  padding: 20px;
+  padding: 22px;
   animation: rsd-escala 0.42s var(--rsd-ease-mola);
 }
 
@@ -45,6 +38,8 @@
 .stage {
   position: relative;
   aspect-ratio: 16 / 9;
+  max-height: 540px;
+  width: 100%;
   border-radius: 18px;
   overflow: hidden;
   background: radial-gradient(circle at 20% 20%, #1d1d24, #0e0e11 74%);
@@ -52,7 +47,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 22px;
+  padding: 26px;
   animation: rsd-video-abre 0.48s var(--rsd-ease-out);
 }
 
@@ -140,7 +135,6 @@
 
 /* Card Sua 1 hora de hoje */
 .oneHourCard {
-  grid-area: hoje1h;
   padding: 20px 22px;
   animation: rsd-escala 0.44s var(--rsd-ease-mola) 0.05s backwards;
 }
@@ -234,7 +228,6 @@
 
 /* Card de Progresso do Curso */
 .courseCard {
-  grid-area: curso;
   padding: 20px 22px;
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -260,19 +253,27 @@
   animation: rsd-preencher 0.65s var(--rsd-ease-out);
 }
 
-/* Coluna Direita */
+/* Card Boas-vindas (horizontal abaixo do player) */
 .boasCard {
-  grid-area: boas;
-  padding: 22px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 28px;
   animation: rsd-escala 0.42s var(--rsd-ease-mola) 0.04s backwards;
 }
 
 .boasTop {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.boasDateMeta {
+  text-align: right;
 }
 
 .dateText {
@@ -284,6 +285,7 @@
 .tzRow {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
   font-size: var(--rsd-fs-micro);
   color: var(--rsd-tinta-2);
@@ -296,27 +298,29 @@
 }
 
 .boasHeading {
-  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: -0.025em;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3em;
 }
 
 .boasName {
-  display: block;
   color: var(--rsd-marca-texto);
 }
 
 /* Termômetro do 1º Contrato */
 .thermoCard {
-  grid-area: termometro;
   padding: 20px 22px;
   animation: rsd-escala 0.44s var(--rsd-ease-mola) 0.08s backwards;
 }
 
 .milestones {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
   gap: 6px;
   margin-top: 12px;
 }
@@ -359,7 +363,6 @@
 
 /* Card Próximo passo */
 .passoCard {
-  grid-area: passo;
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -375,7 +378,6 @@
 
 /* Card Hoje */
 .hojeCard {
-  grid-area: hoje;
   padding: 20px 22px;
   animation: rsd-escala 0.48s var(--rsd-ease-mola) 0.16s backwards;
 }
@@ -412,22 +414,23 @@
   color: var(--rsd-tinta-2);
 }
 
-@container inicio (max-width: 960px) {
-  .mosaic {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "boas"
-      "video"
-      "hoje1h"
-      "termometro"
-      "passo"
-      "hoje"
-      "curso";
+@container inicio (max-width: 720px) {
+  .boasCard {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .courseCard {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .boasTop {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .boasDateMeta {
+    text-align: left;
+  }
+
+  .tzRow {
+    justify-content: flex-start;
   }
 }
 

@@ -1,0 +1,198 @@
+.wrap {
+  max-width: 780px;
+  display: grid;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  font-size: var(--rsd-fs-destaque);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  font-size: var(--rsd-fs-apoio);
+  color: var(--rsd-tinta-2);
+  margin-top: 2px;
+}
+
+.card {
+  padding: 24px;
+  display: grid;
+  gap: 22px;
+  animation: rsd-escala 0.36s var(--rsd-ease-out);
+}
+
+.avatarSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rsd-linha);
+}
+
+.avatarInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatarCircle {
+  width: 76px;
+  height: 76px;
+  border-radius: 999px;
+  background: #0e0e11;
+  color: #cef52a;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--rsd-linha-forte);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatarName {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.avatarHint {
+  font-size: var(--rsd-fs-micro);
+  color: var(--rsd-tinta-2);
+  margin-top: 2px;
+}
+
+.dropdownWrap {
+  position: relative;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  background: var(--rsd-flutuante);
+  border: 1px solid var(--rsd-linha);
+  border-radius: var(--rsd-r-item);
+  box-shadow: var(--rsd-sombra-flutuante);
+  padding: 10px;
+  z-index: 40;
+  display: grid;
+  gap: 6px;
+  animation: rsd-popover-in 0.16s var(--rsd-ease-out);
+}
+
+.dropzone {
+  border: 1.5px dashed var(--rsd-linha-forte);
+  border-radius: 14px;
+  background: var(--rsd-canvas);
+  padding: 16px 14px;
+  text-align: center;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transition:
+    border-color var(--app-motion-state),
+    background-color var(--app-motion-state);
+}
+
+.dropzone:hover,
+.dropzoneActive {
+  border-color: var(--rsd-marca);
+  background: var(--rsd-marca-nevoa);
+}
+
+.dropzoneTitle {
+  font-size: var(--rsd-fs-meta);
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.dropzoneSub {
+  font-size: var(--rsd-fs-micro);
+  color: var(--rsd-tinta-3);
+}
+
+.dropdownItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--rsd-r-mini);
+  font-size: var(--rsd-fs-meta);
+  font-weight: 500;
+  color: var(--rsd-tinta);
+  text-align: left;
+  transition: background-color var(--app-motion-state);
+}
+
+.dropdownItem:hover {
+  background: var(--rsd-realce);
+}
+
+.dropdownDanger {
+  color: var(--rsd-erro);
+}
+
+.dropdownDanger:hover {
+  background: var(--rsd-erro-fundo);
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.label {
+  display: grid;
+  gap: 6px;
+  font-size: var(--rsd-fs-meta);
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rsd-linha);
+}
+
+@media (max-width: 640px) {
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dropdownMenu {
+    right: auto;
+    left: 0;
+  }
+}

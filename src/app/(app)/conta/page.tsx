@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Globe, Palette, RotateCcw, Save, Sparkles, X } from "lucide-react";
-import { BRAND_PRESETS, type BrandPresetId } from "@/config/brand";
+import { useEffect, useRef, useState } from "react";
+import {
+  Camera,
+  ChevronDown,
+  Save,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import { usePlatform } from "@/lib/store/PlatformProvider";
+import styles from "./conta.module.css";
 
 const TIMEZONES = [
   { id: "America/Sao_Paulo", label: "Brasília · GMT−3" },
@@ -13,327 +19,279 @@ const TIMEZONES = [
   { id: "America/New_York", label: "Nova York · GMT−5" },
 ];
 
+function resizeImageToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Falha ao ler arquivo."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Imagem inválida."));
+      img.onload = () => {
+        const maxSize = 320;
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(String(reader.result));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.86));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function ContaPage() {
-  const { state, brand, updateProfile, setBrandPreset, resetDemoData } =
-    usePlatform();
+  const { state, updateProfile, notify } = usePlatform();
+
   const [name, setName] = useState(state.profile.name);
-  const [companyName, setCompanyName] = useState(state.profile.companyName);
-  const [signerName, setSignerName] = useState(state.profile.signerName);
-  const [commercialEmail, setCommercialEmail] = useState(
-    state.profile.commercialEmail
-  );
-  const [commercialWhatsapp, setCommercialWhatsapp] = useState(
-    state.profile.commercialWhatsapp
-  );
-  const [primary, setPrimary] = useState(state.profile.proposalPrimaryColor);
-  const [secondary, setSecondary] = useState(
-    state.profile.proposalSecondaryColor
-  );
-  const [accent, setAccent] = useState(state.profile.proposalAccentColor);
-  const [tzOpen, setTzOpen] = useState(false);
+  const [email, setEmail] = useState(state.profile.email);
+  const [whatsapp, setWhatsapp] = useState(state.profile.commercialWhatsapp);
+  const [timezone, setTimezone] = useState(state.profile.timezone);
+  const [photoMenuOpen, setPhotoMenuOpen] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setPhotoMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, []);
+
+  const handlePhotoFile = async (file: File | undefined) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      notify("Selecione um arquivo de imagem (PNG, JPG ou WEBP).", "warn");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      notify("A imagem deve ter no máximo 5 MB.", "warn");
+      return;
+    }
+    try {
+      const dataUrl = await resizeImageToDataUrl(file);
+      updateProfile({ avatarUrl: dataUrl });
+      setPhotoMenuOpen(false);
+    } catch {
+      notify("Não foi possível carregar essa imagem.", "warn");
+    }
+  };
+
+  const handleRemovePhoto = () => {
+    updateProfile({ avatarUrl: null });
+    setPhotoMenuOpen(false);
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    const tzObj =
+      TIMEZONES.find((t) => t.id === timezone) ?? TIMEZONES[0];
     updateProfile({
-      name,
-      companyName,
-      signerName,
-      commercialEmail,
-      commercialWhatsapp,
-      proposalPrimaryColor: primary,
-      proposalSecondaryColor: secondary,
-      proposalAccentColor: accent,
+      name: name.trim() || state.profile.name,
+      email: email.trim() || state.profile.email,
+      commercialEmail: email.trim() || state.profile.commercialEmail,
+      commercialWhatsapp: whatsapp.trim(),
+      timezone: tzObj.id,
+      timezoneLabel: tzObj.label,
     });
   };
 
   return (
-    <div style={{ display: "grid", gap: 20 }}>
-      <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+    <div className={styles.wrap}>
+      <header className={styles.header}>
         <div>
-          <h1 style={{ fontSize: "var(--rsd-fs-destaque)", fontWeight: 700 }}>
-            Minha Conta & Branding
-          </h1>
-          <p style={{ fontSize: "var(--rsd-fs-apoio)", color: "var(--rsd-tinta-2)" }}>
-            Personalize seu perfil, fuso, identidade das propostas e teste A/B de
-            nome da marca.
+          <h1 className={styles.title}>Meu Perfil</h1>
+          <p className={styles.sub}>
+            Atualize sua foto de perfil e seus dados pessoais.
           </p>
         </div>
 
         <nav style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <Link href="/conta" className="rsd-btn rsd-btn-primary rsd-btn-sm">Perfil</Link>
-          <Link href="/conta/uso" className="rsd-btn rsd-btn-outline rsd-btn-sm">Uso do plano</Link>
-          <Link href="/conta/privacidade" className="rsd-btn rsd-btn-outline rsd-btn-sm">Privacidade & LGPD</Link>
+          <Link href="/conta" className="rsd-btn rsd-btn-primary rsd-btn-sm">
+            Perfil
+          </Link>
+          <Link
+            href="/conta/privacidade"
+            className="rsd-btn rsd-btn-outline rsd-btn-sm"
+          >
+            Privacidade & LGPD
+          </Link>
         </nav>
       </header>
 
-      {/* Seletor de Marca A/B (direto do estudo de mercado!) */}
-      <section className="rsd-card-nevoa" style={{ padding: 20, display: "grid", gap: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Sparkles size={17} color="var(--rsd-marca)" />
-          <strong>Teste A/B de Nome da Marca (Configurável ao vivo)</strong>
-        </div>
-        <p style={{ fontSize: "var(--rsd-fs-meta)", color: "var(--rsd-tinta-2)" }}>
-          Conforme o estudo de mercado, alterne instantaneamente entre o nome
-          original e um nome neutro para avaliar percepção de alunos, pais e
-          empresários:
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
-          {(Object.keys(BRAND_PRESETS) as BrandPresetId[]).map((id) => {
-            const preset = BRAND_PRESETS[id];
-            const active = state.profile.brandPreset === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setBrandPreset(id)}
-                style={{
-                  textAlign: "left",
-                  padding: 14,
-                  borderRadius: 16,
-                  background: "var(--rsd-superficie)",
-                  border: `2px solid ${active ? "var(--rsd-marca)" : "var(--rsd-linha)"}`,
-                }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <strong>{preset.name}</strong>
-                  {active && <span className="rsd-badge rsd-badge-brand">Ativa</span>}
-                </div>
-                <p style={{ fontSize: "var(--rsd-fs-micro)", color: "var(--rsd-tinta-2)", marginTop: 4 }}>
-                  {preset.complianceNote}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(280px, 0.8fr)", gap: 18, alignItems: "start" }}>
-        <form onSubmit={handleSave} className="rsd-card" style={{ padding: 22, display: "grid", gap: 16 }}>
-          <h2 style={{ fontSize: "1.06rem", fontWeight: 700 }}>Você & Fuso horário</h2>
-
-          <div style={{ display: "grid", gap: 10 }}>
-            <label style={{ fontSize: "var(--rsd-fs-meta)", fontWeight: 600 }}>
-              Nome completo
-              <input
-                type="text"
-                className="rsd-input"
-                style={{ marginTop: 5 }}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-
-            <div
-              id="fuso"
-              style={{
-                padding: "12px 14px",
-                borderRadius: 14,
-                background: "var(--rsd-canvas)",
-                border: "1px solid var(--rsd-linha)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 10,
-              }}
-            >
-              <div>
-                <div style={{ fontSize: "var(--rsd-fs-micro)", color: "var(--rsd-tinta-3)" }}>
-                  Fuso horário
-                </div>
-                <strong style={{ fontSize: "var(--rsd-fs-meta)" }}>
-                  <Globe size={13} style={{ display: "inline", marginRight: 5 }} />
-                  {state.profile.timezoneLabel}
-                </strong>
+      <form onSubmit={handleSave} className={`rsd-card ${styles.card}`}>
+        {/* Foto de perfil com dropdown de upload */}
+        <div className={styles.avatarSection}>
+          <div className={styles.avatarInfo}>
+            <span className={styles.avatarCircle}>
+              {state.profile.avatarUrl ? (
+                <img
+                  src={state.profile.avatarUrl}
+                  alt={state.profile.name}
+                  className={styles.avatarImg}
+                />
+              ) : (
+                state.profile.initials
+              )}
+            </span>
+            <div>
+              <div className={styles.avatarName}>{state.profile.name}</div>
+              <div className={styles.avatarHint}>
+                PNG, JPG ou WEBP · até 5 MB
               </div>
-              <button
-                type="button"
-                className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                onClick={() => setTzOpen(true)}
-              >
-                Alterar fuso
-              </button>
             </div>
           </div>
 
-          <h2 style={{ fontSize: "1.06rem", fontWeight: 700, paddingTop: 8, borderTop: "1px solid var(--rsd-linha)", display: "inline-flex", alignItems: "center", gap: 7 }}>
-            <Palette size={17} color="var(--rsd-marca)" />
-            Sua empresa (White-label nas Propostas)
-          </h2>
+          <div className={styles.dropdownWrap} ref={dropdownRef}>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              style={{ display: "none" }}
+              onChange={(e) => {
+                void handlePhotoFile(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
-            <label style={{ fontSize: "var(--rsd-fs-meta)", fontWeight: 600 }}>
-              Nome comercial
-              <input
-                type="text"
-                className="rsd-input"
-                style={{ marginTop: 5 }}
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-              />
-            </label>
-            <label style={{ fontSize: "var(--rsd-fs-meta)", fontWeight: 600 }}>
-              Quem assina
-              <input
-                type="text"
-                className="rsd-input"
-                style={{ marginTop: 5 }}
-                value={signerName}
-                onChange={(e) => setSignerName(e.target.value)}
-              />
-            </label>
-            <label style={{ fontSize: "var(--rsd-fs-meta)", fontWeight: 600 }}>
-              E-mail comercial
-              <input
-                type="email"
-                className="rsd-input"
-                style={{ marginTop: 5 }}
-                value={commercialEmail}
-                onChange={(e) => setCommercialEmail(e.target.value)}
-              />
-            </label>
-            <label style={{ fontSize: "var(--rsd-fs-meta)", fontWeight: 600 }}>
-              WhatsApp comercial
-              <input
-                type="text"
-                className="rsd-input"
-                style={{ marginTop: 5 }}
-                value={commercialWhatsapp}
-                onChange={(e) => setCommercialWhatsapp(e.target.value)}
-              />
-            </label>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
-            <label style={{ fontSize: "var(--rsd-fs-micro)", fontWeight: 600 }}>
-              Cor principal
-              <input
-                type="color"
-                value={primary}
-                onChange={(e) => setPrimary(e.target.value)}
-                style={{ display: "block", width: "100%", height: 40, borderRadius: 10, border: "1px solid var(--rsd-linha)", marginTop: 4 }}
-              />
-            </label>
-            <label style={{ fontSize: "var(--rsd-fs-micro)", fontWeight: 600 }}>
-              Cor de apoio
-              <input
-                type="color"
-                value={secondary}
-                onChange={(e) => setSecondary(e.target.value)}
-                style={{ display: "block", width: "100%", height: 40, borderRadius: 10, border: "1px solid var(--rsd-linha)", marginTop: 4 }}
-              />
-            </label>
-            <label style={{ fontSize: "var(--rsd-fs-micro)", fontWeight: 600 }}>
-              Destaque suave
-              <input
-                type="color"
-                value={accent}
-                onChange={(e) => setAccent(e.target.value)}
-                style={{ display: "block", width: "100%", height: 40, borderRadius: 10, border: "1px solid var(--rsd-linha)", marginTop: 4 }}
-              />
-            </label>
-          </div>
-
-          <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
-            <button type="submit" className="rsd-btn rsd-btn-brand">
-              <Save size={15} />
-              Salvar alterações
-            </button>
             <button
               type="button"
-              className="rsd-btn rsd-btn-ghost rsd-btn-sm"
-              onClick={resetDemoData}
+              className="rsd-btn rsd-btn-outline rsd-btn-sm"
+              aria-expanded={photoMenuOpen}
+              onClick={() => setPhotoMenuOpen((v) => !v)}
             >
-              <RotateCcw size={14} />
-              Restaurar dados demo
+              <Camera size={15} />
+              Foto de perfil
+              <ChevronDown size={14} />
             </button>
-          </div>
-        </form>
 
-        {/* Prévia ao vivo "Como o cliente vê" */}
-        <aside className="rsd-card" style={{ padding: 20, display: "grid", gap: 14 }}>
-          <div style={{ fontSize: "var(--rsd-fs-micro)", fontWeight: 700, color: "var(--rsd-tinta-3)" }}>
-            PRÉVIA AO VIVO · COMO O CLIENTE VÊ SUA PROPOSTA
-          </div>
-          <div
-            style={{
-              padding: 18,
-              borderRadius: 18,
-              border: "1px solid var(--rsd-linha)",
-              borderTop: `5px solid ${primary}`,
-              background: "var(--rsd-canvas)",
-            }}
-          >
-            <span
-              style={{
-                display: "inline-block",
-                padding: "3px 10px",
-                borderRadius: 999,
-                background: accent,
-                color: secondary,
-                fontSize: "0.7rem",
-                fontWeight: 700,
-              }}
-            >
-              Proposta Comercial
-            </span>
-            <h3 style={{ fontSize: "1.08rem", marginTop: 10, color: "var(--rsd-tinta)" }}>
-              {companyName || brand.name}
-            </h3>
-            <p style={{ fontSize: "var(--rsd-fs-micro)", color: "var(--rsd-tinta-2)", marginTop: 4 }}>
-              Assinado por {signerName || name}
-            </p>
-            <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--rsd-linha)", fontSize: "0.72rem", color: "var(--rsd-tinta-3)" }}>
-              {commercialWhatsapp} · {commercialEmail}
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      {tzOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 80,
-            background: "var(--rsd-scrim)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setTzOpen(false);
-          }}
-        >
-          <div className="rsd-card" style={{ width: "min(400px, 100%)", padding: 22 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
-              <strong>Escolher fuso horário</strong>
-              <button type="button" onClick={() => setTzOpen(false)}>
-                <X size={19} />
-              </button>
-            </div>
-            <div style={{ display: "grid", gap: 8 }}>
-              {TIMEZONES.map((tz) => (
-                <button
-                  key={tz.id}
-                  type="button"
-                  className="rsd-btn rsd-btn-outline"
-                  style={{ justifyContent: "space-between" }}
-                  onClick={() => {
-                    updateProfile({ timezone: tz.id, timezoneLabel: tz.label });
-                    setTzOpen(false);
+            {photoMenuOpen && (
+              <div className={styles.dropdownMenu} role="menu">
+                <div
+                  className={`${styles.dropzone} ${
+                    dragging ? styles.dropzoneActive : ""
+                  }`}
+                  onClick={() => fileInputRef.current?.click()}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragging(true);
+                  }}
+                  onDragLeave={() => setDragging(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragging(false);
+                    void handlePhotoFile(e.dataTransfer.files?.[0]);
                   }}
                 >
-                  <span>{tz.label}</span>
-                  {state.profile.timezone === tz.id && (
-                    <span className="rsd-badge rsd-badge-brand">Atual</span>
-                  )}
+                  <Upload size={18} color="var(--rsd-marca-texto)" />
+                  <span className={styles.dropzoneTitle}>
+                    Arraste uma foto ou clique
+                  </span>
+                  <span className={styles.dropzoneSub}>
+                    PNG, JPG ou WEBP (máx. 5 MB)
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className={styles.dropdownItem}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload size={15} />
+                  <span>Escolher do dispositivo</span>
                 </button>
-              ))}
-            </div>
+
+                {state.profile.avatarUrl && (
+                  <button
+                    type="button"
+                    className={`${styles.dropdownItem} ${styles.dropdownDanger}`}
+                    onClick={handleRemovePhoto}
+                  >
+                    <Trash2 size={15} />
+                    <span>Remover foto atual</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
-      )}
+
+        {/* Dados pessoais */}
+        <div className={styles.fieldsGrid}>
+          <label className={`${styles.label} ${styles.fieldFull}`}>
+            Nome completo
+            <input
+              type="text"
+              className="rsd-input"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Seu nome completo"
+              required
+            />
+          </label>
+
+          <label className={styles.label}>
+            E-mail
+            <input
+              type="email"
+              className="rsd-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="voce@email.com"
+              required
+            />
+          </label>
+
+          <label className={styles.label}>
+            WhatsApp / Telefone
+            <input
+              type="tel"
+              className="rsd-input"
+              value={whatsapp}
+              onChange={(e) => setWhatsapp(e.target.value)}
+              placeholder="(11) 99999-9999"
+            />
+          </label>
+
+          <label id="fuso" className={`${styles.label} ${styles.fieldFull}`}>
+            Fuso horário
+            <select
+              className="rsd-select"
+              value={timezone}
+              onChange={(e) => setTimezone(e.target.value)}
+            >
+              {TIMEZONES.map((tz) => (
+                <option key={tz.id} value={tz.id}>
+                  {tz.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className={styles.actions}>
+          <button type="submit" className="rsd-btn rsd-btn-brand">
+            <Save size={15} />
+            Salvar alterações
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

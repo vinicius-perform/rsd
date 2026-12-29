@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import {
@@ -109,9 +108,9 @@ function EstudioInner() {
         </div>
 
         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          <Link href="/conta/uso" className="rsd-badge rsd-badge-neutral">
+          <span className="rsd-badge rsd-badge-neutral">
             Restam {Math.max(0, state.quotas.studioLimit - state.quotas.studioUsed)} de {state.quotas.studioLimit} planos no mês
-          </Link>
+          </span>
           <button
             type="button"
             className="rsd-btn rsd-btn-primary rsd-btn-sm"

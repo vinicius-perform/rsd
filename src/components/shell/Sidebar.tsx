@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Award,
   BookOpen,
   Bot,
   ChevronLeft,
@@ -42,7 +41,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const caixaCompletedCount = CAIXA_RAPIDO_LESSONS.filter((l) =>
     state.completedLessonIds.includes(l.id)
   ).length;
-  const phaseOrder = ["painel", "trilha", "agentes", "caixa-rapido"];
+  const phaseOrder = ["painel", "caixa-rapido", "trilha", "agentes"];
   const activePhaseIndex = activePhase ? phaseOrder.indexOf(activePhase) : -1;
 
   return (
@@ -173,21 +172,6 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
         <div className={styles.footer}>
           <div className={styles.tooltipWrap}>
             <Link
-              href="/conquistas"
-              className={`${styles.footerLink} ${
-                pathname === "/conquistas" ? styles.footerLinkActive : ""
-              }`}
-            >
-              <Award size={17} strokeWidth={1.75} />
-              <span className={styles.footerLabel}>Conquistas</span>
-            </Link>
-            <span className={styles.balloon} role="tooltip">
-              Conquistas
-            </span>
-          </div>
-
-          <div className={styles.tooltipWrap}>
-            <Link
               href="/suporte"
               className={`${styles.footerLink} ${
                 pathname === "/suporte" ? styles.footerLinkActive : ""
@@ -203,7 +187,17 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
           <div className={styles.tooltipWrap}>
             <Link href="/conta" className={styles.userCard}>
-              <span className={styles.avatar}>{state.profile.initials}</span>
+              <span className={styles.avatar}>
+                {state.profile.avatarUrl ? (
+                  <img
+                    src={state.profile.avatarUrl}
+                    alt={state.profile.name}
+                    className={styles.avatarImg}
+                  />
+                ) : (
+                  state.profile.initials
+                )}
+              </span>
               <span className={styles.userMeta}>
                 <span className={styles.userName}>{state.profile.name}</span>
                 <span className={styles.userPlan}>{state.profile.planLabel}</span>
