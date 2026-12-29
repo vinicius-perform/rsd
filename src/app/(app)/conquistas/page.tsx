@@ -2,22 +2,22 @@
 
 import Link from "next/link";
 import { Award, CheckCircle2, Copy, Printer, Share2 } from "lucide-react";
-import { COURSE_MODULES } from "@/lib/data/seed";
+import { CAIXA_RAPIDO_LESSONS, COURSE_MODULES } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 
 export default function ConquistasPage() {
   const { state, brand, notify } = usePlatform();
 
-  const totalLessons = COURSE_MODULES.reduce((s, m) => s + m.lessons.length, 0);
-  const doneLessons = state.completedLessonIds.length;
+  const allCourseLessons = COURSE_MODULES.flatMap((m) => m.lessons);
+  const totalLessons = allCourseLessons.length;
+  const doneLessons = allCourseLessons.filter((l) =>
+    state.completedLessonIds.includes(l.id)
+  ).length;
   const pct = Math.round((doneLessons / Math.max(1, totalLessons)) * 100);
 
-  const hasClosedContract = state.deals.some(
-    (d) => !d.closedStatus && d.stage === "contrato_fechado"
-  );
-  const hasSentProposal = state.proposals.some(
-    (p) => p.status === "enviada" || p.status === "aceita"
-  );
+  const caixaDone = CAIXA_RAPIDO_LESSONS.filter((l) =>
+    state.completedLessonIds.includes(l.id)
+  ).length;
 
   const milestones = [
     {
@@ -27,23 +27,29 @@ export default function ConquistasPage() {
       href: "/agentes",
     },
     {
-      title: "Lista dos 20 do Bairro",
-      desc: "Mapear 20 negócios conhecidos para fazer 1 conversa de escuta por dia.",
-      done: state.businesses.length >= 20,
-      progress: `${state.businesses.length}/20`,
-      href: "/vender/lista-20",
+      title: "Base do Caixa Rápido (Aulas 0 a 2)",
+      desc: "Dominar produto e oferta, funcionamento da IA e estrutura de contexto.",
+      done: ["cr-0", "cr-1", "cr-2"].every((id) =>
+        state.completedLessonIds.includes(id)
+      ),
+      progress: `${["cr-0", "cr-1", "cr-2"].filter((id) => state.completedLessonIds.includes(id)).length}/3`,
+      href: "/caixa-rapido",
     },
     {
-      title: "1ª Proposta Rastreada Enviada",
-      desc: "Enviar sua primeira proposta clara com transparência de custos.",
-      done: hasSentProposal,
-      href: "/vender/propostas",
+      title: "Tráfego e Atendimento com IA",
+      desc: "Concluir as aulas de campanhas com IA e atendimento automatizado de leads.",
+      done: ["cr-3", "cr-4"].every((id) =>
+        state.completedLessonIds.includes(id)
+      ),
+      progress: `${["cr-3", "cr-4"].filter((id) => state.completedLessonIds.includes(id)).length}/2`,
+      href: "/caixa-rapido/aula/cr-3",
     },
     {
-      title: "1º Contrato Fechado (Meta Principal)",
-      desc: "O verdadeiro marco de sucesso da formação.",
-      done: hasClosedContract,
-      href: "/vender/crm",
+      title: "Caixa Rápido Completo",
+      desc: "Concluir todas as 6 aulas, incluindo margem e cálculo de lucro.",
+      done: caixaDone === CAIXA_RAPIDO_LESSONS.length,
+      progress: `${caixaDone}/${CAIXA_RAPIDO_LESSONS.length}`,
+      href: "/caixa-rapido",
     },
   ];
 

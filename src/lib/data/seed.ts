@@ -1,6 +1,7 @@
 import { getDefaultBrandPreset } from "@/config/brand";
 import type {
   AgentTemplate,
+  CaixaRapidoLesson,
   CourseModule,
   MentorshipRecording,
   PlatformState,
@@ -282,6 +283,159 @@ export const COURSE_MODULES: CourseModule[] = [
             summary: "Revisar com advogado conforme seu estado/CNAE.",
           },
         ],
+      },
+    ],
+  },
+];
+
+export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
+  {
+    id: "cr-0",
+    number: 0,
+    title: "Produto e oferta",
+    shortTitle: "0 · Produto e oferta",
+    subtitle: "Fábrica de receita, Operação com IA, Modelo de gestão.",
+    duration: "18:00",
+    summary:
+      "Estruture a base do Caixa Rápido unindo fábrica de receita, operação com IA e modelo de gestão para transformar produto e oferta em resultado previsível.",
+    videoPreviewLabel: "Aula 0 · Produto e oferta",
+    topics: [
+      "Fábrica de receita",
+      "Operação com IA",
+      "Modelo de gestão",
+    ],
+    materials: [
+      {
+        id: "mat-cr-0",
+        name: "Mapa — Fábrica de Receita, Operação com IA e Modelo de Gestão",
+        type: "PDF",
+        size: "340 KB",
+        summary: "Visão estrutural de produto, oferta e gestão da operação.",
+      },
+    ],
+  },
+  {
+    id: "cr-1",
+    number: 1,
+    title: "Como funciona a inteligência artificial",
+    shortTitle: "1 · Como funciona a IA",
+    subtitle: "Entenda na prática como a inteligência artificial funciona — com Kayo.",
+    instructor: "Kayo",
+    duration: "22:00",
+    summary:
+      "Aula conduzida por Kayo explicando de forma clara e direta como a inteligência artificial funciona por dentro e como usá-la com segurança na sua operação.",
+    videoPreviewLabel: "Aula 1 · Como funciona a inteligência artificial (Kayo)",
+    topics: [
+      "Como os modelos de inteligência artificial funcionam na prática",
+      "Como interpretar entradas, instruções e geração de respostas",
+      "Como aplicar IA de forma confiável no dia a dia da operação",
+    ],
+    materials: [
+      {
+        id: "mat-cr-1",
+        name: "Resumo Prático — Como Funciona a IA (Kayo)",
+        type: "PDF",
+        size: "290 KB",
+        summary: "Guia direto dos fundamentos apresentados por Kayo.",
+      },
+    ],
+  },
+  {
+    id: "cr-2",
+    number: 2,
+    title: "Contexto da IA",
+    shortTitle: "2 · Contexto da IA",
+    subtitle: "Como estruturar o contexto certo para a IA entregar respostas e ações precisas.",
+    duration: "16:30",
+    summary:
+      "Aprenda a montar o contexto completo do seu negócio, produto, oferta e cliente para que a inteligência artificial opere com precisão e consistência.",
+    videoPreviewLabel: "Aula 2 · Contexto da IA",
+    topics: [
+      "Por que o contexto define o nível de entrega da IA",
+      "Como organizar informações de produto, oferta e público",
+      "Padrões para manter o contexto da IA sempre alinhado",
+    ],
+    materials: [
+      {
+        id: "mat-cr-2",
+        name: "Template de Contexto da IA",
+        type: "PDF",
+        size: "260 KB",
+        summary: "Estrutura pronta para preencher o contexto da sua operação.",
+      },
+    ],
+  },
+  {
+    id: "cr-3",
+    number: 3,
+    title: "Tráfego com IA",
+    shortTitle: "3 · Tráfego com IA",
+    subtitle: "Como subir campanhas com IA. Como achar os criativos campeões.",
+    duration: "26:40",
+    summary:
+      "Use inteligência artificial para estruturar e subir campanhas de tráfego com agilidade e identificar os criativos campeões que trazem leads qualificados.",
+    videoPreviewLabel: "Aula 3 · Tráfego com IA",
+    topics: [
+      "Como subir campanhas com IA",
+      "Como achar os criativos campeões",
+    ],
+    materials: [
+      {
+        id: "mat-cr-3",
+        name: "Checklist — Campanhas e Criativos Campeões com IA",
+        type: "PDF",
+        size: "380 KB",
+        summary: "Passo a passo para subir campanhas e validar criativos vencedores.",
+      },
+    ],
+  },
+  {
+    id: "cr-4",
+    number: 4,
+    title: "Atendimento com IA",
+    shortTitle: "4 · Atendimento com IA",
+    subtitle: "Coloca a IA para fazer o atendimento dos leads e vender.",
+    duration: "24:15",
+    summary:
+      "Coloque a inteligência artificial para assumir o atendimento dos leads, conduzir a conversa com agilidade e transformar interessados em vendas reais.",
+    videoPreviewLabel: "Aula 4 · Atendimento com IA",
+    topics: [
+      "Coloca a IA para fazer o atendimento dos leads e vender",
+      "Estrutura de conversa orientada a conversão no atendimento",
+      "Ajustes práticos para elevar a taxa de fechamento dos leads",
+    ],
+    materials: [
+      {
+        id: "mat-cr-4",
+        name: "Fluxo de Atendimento e Vendas com IA",
+        type: "PDF",
+        size: "350 KB",
+        summary: "Roteiro de atendimento automatizado focado em conversão.",
+      },
+    ],
+  },
+  {
+    id: "cr-5",
+    number: 5,
+    title: "Produto",
+    shortTitle: "5 · Produto",
+    subtitle: "O que é o produto, margem, como calcular o lucro.",
+    duration: "20:10",
+    summary:
+      "Entenda com clareza o que é o produto, como funciona a margem e o método exato para calcular o lucro líquido da sua operação.",
+    videoPreviewLabel: "Aula 5 · Produto",
+    topics: [
+      "O que é o produto",
+      "Margem",
+      "Como calcular o lucro",
+    ],
+    materials: [
+      {
+        id: "mat-cr-5",
+        name: "Planilha de Margem e Cálculo de Lucro",
+        type: "PDF",
+        size: "310 KB",
+        summary: "Fórmulas práticas para calcular custo, margem e lucro real.",
       },
     ],
   },
@@ -725,10 +879,10 @@ export const INITIAL_PLATFORM_STATE: PlatformState = {
     },
     {
       id: "dt-3",
-      title: "Fazer 1 conversa curta de escuta na Lista dos 20 negócios",
-      durationMin: 15,
+      title: "Assistir Aula 0 do Caixa Rápido: Produto e oferta",
+      durationMin: 18,
       category: "venda",
-      href: "/vender/lista-20",
+      href: "/caixa-rapido/aula/cr-0",
       completed: false,
     },
   ],

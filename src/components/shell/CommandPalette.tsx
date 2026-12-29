@@ -103,9 +103,8 @@ export function CommandPalette({
             <div className={styles.empty}>
               <p>Nenhuma área encontrada para &ldquo;{query}&rdquo;.</p>
               <p className={styles.emptyHint}>
-                Esta busca encontra áreas e páginas da plataforma. Para procurar
-                um negócio específico ou proposta, use o filtro interno de Lista
-                dos 20, CRM ou Propostas.
+                Esta busca encontra áreas, aulas e páginas da plataforma. Tente
+                pesquisar por Trilha, Agentes ou Caixa Rápido.
               </p>
             </div>
           ) : (

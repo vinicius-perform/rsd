@@ -6,7 +6,11 @@ import { PhaseHub } from "@/components/ui/PhaseHub";
 
 export default function TrilhaInicioPage() {
   const { state } = usePlatform();
-  const totalLessons = COURSE_MODULES.reduce((s, m) => s + m.lessons.length, 0);
+  const allCourseLessons = COURSE_MODULES.flatMap((m) => m.lessons);
+  const totalLessons = allCourseLessons.length;
+  const doneCourseLessons = allCourseLessons.filter((l) =>
+    state.completedLessonIds.includes(l.id)
+  ).length;
   const openSessions = state.mentorshipSessions.filter(
     (s) => s.status === "aberta"
   ).length;
@@ -24,7 +28,7 @@ export default function TrilhaInicioPage() {
           title: "3 Módulos (8 semanas · 1h/dia)",
           description:
             "Base de IA sem enrolação, Implementação dos 3 agentes validados e Primeira Venda para quem nunca abordou um empresário.",
-          statLabel: `${state.completedLessonIds.length} de ${totalLessons} aulas concluídas`,
+          statLabel: `${doneCourseLessons} de ${totalLessons} aulas concluídas`,
           previewSummary:
             "Cada aula traz entrega prática da semana + 1 micro-ação paralela para a Lista dos 20 negócios.",
           ctaLabel: "Abrir Módulos",

@@ -22,6 +22,17 @@ export default function ModulosPage() {
   const [tab, setTab] = useState<FilterTab>("todas");
   const [query, setQuery] = useState("");
 
+  const courseLessonIds = useMemo(
+    () => new Set(COURSE_MODULES.flatMap((m) => m.lessons.map((l) => l.id))),
+    []
+  );
+  const doneCourseCount = state.completedLessonIds.filter((id) =>
+    courseLessonIds.has(id)
+  ).length;
+  const savedCourseCount = state.savedLessonIds.filter((id) =>
+    courseLessonIds.has(id)
+  ).length;
+
   const filteredModules = useMemo(() => {
     const q = query.trim().toLowerCase();
     return COURSE_MODULES.map((mod) => {
@@ -68,12 +79,12 @@ export default function ModulosPage() {
             {
               id: "concluidas",
               label: "Concluídas",
-              meta: state.completedLessonIds.length,
+              meta: doneCourseCount,
             },
             {
               id: "salvas",
               label: "Salvas",
-              meta: state.savedLessonIds.length,
+              meta: savedCourseCount,
             },
           ]}
         />

@@ -8,8 +8,8 @@ import {
   Bot,
   Home,
   LayoutGrid,
-  TrendingUp,
   X,
+  Zap,
 } from "lucide-react";
 import { getActivePhaseId, NAV_PHASES } from "@/config/navigation";
 import styles from "./MobileDock.module.css";
@@ -49,11 +49,11 @@ export function MobileDock() {
             <span>Agentes</span>
           </Link>
           <Link
-            href="/vender/lista-20"
-            className={`${styles.item} ${active === "vender" ? styles.active : ""}`}
+            href="/caixa-rapido"
+            className={`${styles.item} ${active === "caixa-rapido" ? styles.active : ""}`}
           >
-            <TrendingUp size={18} />
-            <span>Vender</span>
+            <Zap size={18} />
+            <span>Caixa Rápido</span>
           </Link>
           <button
             type="button"

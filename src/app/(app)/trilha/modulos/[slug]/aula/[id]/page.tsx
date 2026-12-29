@@ -219,10 +219,10 @@ export default function AulaPage() {
                 </Link>
               ) : (
                 <Link
-                  href="/vender/lista-20"
+                  href="/caixa-rapido"
                   className="rsd-btn rsd-btn-primary rsd-btn-sm"
                 >
-                  Ir para Lista dos 20
+                  Ir para Caixa Rápido
                 </Link>
               )}
             </div>

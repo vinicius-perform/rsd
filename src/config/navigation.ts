@@ -6,7 +6,7 @@ export interface NavSubItem {
 }
 
 export interface NavPhase {
-  id: "painel" | "trilha" | "agentes" | "vender";
+  id: "painel" | "trilha" | "agentes" | "caixa-rapido";
   label: string;
   href: string;
   directHref: string;
@@ -77,47 +77,53 @@ export const NAV_PHASES: NavPhase[] = [
     ],
   },
   {
-    id: "vender",
-    label: "Primeira Venda",
-    href: "/vender/inicio",
-    directHref: "/vender/lista-20",
+    id: "caixa-rapido",
+    label: "Caixa Rápido",
+    href: "/caixa-rapido",
+    directHref: "/caixa-rapido",
     phaseNumber: 3,
     subItems: [
       {
         label: "Início",
-        href: "/vender/inicio",
-        description: "Fluxo de venda assistida desde a Semana 1",
-        keywords: ["vender", "primeira venda", "inicio"],
+        href: "/caixa-rapido",
+        description: "Visão geral e todas as 6 aulas da trilha Caixa Rápido",
+        keywords: ["caixa rapido", "inicio", "aulas", "visao geral"],
       },
       {
-        label: "Lista dos 20",
-        href: "/vender/lista-20",
-        description: "20 negócios conhecidos do bairro + 1 conversa de escuta/dia",
-        keywords: ["lista", "20", "bairro", "prospeccao", "escuta", "whatsapp", "roteiro"],
+        label: "0 · Produto e oferta",
+        href: "/caixa-rapido/aula/cr-0",
+        description: "Fábrica de receita, Operação com IA, Modelo de gestão",
+        keywords: ["produto", "oferta", "fabrica de receita", "operacao com ia", "gestao", "aula 0"],
       },
       {
-        label: "CRM de Vendas",
-        href: "/vender/crm",
-        description: "Funil em 4 etapas até o primeiro contrato fechado",
-        keywords: ["crm", "kanban", "vendas", "oportunidades", "atrasadas"],
+        label: "1 · Como funciona a IA",
+        href: "/caixa-rapido/aula/cr-1",
+        description: "Como funciona a inteligência artificial (Kayo)",
+        keywords: ["inteligencia artificial", "kayo", "como funciona", "ia", "aula 1"],
       },
       {
-        label: "Reuniões & Simulador",
-        href: "/vender/reunioes",
-        description: "Agenda, treino de objeções e correção de ligação gravada",
-        keywords: ["reunioes", "simulador", "objecoes", "call", "gravacao", "coach"],
+        label: "2 · Contexto da IA",
+        href: "/caixa-rapido/aula/cr-2",
+        description: "Como estruturar o contexto certo para a IA operar com precisão",
+        keywords: ["contexto", "ia", "prompt", "aula 2"],
       },
       {
-        label: "Propostas & Contrato",
-        href: "/vender/propostas",
-        description: "Link público rastreado, cláusula LGPD e repasse WhatsApp",
-        keywords: ["propostas", "contrato", "pdf", "link", "preco"],
+        label: "3 · Tráfego com IA",
+        href: "/caixa-rapido/aula/cr-3",
+        description: "Como subir campanhas com IA e como achar os criativos campeões",
+        keywords: ["trafego", "campanhas", "criativos", "campeoes", "anuncios", "aula 3"],
       },
       {
-        label: "Métricas & Cenários",
-        href: "/vender/metricas",
-        description: "Funil real e simulador honesto de 6 meses",
-        keywords: ["metricas", "funil", "simulador", "renda", "cenarios"],
+        label: "4 · Atendimento com IA",
+        href: "/caixa-rapido/aula/cr-4",
+        description: "Coloca a IA para fazer o atendimento dos leads e vender",
+        keywords: ["atendimento", "leads", "vender", "vendas", "whatsapp", "aula 4"],
+      },
+      {
+        label: "5 · Produto",
+        href: "/caixa-rapido/aula/cr-5",
+        description: "O que é o produto, margem, como calcular o lucro",
+        keywords: ["produto", "margem", "lucro", "calculo", "precificacao", "aula 5"],
       },
     ],
   },
@@ -196,7 +202,7 @@ export function getActivePhaseId(pathname: string): NavPhase["id"] | null {
   if (pathname === "/inicio") return "painel";
   if (pathname.startsWith("/trilha")) return "trilha";
   if (pathname.startsWith("/agentes")) return "agentes";
-  if (pathname.startsWith("/vender")) return "vender";
+  if (pathname.startsWith("/caixa-rapido")) return "caixa-rapido";
   return null;
 }
 
@@ -213,14 +219,15 @@ export function getBreadcrumbs(pathname: string): { label: string; href?: string
   if (pathname.endsWith("/implementar")) return [{ label: "Agentes", href: "/agentes" }, { label: "Implementar & Aprovar" }];
   if (pathname.startsWith("/agentes/")) return [{ label: "Agentes", href: "/agentes" }, { label: "Detalhes & Demo" }];
 
-  if (pathname === "/vender/inicio") return [{ label: "Painel", href: "/inicio" }, { label: "Primeira Venda" }];
-  if (pathname === "/vender/lista-20") return [{ label: "Primeira Venda", href: "/vender/inicio" }, { label: "Lista dos 20" }];
-  if (pathname === "/vender/crm") return [{ label: "Primeira Venda", href: "/vender/inicio" }, { label: "CRM de Vendas" }];
-  if (pathname.startsWith("/vender/crm/")) return [{ label: "CRM de Vendas", href: "/vender/crm" }, { label: "Ficha da Oportunidade" }];
-  if (pathname === "/vender/reunioes") return [{ label: "Primeira Venda", href: "/vender/inicio" }, { label: "Reuniões & Simulador" }];
-  if (pathname === "/vender/propostas") return [{ label: "Primeira Venda", href: "/vender/inicio" }, { label: "Propostas & Contrato" }];
-  if (pathname.startsWith("/vender/propostas/")) return [{ label: "Propostas", href: "/vender/propostas" }, { label: "Acompanhamento" }];
-  if (pathname === "/vender/metricas") return [{ label: "Primeira Venda", href: "/vender/inicio" }, { label: "Métricas & Cenários" }];
+  if (pathname === "/caixa-rapido") return [{ label: "Painel", href: "/inicio" }, { label: "Caixa Rápido" }];
+  if (pathname.startsWith("/caixa-rapido/aula/")) {
+    const caixaPhase = NAV_PHASES.find((p) => p.id === "caixa-rapido");
+    const match = caixaPhase?.subItems.find((s) => s.href === pathname);
+    return [
+      { label: "Caixa Rápido", href: "/caixa-rapido" },
+      { label: match ? match.label : "Aula" },
+    ];
+  }
 
   if (pathname === "/mentor") return [{ label: "Painel", href: "/inicio" }, { label: "Mentor IA" }];
   if (pathname === "/conquistas") return [{ label: "Painel", href: "/inicio" }, { label: "Conquistas" }];

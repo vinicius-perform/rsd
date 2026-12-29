@@ -11,7 +11,7 @@ import {
   Play,
   Target,
 } from "lucide-react";
-import { COURSE_MODULES } from "@/lib/data/seed";
+import { CAIXA_RAPIDO_LESSONS, COURSE_MODULES } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import { LiveClock } from "@/components/ui/LiveClock";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
@@ -59,7 +59,9 @@ export default function InicioPage() {
   const [dateStr, setDateStr] = useState("Segunda-feira, 28 de dezembro");
 
   const allLessons = COURSE_MODULES.flatMap((m) => m.lessons);
-  const completedCount = state.completedLessonIds.length;
+  const completedCount = allLessons.filter((l) =>
+    state.completedLessonIds.includes(l.id)
+  ).length;
   const pctLessons = Math.round(
     (completedCount / Math.max(1, allLessons.length)) * 100
   );
@@ -67,29 +69,18 @@ export default function InicioPage() {
     allLessons.find((l) => !state.completedLessonIds.includes(l.id)) ??
     allLessons[0];
 
+  const caixaDoneCount = CAIXA_RAPIDO_LESSONS.filter((l) =>
+    state.completedLessonIds.includes(l.id)
+  ).length;
+  const nextCaixaLesson =
+    CAIXA_RAPIDO_LESSONS.find(
+      (l) => !state.completedLessonIds.includes(l.id)
+    ) ?? CAIXA_RAPIDO_LESSONS[0];
+
   const doneToday = state.dailyTasks.filter((t) => t.completed).length;
   const totalTodayMin = state.dailyTasks.reduce(
     (sum, t) => sum + t.durationMin,
     0
-  );
-
-  // Métricas reais para o Termômetro do 1º Contrato
-  const mappedCount = state.businesses.length;
-  const escutasCount = state.businesses.filter(
-    (b) => b.status !== "nao_abordado"
-  ).length;
-  const meetingsCount = state.meetings.filter(
-    (m) => m.kind !== "Simulação"
-  ).length;
-  const sentProposalsCount = state.proposals.filter(
-    (p) => p.status === "enviada" || p.status === "aceita"
-  ).length;
-  const closedContractsCount = state.deals.filter(
-    (d) => !d.closedStatus && d.stage === "contrato_fechado"
-  ).length;
-
-  const overdueDeals = state.deals.filter(
-    (d) => !d.closedStatus && d.isOverdue
   );
 
   const activeVideo = VIDEO_CONTENT[videoTab];
@@ -257,7 +248,7 @@ export default function InicioPage() {
           </div>
         </section>
 
-        {/* Termômetro do 1º Contrato */}
+        {/* Termômetro do Caixa Rápido */}
         <section
           className={`rsd-card ${styles.thermoCard}`}
           data-tour="termometro"
@@ -265,66 +256,49 @@ export default function InicioPage() {
           <div className={styles.cardHeadRow} style={{ marginBottom: 4 }}>
             <div>
               <div className={styles.cardEyebrow}>Progresso real</div>
-              <h2 className={styles.cardTitle}>Termômetro do 1º Contrato</h2>
+              <h2 className={styles.cardTitle}>Caixa Rápido · 6 Aulas</h2>
             </div>
           </div>
 
           <div className={styles.milestones}>
-            <Link
-              href="/vender/lista-20"
-              className={`${styles.msItem} ${mappedCount >= 5 ? styles.msDone : ""}`}
-            >
-              <div className={styles.msVal}>{mappedCount}/20</div>
-              <span className={styles.msLabel}>Lista</span>
-            </Link>
-            <Link
-              href="/vender/lista-20"
-              className={`${styles.msItem} ${escutasCount > 0 ? styles.msDone : ""}`}
-            >
-              <div className={styles.msVal}>{escutasCount}</div>
-              <span className={styles.msLabel}>Escutas</span>
-            </Link>
-            <Link
-              href="/vender/reunioes"
-              className={`${styles.msItem} ${meetingsCount > 0 ? styles.msDone : ""}`}
-            >
-              <div className={styles.msVal}>{meetingsCount}</div>
-              <span className={styles.msLabel}>Reuniões</span>
-            </Link>
-            <Link
-              href="/vender/propostas"
-              className={`${styles.msItem} ${sentProposalsCount > 0 ? styles.msDone : ""}`}
-            >
-              <div className={styles.msVal}>{sentProposalsCount}</div>
-              <span className={styles.msLabel}>Propostas</span>
-            </Link>
-            <Link
-              href="/vender/crm"
-              className={`${styles.msItem} ${closedContractsCount > 0 ? styles.msDone : ""}`}
-            >
-              <div className={styles.msVal}>{closedContractsCount}</div>
-              <span className={styles.msLabel}>Contrato</span>
-            </Link>
+            {CAIXA_RAPIDO_LESSONS.map((lesson) => {
+              const done = state.completedLessonIds.includes(lesson.id);
+              return (
+                <Link
+                  key={lesson.id}
+                  href={`/caixa-rapido/aula/${lesson.id}`}
+                  className={`${styles.msItem} ${done ? styles.msDone : ""}`}
+                >
+                  <div className={styles.msVal}>
+                    {done ? "✓" : `0${lesson.number}`}
+                  </div>
+                  <span className={styles.msLabel}>
+                    Aula {lesson.number}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
         {/* Card Próximo Passo */}
         <Link
-          href="/vender/lista-20"
+          href={`/caixa-rapido/aula/${nextCaixaLesson.id}`}
           className={`rsd-card ${styles.passoCard}`}
           data-gesto="cartao"
         >
-          <span className={styles.cardEyebrow}>Próximo passo da semana</span>
+          <span className={styles.cardEyebrow}>
+            Caixa Rápido · {caixaDoneCount}/{CAIXA_RAPIDO_LESSONS.length} aulas
+          </span>
           <div className={styles.passoTitle}>
-            Fazer 1 conversa curta de escuta hoje
+            Aula {nextCaixaLesson.number}: {nextCaixaLesson.title}
           </div>
           <p style={{ fontSize: "var(--rsd-fs-meta)", color: "var(--rsd-tinta-2)" }}>
-            Sem empurrar venda: escolha 1 negócio do bairro que você já conhece e
-            pergunte como está o atendimento no WhatsApp.
+            {nextCaixaLesson.subtitle}
           </p>
           <div>
             <span className="rsd-btn rsd-btn-primary rsd-btn-sm">
-              Abrir Lista dos 20
+              Abrir Caixa Rápido
               <span data-seta>
                 <ArrowRight size={15} />
               </span>
@@ -332,52 +306,45 @@ export default function InicioPage() {
           </div>
         </Link>
 
-        {/* Card Hoje (Pendências CRM) */}
+        {/* Card Hoje (Aulas do Caixa Rápido) */}
         <section
           className={`rsd-card ${styles.hojeCard}`}
           data-tour="hoje-vendas"
         >
           <div className={styles.cardHeadRow}>
-            <h2 className={styles.cardTitle}>Hoje</h2>
+            <h2 className={styles.cardTitle}>Caixa Rápido</h2>
             <Link
-              href="/vender/crm?filtro=atrasadas"
+              href="/caixa-rapido"
               className={styles.tzLink}
               style={{ fontSize: "var(--rsd-fs-micro)" }}
               data-gesto="link"
             >
-              Ver atrasadas no CRM
+              Ver todas as aulas
             </Link>
           </div>
 
-          {overdueDeals.length === 0 ? (
-            <p style={{ fontSize: "var(--rsd-fs-meta)", color: "var(--rsd-tinta-2)" }}>
-              Nenhuma conversa atrasada. Ótimo ritmo!
-            </p>
-          ) : (
-            <div style={{ display: "grid", gap: 4 }}>
-              {overdueDeals.map((deal) => (
-                <Link
-                  key={deal.id}
-                  href={`/vender/crm/${deal.id}`}
-                  className={styles.overdueRow}
-                  data-gesto="linha"
-                >
-                  <span className={styles.overdueDate}>
-                    {deal.nextActionDue.slice(8, 10)}/{deal.nextActionDue.slice(5, 7)}
-                  </span>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div className={styles.overdueTitle}>{deal.companyName}</div>
-                    <div className={styles.overdueSub}>
-                      Atrasada · {deal.nextActionTitle}
-                    </div>
+          <div style={{ display: "grid", gap: 4 }}>
+            {CAIXA_RAPIDO_LESSONS.slice(0, 3).map((lesson) => (
+              <Link
+                key={lesson.id}
+                href={`/caixa-rapido/aula/${lesson.id}`}
+                className={styles.overdueRow}
+                data-gesto="linha"
+              >
+                <span className={styles.overdueDate}>0{lesson.number}</span>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div className={styles.overdueTitle}>
+                    {lesson.title}
+                    {lesson.instructor ? ` (${lesson.instructor})` : ""}
                   </div>
-                  <span data-seta style={{ color: "var(--rsd-tinta-3)" }}>
-                    <ArrowRight size={15} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
+                  <div className={styles.overdueSub}>{lesson.subtitle}</div>
+                </div>
+                <span data-seta style={{ color: "var(--rsd-tinta-3)" }}>
+                  <ArrowRight size={15} />
+                </span>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* Card de Progresso do Curso */}

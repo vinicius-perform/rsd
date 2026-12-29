@@ -94,6 +94,20 @@ export interface CourseModule {
   lessons: Lesson[];
 }
 
+export interface CaixaRapidoLesson {
+  id: string;
+  number: number;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  instructor?: string;
+  duration: string;
+  summary: string;
+  videoPreviewLabel: string;
+  topics: string[];
+  materials: LessonMaterial[];
+}
+
 export interface MentorshipSession {
   id: string;
   dateIso: string;

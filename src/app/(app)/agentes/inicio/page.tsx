@@ -39,10 +39,10 @@ export default function AgentesInicioPage() {
           href: "/agentes/estudio",
         },
       ]}
-      closingTitle="Já escolheu seu primeiro agente de foco?"
-      closingText="Leve a demonstração no celular para começar suas conversas de escuta no bairro na Fase 3."
-      closingCtaLabel="Ir para Lista dos 20"
-      closingHref="/vender/lista-20"
+      closingTitle="Pronto para acelerar no Caixa Rápido?"
+      closingText="Avance para as aulas práticas de produto, oferta, IA, tráfego e atendimento na Fase 3."
+      closingCtaLabel="Ir para Caixa Rápido"
+      closingHref="/caixa-rapido"
     />
   );
 }

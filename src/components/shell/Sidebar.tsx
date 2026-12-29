@@ -10,10 +10,10 @@ import {
   Headphones,
   Home,
   Search,
-  TrendingUp,
+  Zap,
 } from "lucide-react";
 import { getActivePhaseId, NAV_PHASES } from "@/config/navigation";
-import { COURSE_MODULES } from "@/lib/data/seed";
+import { CAIXA_RAPIDO_LESSONS, COURSE_MODULES } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./Sidebar.module.css";
 
@@ -21,7 +21,7 @@ const PHASE_ICONS = {
   painel: Home,
   trilha: BookOpen,
   agentes: Bot,
-  vender: TrendingUp,
+  "caixa-rapido": Zap,
 } as const;
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
@@ -30,15 +30,19 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const collapsed = state.sidebarCollapsed;
   const activePhase = getActivePhaseId(pathname);
 
-  const totalLessons = COURSE_MODULES.reduce(
-    (sum, m) => sum + m.lessons.length,
-    0
+  const courseLessonIds = new Set(
+    COURSE_MODULES.flatMap((m) => m.lessons.map((l) => l.id))
   );
+  const completedCourseCount = state.completedLessonIds.filter((id) =>
+    courseLessonIds.has(id)
+  ).length;
   const progressPct = Math.round(
-    (state.completedLessonIds.length / Math.max(1, totalLessons)) * 100
+    (completedCourseCount / Math.max(1, courseLessonIds.size)) * 100
   );
-  const mappedBusinesses = state.businesses.length;
-  const phaseOrder = ["painel", "trilha", "agentes", "vender"];
+  const caixaCompletedCount = CAIXA_RAPIDO_LESSONS.filter((l) =>
+    state.completedLessonIds.includes(l.id)
+  ).length;
+  const phaseOrder = ["painel", "trilha", "agentes", "caixa-rapido"];
   const activePhaseIndex = activePhase ? phaseOrder.indexOf(activePhase) : -1;
 
   return (
@@ -93,8 +97,8 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
                 subLabel = `Trilha 8 sem · ${progressPct}%`;
               } else if (phase.id === "agentes") {
                 subLabel = "3 validados";
-              } else if (phase.id === "vender") {
-                subLabel = `Lista ${mappedBusinesses}/20`;
+              } else if (phase.id === "caixa-rapido") {
+                subLabel = `${caixaCompletedCount}/${CAIXA_RAPIDO_LESSONS.length} aulas`;
               }
 
               return (
@@ -138,7 +142,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
                           pathname === sub.href ||
                           (sub.href !== "/agentes" &&
                             sub.href !== "/trilha/inicio" &&
-                            sub.href !== "/vender/inicio" &&
+                            sub.href !== "/caixa-rapido" &&
                             pathname.startsWith(`${sub.href}/`));
                         return (
                           <Link

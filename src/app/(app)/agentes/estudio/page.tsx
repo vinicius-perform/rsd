@@ -91,7 +91,7 @@ function EstudioInner() {
       includesLgpdClause: template.hasHealthLgpdWarning,
       includesWhatsappClause: true,
     });
-    router.push(`/vender/propostas/${prop.id}`);
+    router.push(`/proposta/${prop.publicToken}`);
   };
 
   return (
