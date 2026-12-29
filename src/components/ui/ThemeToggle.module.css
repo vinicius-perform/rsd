@@ -1,0 +1,74 @@
+.btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rsd-r-pilula);
+  background: var(--rsd-superficie);
+  border: 1px solid var(--rsd-linha);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rsd-tinta);
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-out),
+    border-color var(--app-motion-state) var(--rsd-ease-out),
+    transform var(--app-motion-touch) var(--rsd-ease-snap);
+}
+
+.btn:hover {
+  background: var(--rsd-realce);
+  border-color: var(--rsd-linha-forte);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.svg {
+  width: 19px;
+  height: 19px;
+  overflow: visible;
+}
+
+.core {
+  transform-origin: center;
+  transition: transform 0.34s var(--rsd-ease-out);
+}
+
+.maskCut {
+  transition: transform 0.34s var(--rsd-ease-out);
+}
+
+.rays {
+  transform-origin: center;
+  transition:
+    transform 0.34s var(--rsd-ease-out),
+    opacity 0.22s var(--rsd-ease-out);
+}
+
+/* Estado Claro -> exibe Lua (clicar vai para Escuro) */
+.isLight .core {
+  transform: scale(1.45);
+}
+
+.isLight .maskCut {
+  transform: translate(-5px, 3px);
+}
+
+.isLight .rays {
+  transform: rotate(-90deg) scale(0.5);
+  opacity: 0;
+}
+
+/* Estado Escuro -> exibe Sol (clicar vai para Claro) */
+.isDark .core {
+  transform: scale(1);
+}
+
+.isDark .maskCut {
+  transform: translate(12px, -12px);
+}
+
+.isDark .rays {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}

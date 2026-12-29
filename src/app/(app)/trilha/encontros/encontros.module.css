@@ -1,0 +1,91 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: var(--rsd-fs-destaque);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  font-size: var(--rsd-fs-apoio);
+  color: var(--rsd-tinta-2);
+  margin-top: 4px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.sessionCard {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.datePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--rsd-fonte-mono);
+  font-size: var(--rsd-fs-micro);
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--rsd-realce);
+  color: var(--rsd-tinta);
+}
+
+.recList {
+  display: grid;
+  gap: 12px;
+}
+
+.recRow {
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.modalScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--rsd-scrim);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal {
+  width: min(640px, 100%);
+  background: var(--rsd-flutuante);
+  border: 1px solid var(--rsd-linha);
+  border-radius: var(--rsd-r-card);
+  padding: 24px;
+  box-shadow: var(--rsd-sombra-flutuante);
+  animation: rsd-modal-in 0.22s var(--rsd-ease-out);
+}

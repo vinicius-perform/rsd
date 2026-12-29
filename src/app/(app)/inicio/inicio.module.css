@@ -1,0 +1,472 @@
+.wrap {
+  container-type: inline-size;
+  container-name: inicio;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.92fr);
+  grid-template-areas:
+    "video boas"
+    "hoje1h termometro"
+    "curso passo"
+    "curso hoje";
+  gap: 18px;
+  align-items: start;
+}
+
+.mosaic > * {
+  min-width: 0;
+}
+
+.videoCard {
+  grid-area: video;
+  padding: 20px;
+  animation: rsd-escala 0.42s var(--rsd-ease-mola);
+}
+
+.videoTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #1d1d24, #0e0e11 74%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  animation: rsd-video-abre 0.48s var(--rsd-ease-out);
+}
+
+.stageBadgeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stageChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  font-size: var(--rsd-fs-micro);
+  font-weight: 600;
+}
+
+.playCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin: auto 0;
+}
+
+.playBtn {
+  width: 66px;
+  height: 66px;
+  border-radius: 999px;
+  background: #cef52a;
+  color: #0e0e11;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 10px rgba(206, 245, 42, 0.22);
+  transition: transform 0.2s var(--rsd-ease-mola), box-shadow 0.2s;
+}
+
+.playBtn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 14px rgba(206, 245, 42, 0.32);
+}
+
+.stageTitle {
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  font-weight: 700;
+  max-width: 34ch;
+}
+
+.stageDesc {
+  font-size: var(--rsd-fs-meta);
+  color: rgba(234, 242, 240, 0.78);
+  max-width: 48ch;
+}
+
+.playerBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--rsd-fonte-mono);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.scrubber {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.scrubberFill {
+  height: 100%;
+  background: #cef52a;
+  border-radius: 999px;
+  transition: width 0.3s var(--rsd-ease-out);
+}
+
+/* Card Sua 1 hora de hoje */
+.oneHourCard {
+  grid-area: hoje1h;
+  padding: 20px 22px;
+  animation: rsd-escala 0.44s var(--rsd-ease-mola) 0.05s backwards;
+}
+
+.cardHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cardEyebrow {
+  font-size: var(--rsd-fs-micro);
+  font-weight: 600;
+  color: var(--rsd-tinta-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cardTitle {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.taskList {
+  display: grid;
+  gap: 10px;
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--rsd-r-item);
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-inner);
+  transition: border-color var(--app-motion-state), background-color var(--app-motion-state);
+}
+
+.taskItemDone {
+  background: var(--rsd-inner);
+  border-color: var(--rsd-linha-forte);
+  opacity: 0.78;
+}
+
+.taskCheck {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+
+.checkCircle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--rsd-linha-forte);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--rsd-marca-inversa);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkCircleDone {
+  background: var(--rsd-marca);
+  border-color: var(--rsd-marca);
+}
+
+.taskTitle {
+  font-size: var(--rsd-fs-apoio);
+  font-weight: 600;
+}
+
+.taskItemDone .taskTitle {
+  text-decoration: line-through;
+  color: var(--rsd-tinta-2);
+}
+
+.taskMeta {
+  font-size: var(--rsd-fs-micro);
+  color: var(--rsd-tinta-3);
+  font-family: var(--rsd-fonte-mono);
+}
+
+/* Card de Progresso do Curso */
+.courseCard {
+  grid-area: curso;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  animation: rsd-escala 0.46s var(--rsd-ease-mola) 0.1s backwards;
+}
+
+.progressTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--rsd-linha);
+  overflow: hidden;
+  margin-top: 7px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--rsd-marca);
+  box-shadow: inset 0 0 0 1px rgba(14, 14, 17, 0.12);
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: rsd-preencher 0.65s var(--rsd-ease-out);
+}
+
+/* Coluna Direita */
+.boasCard {
+  grid-area: boas;
+  padding: 22px;
+  animation: rsd-escala 0.42s var(--rsd-ease-mola) 0.04s backwards;
+}
+
+.boasTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dateText {
+  font-size: var(--rsd-fs-apoio);
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.tzRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--rsd-fs-micro);
+  color: var(--rsd-tinta-2);
+  margin-top: 3px;
+}
+
+.tzLink {
+  color: var(--rsd-marca-texto);
+  font-weight: 600;
+}
+
+.boasHeading {
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.boasName {
+  display: block;
+  color: var(--rsd-marca-texto);
+}
+
+/* Termômetro do 1º Contrato */
+.thermoCard {
+  grid-area: termometro;
+  padding: 20px 22px;
+  animation: rsd-escala 0.44s var(--rsd-ease-mola) 0.08s backwards;
+}
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.msItem {
+  text-align: center;
+  padding: 9px 4px;
+  border-radius: 12px;
+  background: var(--rsd-inner);
+  border: 1px solid var(--rsd-linha);
+}
+
+.msDone {
+  background: #cef52a;
+  border-color: #cef52a;
+}
+
+.msVal {
+  font-family: var(--rsd-fonte-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--rsd-tinta);
+}
+
+.msDone .msVal {
+  color: #0e0e11;
+}
+
+.msLabel {
+  font-size: 0.66rem;
+  color: var(--rsd-tinta-3);
+  margin-top: 2px;
+  display: block;
+}
+
+.msDone .msLabel {
+  color: #0e0e11;
+  opacity: 0.78;
+}
+
+/* Card Próximo passo */
+.passoCard {
+  grid-area: passo;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rsd-escala 0.46s var(--rsd-ease-mola) 0.12s backwards;
+}
+
+.passoTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Card Hoje */
+.hojeCard {
+  grid-area: hoje;
+  padding: 20px 22px;
+  animation: rsd-escala 0.48s var(--rsd-ease-mola) 0.16s backwards;
+}
+
+.overdueRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 10px;
+  margin: 0 -10px;
+  border-radius: 12px;
+}
+
+.overdueRow:hover {
+  background: var(--rsd-realce);
+}
+
+.overdueDate {
+  font-family: var(--rsd-fonte-mono);
+  font-size: var(--rsd-fs-meta);
+  font-weight: 600;
+  color: var(--rsd-atencao);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.overdueTitle {
+  font-size: var(--rsd-fs-apoio);
+  font-weight: 600;
+}
+
+.overdueSub {
+  font-size: var(--rsd-fs-micro);
+  color: var(--rsd-tinta-2);
+}
+
+@container inicio (max-width: 960px) {
+  .mosaic {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "boas"
+      "video"
+      "hoje1h"
+      "termometro"
+      "passo"
+      "hoje"
+      "curso";
+  }
+
+  .courseCard {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@container inicio (max-width: 560px) {
+  .videoCard,
+  .boasCard,
+  .oneHourCard,
+  .thermoCard,
+  .passoCard,
+  .hojeCard,
+  .courseCard {
+    padding: 16px;
+  }
+
+  .stage {
+    aspect-ratio: auto;
+    min-height: 248px;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .playBtn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stageTitle {
+    font-size: 1rem;
+  }
+
+  .stageDesc {
+    font-size: 0.76rem;
+  }
+
+  .milestones {
+    gap: 4px;
+  }
+
+  .msVal {
+    font-size: 0.78rem;
+  }
+}

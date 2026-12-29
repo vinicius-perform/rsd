@@ -1,0 +1,41 @@
+.banner {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 45;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--rsd-flutuante);
+  border: 1px solid var(--rsd-linha);
+  border-radius: var(--rsd-r-card);
+  box-shadow: var(--rsd-sombra-flutuante);
+  padding: 18px;
+  animation: rsd-cookie-in 0.32s var(--rsd-ease-out);
+}
+
+.text {
+  font-size: var(--rsd-fs-meta);
+  color: var(--rsd-tinta-2);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.link {
+  color: var(--rsd-marca-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 899px) {
+  .banner {
+    right: 16px;
+    left: 16px;
+    bottom: 96px;
+    width: auto;
+  }
+}

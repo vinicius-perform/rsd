@@ -1,0 +1,27 @@
+.clock {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--rsd-fonte-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--rsd-tinta-2);
+  line-height: 1;
+}
+
+.slot {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.08em;
+}
+
+.digit {
+  display: inline-block;
+  animation: rsd-clock-in 0.34s var(--rsd-ease-mola);
+}
+
+.colon {
+  margin: 0 1px;
+  opacity: 0.7;
+}

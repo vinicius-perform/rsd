@@ -1,0 +1,177 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: var(--rsd-fs-destaque);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  font-size: var(--rsd-fs-apoio);
+  color: var(--rsd-tinta-2);
+  margin-top: 4px;
+  max-width: 62ch;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.searchWrap {
+  position: relative;
+  width: min(320px, 100%);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rsd-tinta-3);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-left: 40px !important;
+}
+
+.modulesGrid {
+  display: grid;
+  gap: 20px;
+}
+
+.modCard {
+  padding: 24px;
+  animation: rsd-escala 0.36s var(--rsd-ease-out);
+}
+
+.modHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rsd-linha);
+}
+
+.modTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 6px 0 4px;
+}
+
+.modOutcome {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--rsd-fs-meta);
+  color: var(--rsd-marca-texto);
+  font-weight: 600;
+}
+
+.progressBox {
+  min-width: 190px;
+}
+
+.track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--rsd-realce);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.fill {
+  height: 100%;
+  background: var(--rsd-marca);
+  border-radius: 999px;
+}
+
+.lessonList {
+  display: grid;
+  gap: 10px;
+}
+
+.lessonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--rsd-r-item);
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-canvas);
+}
+
+.lessonRow:hover {
+  border-color: var(--rsd-marca);
+  background: var(--rsd-marca-nevoa);
+}
+
+.lessonLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lessonDot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rsd-linha-forte);
+  background: var(--rsd-superficie);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--rsd-fonte-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.lessonDotDone {
+  background: var(--rsd-marca);
+  border-color: var(--rsd-marca);
+  color: var(--rsd-marca-inversa);
+}
+
+.lessonTitle {
+  font-size: var(--rsd-fs-apoio);
+  font-weight: 600;
+}
+
+.lessonMeta {
+  font-size: var(--rsd-fs-micro);
+  color: var(--rsd-tinta-2);
+  margin-top: 3px;
+}
+
+.lessonRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .lessonRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

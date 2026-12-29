@@ -1,0 +1,112 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: var(--rsd-fs-destaque);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.gateBanner {
+  padding: 16px 20px;
+  border-radius: var(--rsd-r-card);
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-superficie);
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.gateReady {
+  background: var(--rsd-marca-nevoa);
+  border-color: var(--rsd-marca);
+}
+
+.stepCard {
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.stepRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--rsd-r-item);
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-canvas);
+  text-align: left;
+  width: 100%;
+  transition: border-color var(--app-motion-state), background-color var(--app-motion-state);
+}
+
+.stepRow:hover {
+  border-color: var(--rsd-marca);
+}
+
+.stepRowDone {
+  background: var(--rsd-marca-nevoa);
+  border-color: color-mix(in srgb, var(--rsd-marca) 30%, var(--rsd-linha));
+}
+
+.stepGate {
+  border-left: 4px solid var(--rsd-atencao);
+}
+
+.stepRowDone.stepGate {
+  border-left-color: var(--rsd-marca);
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--rsd-linha-forte);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--rsd-marca-inversa);
+}
+
+.checkDone {
+  background: var(--rsd-marca);
+  border-color: var(--rsd-marca);
+}
+
+.sideCard {
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.toolRow {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--rsd-canvas);
+  border: 1px solid var(--rsd-linha);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

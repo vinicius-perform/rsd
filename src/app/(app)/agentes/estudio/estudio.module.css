@@ -1,0 +1,101 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 20px;
+  view-transition-name: estudio-cabecalho;
+}
+
+.title {
+  font-size: var(--rsd-fs-destaque);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  view-transition-name: estudio-painel;
+}
+
+.sideCard {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.projBtn {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-canvas);
+  transition: border-color var(--app-motion-state), background-color var(--app-motion-state);
+}
+
+.projBtn:hover,
+.projBtnActive {
+  border-color: var(--rsd-marca);
+  background: var(--rsd-marca-nevoa);
+}
+
+.mainCard {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  animation: rsd-escala 0.34s var(--rsd-ease-out);
+}
+
+.formGrid {
+  display: grid;
+  gap: 14px;
+}
+
+.stackGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.stackCard {
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--rsd-linha);
+  background: var(--rsd-canvas);
+  transition: border-color var(--app-motion-state), background-color var(--app-motion-state);
+}
+
+.stackCardActive {
+  border-color: var(--rsd-marca);
+  background: var(--rsd-marca-nevoa);
+}
+
+.promptBox {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-canvas);
+}
+
+.promptPre {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--rsd-superficie);
+  border: 1px solid var(--rsd-linha);
+  font-size: var(--rsd-fs-meta);
+  color: var(--rsd-tinta-2);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,82 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: var(--rsd-fs-destaque);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.simGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.scenarioBtn {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--rsd-linha);
+  background: var(--rsd-canvas);
+  transition: border-color var(--app-motion-state), background-color var(--app-motion-state);
+}
+
+.scenarioBtnActive {
+  border-color: var(--rsd-marca);
+  background: var(--rsd-marca-nevoa);
+}
+
+.feedbackCard {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--rsd-marca-nevoa);
+  border: 1px solid color-mix(in srgb, var(--rsd-marca) 28%, transparent);
+  animation: rsd-entrada 0.24s var(--rsd-ease-out);
+}
+
+.modalScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--rsd-scrim);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal {
+  width: min(500px, 100%);
+  background: var(--rsd-flutuante);
+  border: 1px solid var(--rsd-linha);
+  border-radius: var(--rsd-r-card);
+  padding: 22px;
+  box-shadow: var(--rsd-sombra-flutuante);
+  animation: rsd-modal-in 0.22s var(--rsd-ease-out);
+}
+
+@media (max-width: 860px) {
+  .simGrid {
+    grid-template-columns: 1fr;
+  }
+}
