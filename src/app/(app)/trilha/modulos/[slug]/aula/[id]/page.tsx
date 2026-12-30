@@ -26,7 +26,6 @@ export default function AulaPage() {
     state,
     toggleLessonCompleted,
     toggleLessonSaved,
-    openMentorWithContext,
     notify,
   } = usePlatform();
 
@@ -54,7 +53,7 @@ export default function AulaPage() {
     <div>
       <div style={{ marginBottom: 14 }}>
         <div style={{ fontSize: "var(--rsd-fs-micro)", color: "var(--rsd-tinta-3)", fontWeight: 600 }}>
-          AULAS DA TRILHA
+          AULAS DE APRENDIZADO
         </div>
         <strong style={{ fontSize: "1rem" }}>{currentModule.title}</strong>
       </div>
@@ -115,6 +114,23 @@ export default function AulaPage() {
 
   return (
     <div>
+      <div style={{ marginBottom: 14 }}>
+        <Link
+          href="/trilha/inicio"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            minHeight: 44,
+            fontSize: 15,
+            fontWeight: 500,
+            color: "var(--rsd-tinta)",
+          }}
+        >
+          <ArrowLeft size={16} />
+          Aprendizado
+        </Link>
+      </div>
       <button
         type="button"
         className={`rsd-btn rsd-btn-outline rsd-btn-sm ${styles.mobileIndexBtn}`}
@@ -173,16 +189,13 @@ export default function AulaPage() {
                 {isSaved ? "Salva" : "Salvar"}
               </button>
 
-              <button
-                type="button"
+              <Link
+                href="/suporte"
                 className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                onClick={() =>
-                  openMentorWithContext(`Aula: ${lesson.title}`)
-                }
               >
                 <MessageSquareText size={15} />
                 Tirar dúvida
-              </button>
+              </Link>
             </div>
           </div>
 

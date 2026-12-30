@@ -3,7 +3,10 @@
 import { flushSync } from "react-dom";
 
 export function startSmartTransition(fn: () => void, type?: string): void {
-  if (typeof document === "undefined") {
+  if (
+    typeof document === "undefined" ||
+    document.documentElement.hasAttribute("data-entrada-sem-vt")
+  ) {
     fn();
     return;
   }

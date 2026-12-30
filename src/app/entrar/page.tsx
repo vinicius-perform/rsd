@@ -1,36 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
+import { useRef, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import {
-  createSupabaseBrowserClient,
   isSupabaseConfigured,
+  loadSupabaseBrowserClient,
 } from "@/lib/supabase/client";
+import { setDemoSessionActive } from "@/lib/auth/session";
 import { usePlatform } from "@/lib/store/PlatformProvider";
+import { useEntradaRSD } from "@/components/entrada/EntradaRSD";
 import { CookieBanner } from "@/components/ui/CookieBanner";
 import { ToastStack } from "@/components/ui/ToastStack";
 import styles from "./entrar.module.css";
 
+const DEMO_PASSWORD = "turmapiloto2026";
+const IS_DEV = process.env.NODE_ENV === "development";
+
 export default function EntrarPage() {
-  const router = useRouter();
-  const { brand, notify } = usePlatform();
+  const { state, notify } = usePlatform();
+  const { ativa: entradaAtiva, iniciarEntrada } = useEntradaRSD();
   const [email, setEmail] = useState("lucas.mendes@email.com");
-  const [password, setPassword] = useState("turmapiloto2026");
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const submittingRef = useRef(false);
+  const triIconRef = useRef<SVGSVGElement>(null);
+
   const hasSupabase = isSupabaseConfigured();
+  const isDark = state.profile.theme === "escuro";
+  const isBusy = loading || entradaAtiva;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current || isBusy) return;
+
+    submittingRef.current = true;
     setError("");
     setLoading(true);
 
     try {
       if (hasSupabase) {
-        const supabase = createSupabaseBrowserClient();
+        const supabase = await loadSupabaseBrowserClient();
         if (supabase) {
           const { error: authErr } = await supabase.auth.signInWithPassword({
             email,
@@ -38,154 +51,213 @@ export default function EntrarPage() {
           });
           if (authErr) {
             setError(authErr.message || "E-mail ou senha inválidos.");
+            submittingRef.current = false;
             setLoading(false);
             return;
           }
         }
+      } else if (password !== DEMO_PASSWORD) {
+        setError("E-mail ou senha inválidos.");
+        submittingRef.current = false;
+        setLoading(false);
+        return;
+      } else {
+        setDemoSessionActive();
       }
-      notify("Bem-vindo de volta! Vamos continuar.");
-      router.push("/inicio");
+
+      // Login confirmado: mede a posição real do triângulo verde no botão e dispara EntradaRSD
+      const iconEl = triIconRef.current;
+      const fallbackRect = new DOMRect(
+        window.innerWidth / 2 - 6,
+        window.innerHeight / 2 - 6,
+        12,
+        12
+      );
+      const iconRect = iconEl ? iconEl.getBoundingClientRect() : fallbackRect;
+      if (iconEl) {
+        iconEl.style.visibility = "hidden";
+      }
+
+      iniciarEntrada(iconRect, () => {
+        submittingRef.current = false;
+        setLoading(false);
+        if (iconEl) {
+          iconEl.style.visibility = "";
+        }
+        notify("Bem-vindo de volta! Vamos continuar.");
+      });
     } catch {
       setError("Não foi possível entrar agora. Tente novamente.");
-    } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
 
   return (
     <div className={styles.page}>
-      <div className={styles.ambient} aria-hidden="true">
-        <span className={styles.orbPrimary} />
-        <span className={styles.orbSecondary} />
-      </div>
+      {/* Coluna Esquerda — Login */}
+      <section className={styles.leftPane}>
+        <header className={styles.top}>
+          <Link
+            href="/inicio"
+            prefetch={false}
+            className={styles.brand}
+            aria-label="RSD — Rico Sem Diploma"
+          >
+            <img
+              src={
+                isDark
+                  ? "/brand/rsd-horizontal-escuro.svg"
+                  : "/brand/rsd-horizontal-claro.svg"
+              }
+              alt="RSD — Rico Sem Diploma"
+              className={styles.brandImg}
+            />
+          </Link>
 
-      <header className={styles.top}>
-        <Link href="/inicio" className={styles.brand}>
-          <span>{brand.wordmarkPrimary}</span>
-          <span className={styles.accent}>{brand.wordmarkAccent}</span>
-        </Link>
-        <Link
-          href="/suporte"
-          className={`rsd-btn rsd-btn-ghost rsd-btn-sm ${styles.helpLink}`}
-        >
-          Preciso de ajuda
-        </Link>
-      </header>
+          <Link
+            href="/suporte"
+            prefetch={false}
+            className={styles.helpLink}
+            data-gesto="link"
+          >
+            Preciso de ajuda
+          </Link>
+        </header>
 
-      <main className={styles.center}>
-        <div className={styles.box}>
-          <div className={styles.header}>
-            <span className={styles.popupPill}>
-              <span className={styles.popupDot} aria-hidden="true" />
-              Área do Aluno
-            </span>
-            <h1 className={styles.title}>Bem-vindo de volta</h1>
-            <p className={styles.sub}>
-              Acesse sua conta para continuar de onde você parou.
+        <main className={styles.formCenter}>
+          <div className={styles.formBox}>
+            <div className={styles.header}>
+              <h1 className={styles.title}>Entrar</h1>
+              <p className={styles.sub}>Continue de onde você parou.</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className={styles.form}>
+              <div className={styles.field}>
+                <label htmlFor="email" className={styles.label}>
+                  E-mail
+                </label>
+                <div className={styles.pillBox}>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="voce@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={styles.pillInput}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.field}>
+                <div className={styles.labelRow}>
+                  <label htmlFor="senha" className={styles.label}>
+                    Senha
+                  </label>
+                  <button
+                    type="button"
+                    data-gesto="link"
+                    className={styles.forgot}
+                    onClick={() =>
+                      notify(
+                        "Link de recuperação será enviado via Supabase Auth quando configurado.",
+                        "neutral"
+                      )
+                    }
+                  >
+                    Esqueci minha senha
+                  </button>
+                </div>
+                <div className={styles.pillBox}>
+                  <input
+                    id="senha"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    autoComplete="current-password"
+                    placeholder="Sua senha"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className={styles.pillInput}
+                  />
+                  <button
+                    type="button"
+                    className={styles.eyeBtn}
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <div className={styles.error} role="alert">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isBusy}
+                className={styles.submitBtn}
+              >
+                <span>{loading ? "Entrando..." : "Entrar"}</span>
+                <svg
+                  ref={triIconRef}
+                  className={styles.submitTri}
+                  viewBox="0 0 30 30"
+                  aria-hidden="true"
+                >
+                  <path fill="#CEF52A" d="M0 0H30V30Z" />
+                </svg>
+              </button>
+
+              {!hasSupabase && IS_DEV && (
+                <p className={styles.demoHint}>
+                  <span className={styles.demoDot} aria-hidden="true" />
+                  Modo demonstração (desenvolvimento)
+                </p>
+              )}
+            </form>
+          </div>
+        </main>
+      </section>
+
+      {/* Coluna Direita — Painel RSD */}
+      <aside className={styles.rightPane} aria-label="Sobre a plataforma RSD">
+        <div className={styles.showcaseCard}>
+          <svg
+            className={styles.heroMark}
+            viewBox="0 0 88 100"
+            aria-hidden="true"
+          >
+            <path
+              fill="#1C1C21"
+              fillRule="evenodd"
+              d="M0 0H50L88 38V60A40 40 0 0 1 48 100H0ZM22 22V78H48A18 18 0 0 0 66 60V47L41 22Z"
+            />
+            <path fill="#CEF52A" d="M58 0H88V30Z" />
+          </svg>
+
+          <div className={styles.heroCopy}>
+            <h2 className={styles.heroTitle}>
+              O Pix não
+              <br />
+              pede diploma.
+            </h2>
+            <p className={styles.heroSub}>
+              Aprenda IA e ganhe dinheiro
+              <br />
+              resolvendo problema de verdade.
             </p>
           </div>
-
-          <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.field}>
-              <label htmlFor="email" className={styles.labelRow}>
-                <span>E-mail</span>
-              </label>
-              <div className={styles.pillBox}>
-                <Mail size={17} className={styles.fieldIcon} />
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={styles.pillInput}
-                />
-              </div>
-            </div>
-
-            <div className={styles.field}>
-              <div className={styles.labelRow}>
-                <label htmlFor="senha">Senha</label>
-                <button
-                  type="button"
-                  data-gesto="link"
-                  className={styles.forgot}
-                  onClick={() =>
-                    notify(
-                      "Link de recuperação será enviado via Supabase Auth quando configurado.",
-                      "neutral"
-                    )
-                  }
-                >
-                  Esqueci minha senha
-                </button>
-              </div>
-              <div className={styles.pillBox}>
-                <Lock size={17} className={styles.fieldIcon} />
-                <input
-                  id="senha"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className={styles.pillInput}
-                />
-                <button
-                  type="button"
-                  className={styles.eyeBtn}
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  aria-pressed={showPassword}
-                >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-                </button>
-              </div>
-            </div>
-
-            {error && <div className={styles.error}>{error}</div>}
-
-            {!hasSupabase && (
-              <div className={styles.demoNote}>
-                <strong
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    color: "var(--rsd-marca-texto)",
-                  }}
-                >
-                  <ShieldCheck size={14} /> Modo Demonstração Ativo
-                </strong>
-                <p style={{ marginTop: 4 }}>
-                  Clique em Entrar para explorar a conta exemplo (Lucas). Para
-                  login real, configure as chaves do Supabase em{" "}
-                  <code>.env.local</code>.
-                </p>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className={`rsd-btn rsd-btn-primary rsd-btn-lg ${styles.submitBtn}`}
-              data-gesto="linha"
-            >
-              <span>{loading ? "Entrando..." : "Entrar"}</span>
-              {!loading && (
-                <span data-seta>
-                  <ArrowRight size={17} />
-                </span>
-              )}
-            </button>
-          </form>
         </div>
-      </main>
+      </aside>
 
-      <footer className={styles.footer}>{brand.footerPoweredBy}</footer>
-
-      <CookieBanner />
+      <CookieBanner placement="left" />
       <ToastStack />
     </div>
   );

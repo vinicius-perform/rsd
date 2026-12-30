@@ -1,0 +1,81 @@
+.base {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+
+.hero {
+  position: absolute;
+  overflow: visible;
+  height: 460px;
+  width: auto;
+  right: 32px;
+  top: 32px;
+}
+
+.video {
+  position: absolute;
+  overflow: visible;
+  height: 128%;
+  width: auto;
+  right: 28px;
+  top: 28px;
+}
+
+.faixa {
+  position: absolute;
+  overflow: visible;
+  height: 340px;
+  width: auto;
+  right: 300px;
+  top: 20px;
+}
+
+.vazio {
+  width: 52px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.dHero {
+  fill: var(--rsd-marca-d-hero);
+}
+
+.dVideo {
+  fill: var(--rsd-marca-d-video);
+}
+
+.dVazio {
+  fill: currentColor;
+}
+
+.tri {
+  fill: var(--rsd-marca);
+}
+
+@media (max-width: 1540px) {
+  .hero {
+    height: 330px;
+  }
+
+  .faixa {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero {
+    height: 230px;
+    right: 20px;
+    top: 20px;
+  }
+
+  .video {
+    right: 16px;
+    top: 16px;
+  }
+
+  .faixa {
+    display: none;
+  }
+}

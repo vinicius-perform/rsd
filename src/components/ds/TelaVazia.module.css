@@ -1,0 +1,28 @@
+.vazio {
+  background: var(--rsd-superficie);
+  border-radius: 20px;
+  padding: 44px 28px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--rsd-tinta);
+}
+
+.title {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.desc {
+  font-size: 15px;
+  color: var(--rsd-tinta-2);
+  max-width: 42ch;
+}
+
+.btn {
+  margin-top: 14px;
+}

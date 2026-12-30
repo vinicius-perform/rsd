@@ -1,23 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import {
-  Camera,
-  ChevronDown,
-  Save,
-  Trash2,
-  Upload,
-} from "lucide-react";
+import { LogOut } from "lucide-react";
+import { Abas, Botao, Campo, CampoSelect } from "@/components/ds";
+import { useSignOut } from "@/components/auth/SignOutProvider";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./conta.module.css";
 
 const TIMEZONES = [
-  { id: "America/Sao_Paulo", label: "Brasília · GMT−3" },
-  { id: "America/Manaus", label: "Manaus · GMT−4" },
-  { id: "Europe/Lisbon", label: "Lisboa · GMT+0" },
-  { id: "America/New_York", label: "Nova York · GMT−5" },
+  { id: "America/Sao_Paulo", label: "Brasília, GMT-3" },
+  { id: "America/Manaus", label: "Manaus, GMT-4" },
+  { id: "Europe/Lisbon", label: "Lisboa, GMT+0" },
+  { id: "America/New_York", label: "Nova York, GMT-5" },
 ];
+
+type ThemeChoice = "claro" | "escuro" | "auto";
 
 function resizeImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -49,30 +46,65 @@ function resizeImageToDataUrl(file: File): Promise<string> {
 }
 
 export default function ContaPage() {
-  const { state, updateProfile, notify } = usePlatform();
+  const { state, hydrated, updateProfile, setTheme, notify } = usePlatform();
+  const { signingOut, requestSignOut, setHasUnsavedAccountChanges } =
+    useSignOut();
 
   const [name, setName] = useState(state.profile.name);
   const [email, setEmail] = useState(state.profile.email);
   const [whatsapp, setWhatsapp] = useState(state.profile.commercialWhatsapp);
   const [timezone, setTimezone] = useState(state.profile.timezone);
-  const [photoMenuOpen, setPhotoMenuOpen] = useState(false);
-  const [dragging, setDragging] = useState(false);
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(
+    state.profile.theme
+  );
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
 
+  const syncedRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onClickOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setPhotoMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, []);
+    if (!hydrated || syncedRef.current) return;
+    syncedRef.current = true;
+    setName(state.profile.name);
+    setEmail(state.profile.email);
+    setWhatsapp(state.profile.commercialWhatsapp);
+    setTimezone(state.profile.timezone);
+    setThemeChoice(state.profile.theme);
+  }, [
+    hydrated,
+    state.profile.name,
+    state.profile.email,
+    state.profile.commercialWhatsapp,
+    state.profile.timezone,
+    state.profile.theme,
+  ]);
+
+  // Mantém a seleção visual de tema alinhada quando alterado pelo menu mobile
+  useEffect(() => {
+    if (themeChoice !== "auto" && themeChoice !== state.profile.theme) {
+      setThemeChoice(state.profile.theme);
+    }
+  }, [state.profile.theme, themeChoice]);
+
+  useEffect(() => {
+    if (themeChoice !== "auto") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => setTheme(mq.matches ? "escuro" : "claro");
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [themeChoice, setTheme]);
+
+  const isDirty =
+    name.trim() !== state.profile.name.trim() ||
+    email.trim() !== state.profile.email.trim() ||
+    whatsapp.trim() !== state.profile.commercialWhatsapp.trim() ||
+    timezone !== state.profile.timezone;
+
+  useEffect(() => {
+    setHasUnsavedAccountChanges(isDirty);
+    return () => setHasUnsavedAccountChanges(false);
+  }, [isDirty, setHasUnsavedAccountChanges]);
 
   const handlePhotoFile = async (file: File | undefined) => {
     if (!file) return;
@@ -87,25 +119,45 @@ export default function ContaPage() {
     try {
       const dataUrl = await resizeImageToDataUrl(file);
       updateProfile({ avatarUrl: dataUrl });
-      setPhotoMenuOpen(false);
     } catch {
       notify("Não foi possível carregar essa imagem.", "warn");
     }
   };
 
-  const handleRemovePhoto = () => {
-    updateProfile({ avatarUrl: null });
-    setPhotoMenuOpen(false);
+  const handleThemeSelect = (choice: ThemeChoice) => {
+    setThemeChoice(choice);
+    if (choice === "auto") {
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(dark ? "escuro" : "claro");
+      return;
+    }
+    setTheme(choice);
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    const tzObj =
-      TIMEZONES.find((t) => t.id === timezone) ?? TIMEZONES[0];
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const nextErrors: { name?: string; email?: string } = {};
+
+    if (!trimmedName) {
+      nextErrors.name = "Informe seu nome completo.";
+    }
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = "Digite um e-mail completo.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    const tzObj = TIMEZONES.find((t) => t.id === timezone) ?? TIMEZONES[0];
     updateProfile({
-      name: name.trim() || state.profile.name,
-      email: email.trim() || state.profile.email,
-      commercialEmail: email.trim() || state.profile.commercialEmail,
+      name: trimmedName,
+      email: trimmedEmail,
+      commercialEmail: trimmedEmail,
       commercialWhatsapp: whatsapp.trim(),
       timezone: tzObj.id,
       timezoneLabel: tzObj.label,
@@ -113,52 +165,46 @@ export default function ContaPage() {
   };
 
   return (
-    <div className={styles.wrap}>
+    <div>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Meu Perfil</h1>
-          <p className={styles.sub}>
-            Atualize sua foto de perfil e seus dados pessoais.
-          </p>
+          <h1>Minha conta</h1>
         </div>
-
-        <nav style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <Link href="/conta" className="rsd-btn rsd-btn-primary rsd-btn-sm">
-            Perfil
-          </Link>
-          <Link
-            href="/conta/privacidade"
-            className="rsd-btn rsd-btn-outline rsd-btn-sm"
-          >
-            Privacidade & LGPD
-          </Link>
-        </nav>
       </header>
 
-      <form onSubmit={handleSave} className={`rsd-card ${styles.card}`}>
-        {/* Foto de perfil com dropdown de upload */}
-        <div className={styles.avatarSection}>
-          <div className={styles.avatarInfo}>
-            <span className={styles.avatarCircle}>
+      <Abas<"perfil" | "privacidade">
+        ariaLabel="Seções da conta"
+        value="perfil"
+        items={[
+          { id: "perfil", label: "Perfil", href: "/conta" },
+          {
+            id: "privacidade",
+            label: "Privacidade e dados",
+            href: "/conta/privacidade",
+          },
+        ]}
+      />
+
+      <form onSubmit={handleSave} noValidate className={styles.cfg}>
+        <section className={styles.section}>
+          <div className={styles.sectionInfo}>
+            <h2>Foto</h2>
+            <p>PNG, JPG ou WEBP de até 5 MB.</p>
+          </div>
+
+          <div className={styles.ft}>
+            <span className={styles.avG}>
               {state.profile.avatarUrl ? (
                 <img
                   src={state.profile.avatarUrl}
                   alt={state.profile.name}
-                  className={styles.avatarImg}
+                  className={styles.avImg}
                 />
               ) : (
                 state.profile.initials
               )}
             </span>
-            <div>
-              <div className={styles.avatarName}>{state.profile.name}</div>
-              <div className={styles.avatarHint}>
-                PNG, JPG ou WEBP · até 5 MB
-              </div>
-            </div>
-          </div>
 
-          <div className={styles.dropdownWrap} ref={dropdownRef}>
             <input
               ref={fileInputRef}
               type="file"
@@ -170,109 +216,81 @@ export default function ContaPage() {
               }}
             />
 
-            <button
-              type="button"
-              className="rsd-btn rsd-btn-outline rsd-btn-sm"
-              aria-expanded={photoMenuOpen}
-              onClick={() => setPhotoMenuOpen((v) => !v)}
-            >
-              <Camera size={15} />
-              Foto de perfil
-              <ChevronDown size={14} />
-            </button>
-
-            {photoMenuOpen && (
-              <div className={styles.dropdownMenu} role="menu">
-                <div
-                  className={`${styles.dropzone} ${
-                    dragging ? styles.dropzoneActive : ""
-                  }`}
-                  onClick={() => fileInputRef.current?.click()}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setDragging(true);
-                  }}
-                  onDragLeave={() => setDragging(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setDragging(false);
-                    void handlePhotoFile(e.dataTransfer.files?.[0]);
-                  }}
+            <div className={styles.ftActions}>
+              <Botao
+                variant="out"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                Trocar foto
+              </Botao>
+              {state.profile.avatarUrl && (
+                <Botao
+                  variant="link"
+                  onClick={() => updateProfile({ avatarUrl: null })}
                 >
-                  <Upload size={18} color="var(--rsd-marca-texto)" />
-                  <span className={styles.dropzoneTitle}>
-                    Arraste uma foto ou clique
-                  </span>
-                  <span className={styles.dropzoneSub}>
-                    PNG, JPG ou WEBP (máx. 5 MB)
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  className={styles.dropdownItem}
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <Upload size={15} />
-                  <span>Escolher do dispositivo</span>
-                </button>
-
-                {state.profile.avatarUrl && (
-                  <button
-                    type="button"
-                    className={`${styles.dropdownItem} ${styles.dropdownDanger}`}
-                    onClick={handleRemovePhoto}
-                  >
-                    <Trash2 size={15} />
-                    <span>Remover foto atual</span>
-                  </button>
-                )}
-              </div>
-            )}
+                  Remover foto
+                </Botao>
+              )}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Dados pessoais */}
-        <div className={styles.fieldsGrid}>
-          <label className={`${styles.label} ${styles.fieldFull}`}>
-            Nome completo
-            <input
-              type="text"
-              className="rsd-input"
+        <section className={styles.section}>
+          <div className={styles.sectionInfo}>
+            <h2>Dados pessoais</h2>
+            <p>O nome aparece nas suas propostas.</p>
+          </div>
+
+          <div className={styles.fs}>
+            <Campo
+              id="conta-nome"
+              label="Nome completo"
+              full
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+              }}
               placeholder="Seu nome completo"
+              erro={errors.name}
               required
             />
-          </label>
 
-          <label className={styles.label}>
-            E-mail
-            <input
+            <Campo
+              id="conta-email"
+              label="E-mail"
               type="email"
-              className="rsd-input"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+              }}
               placeholder="voce@email.com"
+              erro={errors.email}
               required
             />
-          </label>
 
-          <label className={styles.label}>
-            WhatsApp / Telefone
-            <input
+            <Campo
+              id="conta-whatsapp"
+              label="WhatsApp"
               type="tel"
-              className="rsd-input"
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
               placeholder="(11) 99999-9999"
             />
-          </label>
+          </div>
+        </section>
 
-          <label id="fuso" className={`${styles.label} ${styles.fieldFull}`}>
-            Fuso horário
-            <select
-              className="rsd-select"
+        <section className={styles.section}>
+          <div className={styles.sectionInfo}>
+            <h2>Preferências</h2>
+            <p>Usadas nos horários dos encontros.</p>
+          </div>
+
+          <div className={styles.fs}>
+            <CampoSelect
+              id="fuso"
+              label="Fuso horário"
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
             >
@@ -281,15 +299,52 @@ export default function ContaPage() {
                   {tz.label}
                 </option>
               ))}
-            </select>
-          </label>
-        </div>
+            </CampoSelect>
 
-        <div className={styles.actions}>
-          <button type="submit" className="rsd-btn rsd-btn-brand">
-            <Save size={15} />
+            <div className={styles.segField}>
+              <span className={styles.segLabel}>Tema</span>
+              <div
+                className={styles.seg}
+                role="group"
+                aria-label="Selecionar tema"
+              >
+                {(
+                  [
+                    { id: "claro", label: "Claro" },
+                    { id: "escuro", label: "Escuro" },
+                    { id: "auto", label: "Automático" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`${styles.segBtn} ${
+                      themeChoice === opt.id ? styles.segBtnOn : ""
+                    }`}
+                    aria-pressed={themeChoice === opt.id}
+                    onClick={() => handleThemeSelect(opt.id)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className={styles.sv}>
+          <Botao
+            variant="out"
+            disabled={signingOut}
+            onClick={requestSignOut}
+          >
+            <LogOut size={17} strokeWidth={1.75} aria-hidden="true" />
+            <span>{signingOut ? "Saindo..." : "Sair da conta"}</span>
+          </Botao>
+
+          <Botao type="submit" variant="blk">
             Salvar alterações
-          </button>
+          </Botao>
         </div>
       </form>
     </div>

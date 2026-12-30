@@ -1,10 +1,10 @@
 "use client";
 
-import { usePlatform } from "@/lib/store/PlatformProvider";
+import { usePlatformToasts } from "@/lib/store/PlatformProvider";
 import styles from "./ToastStack.module.css";
 
 export function ToastStack() {
-  const { toasts } = usePlatform();
+  const toasts = usePlatformToasts();
   if (toasts.length === 0) return null;
 
   return (

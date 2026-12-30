@@ -1,0 +1,77 @@
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: var(--rsd-scrim);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: scrimIn var(--app-motion-state) var(--rsd-ease-fluid) both;
+}
+
+.dialog {
+  width: min(440px, 100%);
+  background: var(--rsd-flutuante);
+  border: 1px solid var(--rsd-linha);
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  animation: modalIn var(--app-motion-reveal) var(--rsd-ease-fluid) both;
+}
+
+.title {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rsd-tinta-2);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .dialog {
+    padding: 22px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}

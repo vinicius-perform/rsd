@@ -6,6 +6,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -33,6 +34,7 @@ import type {
 import { startSmartTransition } from "@/lib/viewTransition";
 
 const STORAGE_KEY = "rsd_platform_state_v1";
+const STORAGE_DEBOUNCE_MS = 200;
 
 interface ToastItem {
   id: string;
@@ -44,7 +46,6 @@ interface PlatformContextValue {
   state: PlatformState;
   brand: BrandPreset;
   hydrated: boolean;
-  toasts: ToastItem[];
   notify: (message: string, tone?: ToastItem["tone"]) => void;
   toggleTheme: () => void;
   setTheme: (theme: ThemeMode) => void;
@@ -154,16 +155,14 @@ interface PlatformContextValue {
     content: string
   ) => void;
   toggleSaveMentorConversation: (conversationId: string) => void;
-
-  // Widget Mentor IA aberto/fechado
-  mentorWidgetOpen: boolean;
-  setMentorWidgetOpen: (open: boolean) => void;
-  openMentorWithContext: (contextRef?: string) => void;
-  mentorDraftContext: string | undefined;
   resetDemoData: () => void;
 }
 
 const PlatformContext = createContext<PlatformContextValue | null>(null);
+const PlatformToastsContext = createContext<ToastItem[]>([]);
+const PlatformNotifyContext = createContext<
+  (message: string, tone?: ToastItem["tone"]) => void
+>(() => {});
 
 function nowShortTime(): string {
   return new Intl.DateTimeFormat("pt-BR", {
@@ -184,8 +183,25 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<PlatformState>(INITIAL_PLATFORM_STATE);
   const [hydrated, setHydrated] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const [mentorWidgetOpen, setMentorWidgetOpenState] = useState(false);
-  const [mentorDraftContext, setMentorDraftContext] = useState<string | undefined>();
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const dirtyPersistRef = useRef(false);
+  const persistTimerRef = useRef<number | null>(null);
+
+  const flushPersist = useCallback(() => {
+    if (persistTimerRef.current !== null) {
+      window.clearTimeout(persistTimerRef.current);
+      persistTimerRef.current = null;
+    }
+    if (!dirtyPersistRef.current) return;
+    dirtyPersistRef.current = false;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateRef.current));
+    } catch {
+      // ignora quota cheia
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -212,14 +228,30 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Agrupa gravações rápidas no localStorage e garante flush imediato ao sair/recarregar
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // ignora quota cheia
+    dirtyPersistRef.current = true;
+    if (persistTimerRef.current !== null) {
+      window.clearTimeout(persistTimerRef.current);
     }
-  }, [state, hydrated]);
+    persistTimerRef.current = window.setTimeout(flushPersist, STORAGE_DEBOUNCE_MS);
+  }, [state, hydrated, flushPersist]);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flushPersist();
+    };
+    window.addEventListener("pagehide", flushPersist);
+    window.addEventListener("beforeunload", flushPersist);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      flushPersist();
+      window.removeEventListener("pagehide", flushPersist);
+      window.removeEventListener("beforeunload", flushPersist);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [flushPersist]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-tema", state.profile.theme);
@@ -246,8 +278,8 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme(state.profile.theme === "claro" ? "escuro" : "claro");
-  }, [setTheme, state.profile.theme]);
+    setTheme(stateRef.current.profile.theme === "claro" ? "escuro" : "claro");
+  }, [setTheme]);
 
   const setBrandPreset = useCallback(
     (brandPreset: BrandPresetId) => {
@@ -573,9 +605,9 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
 
   const promoteBusinessToCrm = useCallback(
     (id: string): CrmDeal | null => {
-      const biz = state.businesses.find((b) => b.id === id);
+      const biz = stateRef.current.businesses.find((b) => b.id === id);
       if (!biz) return null;
-      const existing = state.deals.find((d) => d.businessId === id);
+      const existing = stateRef.current.deals.find((d) => d.businessId === id);
       if (existing) {
         notify(`${biz.name} já está no seu CRM.`, "neutral");
         return existing;
@@ -622,7 +654,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       notify(`${biz.name} enviado para o CRM da Primeira Venda!`);
       return newDeal;
     },
-    [state.businesses, state.deals, notify]
+    [notify]
   );
 
   const addDeal = useCallback(
@@ -1037,27 +1069,21 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const setMentorWidgetOpen = useCallback((open: boolean) => {
-    startSmartTransition(() => {
-      setMentorWidgetOpenState(open);
-    });
-  }, []);
-
-  const openMentorWithContext = useCallback((contextRef?: string) => {
-    setMentorDraftContext(contextRef);
-    startSmartTransition(() => {
-      setMentorWidgetOpenState(true);
-    });
-  }, []);
-
   const resetDemoData = useCallback(() => {
+    if (persistTimerRef.current !== null) {
+      window.clearTimeout(persistTimerRef.current);
+      persistTimerRef.current = null;
+    }
+    dirtyPersistRef.current = false;
     window.localStorage.removeItem(STORAGE_KEY);
     setState(INITIAL_PLATFORM_STATE);
     notify("Dados de demonstração restaurados.", "neutral");
   }, [notify]);
 
   const brand = useMemo(
-    () => BRAND_PRESETS[state.profile.brandPreset] ?? BRAND_PRESETS["primeiro-cliente"],
+    () =>
+      BRAND_PRESETS[state.profile.brandPreset] ??
+      BRAND_PRESETS["rico-sem-diploma"],
     [state.profile.brandPreset]
   );
 
@@ -1066,7 +1092,6 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       state,
       brand,
       hydrated,
-      toasts,
       notify,
       toggleTheme,
       setTheme,
@@ -1100,17 +1125,12 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       addMentorConversation,
       appendMentorMessage,
       toggleSaveMentorConversation,
-      mentorWidgetOpen,
-      setMentorWidgetOpen,
-      openMentorWithContext,
-      mentorDraftContext,
       resetDemoData,
     }),
     [
       state,
       brand,
       hydrated,
-      toasts,
       notify,
       toggleTheme,
       setTheme,
@@ -1144,16 +1164,18 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       addMentorConversation,
       appendMentorMessage,
       toggleSaveMentorConversation,
-      mentorWidgetOpen,
-      setMentorWidgetOpen,
-      openMentorWithContext,
-      mentorDraftContext,
       resetDemoData,
     ]
   );
 
   return (
-    <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>
+    <PlatformNotifyContext.Provider value={notify}>
+      <PlatformContext.Provider value={value}>
+        <PlatformToastsContext.Provider value={toasts}>
+          {children}
+        </PlatformToastsContext.Provider>
+      </PlatformContext.Provider>
+    </PlatformNotifyContext.Provider>
   );
 }
 
@@ -1163,4 +1185,12 @@ export function usePlatform() {
     throw new Error("usePlatform deve ser usado dentro de PlatformProvider");
   }
   return ctx;
+}
+
+export function usePlatformToasts() {
+  return useContext(PlatformToastsContext);
+}
+
+export function usePlatformNotify() {
+  return useContext(PlatformNotifyContext);
 }

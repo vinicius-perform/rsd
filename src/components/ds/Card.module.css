@@ -1,0 +1,19 @@
+.card {
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.surface {
+  background: var(--rsd-superficie);
+}
+
+.outlined {
+  background: var(--rsd-canvas);
+  border: 1px solid var(--rsd-linha);
+}
+
+@media (max-width: 820px) {
+  .card {
+    padding: 20px;
+  }
+}

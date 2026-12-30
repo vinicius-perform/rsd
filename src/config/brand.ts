@@ -31,11 +31,11 @@ export const BRAND_PRESETS: Record<BrandPresetId, BrandPreset> = {
     wordmarkPrimary: "rsd",
     wordmarkAccent: "IA",
     monogram: "RSD",
-    tagline: "Do zero ao primeiro cliente de IA, com método semanal e apoio até a primeira proposta.",
-    footerPoweredBy: "RSD · CURSO LIVRE DE IMPLEMENTAÇÃO DE AGENTES DE IA",
+    tagline: "Plataforma prática de IA: Caixa Rápido, Aprendizado e Agentes prontos.",
+    footerPoweredBy: "RSD · RICO SEM DIPLOMA",
     metaTitleSuffix: "Rico Sem Diploma",
     complianceNote:
-      "Nome original em teste A/B. Lembrete do estudo: evite usar termos como 'fique rico' ou 'fácil' nos anúncios.",
+      "Identidade oficial Rico Sem Diploma (RSD).",
   },
 };
 
@@ -44,5 +44,5 @@ export function getDefaultBrandPreset(): BrandPresetId {
   if (envVal === "rico-sem-diploma" || envVal === "primeiro-cliente") {
     return envVal;
   }
-  return "primeiro-cliente";
+  return "rico-sem-diploma";
 }

@@ -1,112 +1,57 @@
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 25;
-  height: var(--rsd-topo);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 clamp(16px, 2.6vw, 32px);
-  background: color-mix(in srgb, var(--rsd-canvas) 88%, transparent);
-  backdrop-filter: blur(12px);
+.top {
+  display: none;
 }
 
-.left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+@media (max-width: 820px) {
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px 6px;
+    background: var(--rsd-canvas);
+  }
 }
 
 .mobileBrand {
-  display: none;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #cef52a;
-  color: #0e0e11;
-  font-size: 0.78rem;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--rsd-fs-apoio);
-  font-weight: 600;
-  color: var(--rsd-tinta);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.crumbLink {
-  color: var(--rsd-tinta-2);
-  font-weight: 500;
-}
-
-.crumbLink:hover {
+  min-height: 44px;
   color: var(--rsd-tinta);
 }
 
-.crumbSep {
-  color: var(--rsd-tinta-3);
+.mobileBrandSlot {
+  display: block;
+  width: 176px;
 }
 
-.mobileJourneyBtn {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--rsd-r-pilula);
-  background: var(--rsd-superficie);
-  border: 1px solid var(--rsd-linha);
-  font-size: var(--rsd-fs-micro);
-  font-weight: 600;
-  color: var(--rsd-tinta);
-}
-
-.right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.mobileSearchBtn {
-  display: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  background: var(--rsd-superficie);
-  border: 1px solid var(--rsd-linha);
-  align-items: center;
-  justify-content: center;
-  color: var(--rsd-tinta);
-}
-
-.menuWrap {
-  position: relative;
+.mobileBrandSvg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .avatarBtn {
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: var(--rsd-cta);
-  color: var(--rsd-tinta-inversa);
-  font-size: var(--rsd-fs-meta);
-  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.avatarCircle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--rsd-av-bg);
+  color: var(--rsd-av-fg);
+  font-size: 14px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  box-shadow: 0 0 0 2px var(--rsd-canvas), 0 0 0 3.5px var(--rsd-linha-forte);
-  transition: transform var(--app-motion-touch) var(--rsd-ease-snap);
 }
 
 .avatarImg {
@@ -114,187 +59,4 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.avatarBtn:active {
-  transform: scale(0.95);
-}
-
-.popover {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: min(320px, calc(100vw - 24px));
-  background: var(--rsd-flutuante);
-  border: 1px solid var(--rsd-linha);
-  border-radius: var(--rsd-r-card);
-  box-shadow: var(--rsd-sombra-flutuante);
-  padding: 14px;
-  z-index: 60;
-  animation: rsd-popover-in 0.18s var(--rsd-ease-out);
-}
-
-.profileHead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rsd-linha);
-  margin-bottom: 8px;
-}
-
-.profileAvatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
-  background: var(--rsd-marca-claro);
-  color: var(--rsd-marca-texto);
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.profileName {
-  font-size: var(--rsd-fs-apoio);
-  font-weight: 700;
-}
-
-.profileEmail {
-  font-size: var(--rsd-fs-micro);
-  color: var(--rsd-tinta-2);
-  margin-bottom: 6px;
-}
-
-.menuList {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--rsd-linha);
-  margin-bottom: 8px;
-}
-
-.menuItem {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: var(--rsd-r-mini);
-  font-size: var(--rsd-fs-meta);
-  font-weight: 500;
-  color: var(--rsd-tinta);
-  text-align: left;
-  transition: background-color var(--app-motion-state);
-}
-
-.menuItem:hover {
-  background: var(--rsd-realce);
-}
-
-.menuLeft {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.menuSub {
-  display: block;
-  font-size: var(--rsd-fs-micro);
-  color: var(--rsd-tinta-3);
-  font-weight: 400;
-}
-
-.switchRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 10px;
-  font-size: var(--rsd-fs-meta);
-  font-weight: 500;
-}
-
-.switchTrack {
-  width: 40px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--rsd-linha-forte);
-  padding: 2px;
-  display: inline-flex;
-  align-items: center;
-  transition: background-color 0.2s;
-}
-
-.switchTrackOn {
-  background: var(--rsd-marca);
-}
-
-.switchThumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  background: #ffffff;
-  transition: transform 0.2s var(--rsd-ease-mola);
-}
-
-.switchTrackOn .switchThumb {
-  transform: translateX(18px);
-}
-
-.logoutBtn {
-  margin-top: 6px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--rsd-r-mini);
-  background: var(--rsd-erro-bg);
-  color: var(--rsd-erro);
-  font-size: var(--rsd-fs-meta);
-  font-weight: 600;
-}
-
-.logoutBtn:hover {
-  filter: brightness(0.97);
-}
-
-.journeyModalScrim {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: var(--rsd-scrim);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: flex-end;
-  padding: 12px;
-}
-
-.journeyModal {
-  width: 100%;
-  background: var(--rsd-flutuante);
-  border-radius: var(--rsd-r-card);
-  padding: 20px;
-  max-height: 82dvh;
-  overflow-y: auto;
-  animation: rsd-drawer-bottom 0.26s var(--rsd-ease-out);
-}
-
-@media (max-width: 899px) {
-  .header {
-    height: 64px;
-    padding: 0 14px;
-  }
-  .mobileBrand,
-  .mobileJourneyBtn,
-  .mobileSearchBtn {
-    display: inline-flex;
-  }
-  .breadcrumb {
-    display: none;
-  }
 }
