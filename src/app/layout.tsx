@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { BRAND_PRESETS, getDefaultBrandPreset } from "@/config/brand";
 import { PlatformProvider } from "@/lib/store/PlatformProvider";
 import "@/styles/tokens.css";
@@ -59,6 +59,13 @@ const sfProDisplay = localFont({
   display: "swap",
 });
 
+const geistSans = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -81,7 +88,7 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       data-tema="claro"
-      className={`${sfProDisplay.variable} ${geistMono.variable}`}
+      className={`${sfProDisplay.variable} ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <body>
