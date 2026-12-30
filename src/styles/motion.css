@@ -1,16 +1,34 @@
 :root {
-  /* Movimento curto, no máximo 200 ms */
-  --app-motion-state: 0.14s;
+  /* Ritmo fluido e calibrado */
   --app-motion-touch: 0.16s;
-  --app-motion-reveal: 0.18s;
-  --app-motion-scene: 0.2s;
+  --app-motion-state: 0.22s;
+  --app-motion-reveal: 0.3s;
+  --app-motion-scene: 0.32s;
+  --app-motion-sidebar: 0.42s;
 
-  --rsd-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --rsd-ease-snap: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --rsd-ease-mola: cubic-bezier(0.16, 1, 0.3, 1);
+  --rsd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rsd-ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --rsd-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rsd-ease-mola: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes rsd-entrada {
+@keyframes rsd-tela-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-route-stage="true"] {
+  animation: rsd-tela-entra var(--app-motion-scene) var(--rsd-ease-fluid) both;
+  will-change: opacity, transform;
+}
+
+@keyframes rsd-aba-entra {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -21,38 +39,18 @@
   }
 }
 
-@keyframes rsd-escala {
+@keyframes rsd-logo-swap {
   from {
     opacity: 0;
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
+    transform: scale(1);
   }
 }
 
-@keyframes rsd-popover-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes rsd-busca-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes rsd-modal-in {
+@keyframes rsd-entrada {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -60,6 +58,50 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes rsd-escala {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rsd-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rsd-busca-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rsd-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -75,7 +117,7 @@
 @keyframes rsd-drawer-bottom {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -86,7 +128,7 @@
 @keyframes rsd-cookie-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -116,27 +158,33 @@
   }
 }
 
-/* Gestos discretos */
+/* Gestos táteis discretos */
 [data-gesto="cartao"] {
   transition:
-    border-color var(--app-motion-state) var(--rsd-ease-out),
-    background-color var(--app-motion-state) var(--rsd-ease-out);
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 [data-gesto="cartao"]:hover {
   border-color: var(--rsd-linha-forte);
 }
 
+[data-gesto="cartao"]:active {
+  transform: scale(0.99);
+}
+
 [data-gesto="linha"] {
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    border-color var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 [data-gesto="linha"] [data-seta],
 [data-gesto="cartao"] [data-seta] {
   display: inline-flex;
-  transition: transform var(--app-motion-touch) var(--rsd-ease-out);
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 [data-gesto="linha"]:hover [data-seta],
@@ -149,7 +197,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: color var(--app-motion-state) var(--rsd-ease-out);
+  transition: color var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 [data-gesto="link"]::after {
@@ -162,7 +210,7 @@
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--app-motion-touch) var(--rsd-ease-out);
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 [data-gesto="link"]:hover::after,
@@ -179,21 +227,25 @@
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity var(--app-motion-scene) var(--rsd-ease-out),
-    transform var(--app-motion-scene) var(--rsd-ease-out);
+    opacity var(--app-motion-scene) var(--rsd-ease-fluid),
+    transform var(--app-motion-scene) var(--rsd-ease-fluid);
 }
 
-/* View Transitions API Nativa */
+/* View Transitions API Nativa (ex.: troca de tema) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.18s;
-  animation-timing-function: var(--rsd-ease-out);
+  animation-duration: 0.28s;
+  animation-timing-function: var(--rsd-ease-fluid);
 }
 
-/* Desativa View Transitions somente durante a animação EntradaRSD */
+/* Desativa View Transitions e transição de rota durante EntradaRSD */
 html[data-entrada-sem-vt="true"]::view-transition-group(*),
 html[data-entrada-sem-vt="true"]::view-transition-old(*),
 html[data-entrada-sem-vt="true"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+html[data-entrada-sem-vt="true"] [data-route-stage="true"] {
   animation: none !important;
 }
 

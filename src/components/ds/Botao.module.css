@@ -12,10 +12,15 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    border-color var(--app-motion-state) var(--rsd-ease-out),
-    color var(--app-motion-state) var(--rsd-ease-out),
-    opacity var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    opacity var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
+}
+
+.bt:active:not(:disabled) {
+  transform: scale(0.975);
 }
 
 .compact {
@@ -83,8 +88,16 @@
   text-decoration-color: var(--rsd-link-underline);
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    text-decoration-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .link:hover {
   text-decoration-color: var(--rsd-tinta);
+}
+
+.link:active {
+  transform: scale(0.98);
 }

@@ -7,6 +7,7 @@
 }
 
 .tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -16,15 +17,41 @@
   color: var(--rsd-tinta-2);
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--rsd-tab-underline);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.28s var(--rsd-ease-fluid),
+    opacity 0.22s var(--rsd-ease-fluid);
 }
 
 .tab:hover {
   color: var(--rsd-tinta);
 }
 
+.tab:active {
+  transform: scale(0.98);
+}
+
 .active {
   color: var(--rsd-tinta);
   font-weight: 600;
-  box-shadow: 0 2px var(--rsd-tab-underline);
+}
+
+.active::after {
+  transform: scaleX(1);
+  opacity: 1;
 }

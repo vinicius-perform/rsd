@@ -30,11 +30,17 @@
 
 .compactRow {
   border-radius: 14px;
-  transition: background-color var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .compactRow:hover:not(.compactRowOn) {
   background: var(--rsd-realce);
+}
+
+.compactRow:active {
+  transform: scale(0.985);
 }
 
 .compactRowOn {
@@ -72,7 +78,17 @@
   min-height: 62px;
   padding: 8px 10px;
   border-radius: 14px;
-  transition: background-color var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
+}
+
+.surfaceRow:hover:not(.surfaceRowOn) {
+  background: var(--rsd-inner);
+}
+
+.surfaceRow:active {
+  transform: scale(0.99);
 }
 
 .surfaceRowOn {
@@ -125,6 +141,10 @@
   font-variant-numeric: tabular-nums;
   color: var(--rsd-tinta);
   flex: none;
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .compactRowOn .badge,

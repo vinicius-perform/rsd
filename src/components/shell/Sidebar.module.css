@@ -11,7 +11,11 @@
   flex-direction: column;
   color: var(--rsd-sidebar-tinta);
   z-index: 30;
-  transition: width var(--app-motion-reveal) var(--rsd-ease-out);
+  transition:
+    width var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    padding var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .asideCollapsed {
@@ -45,18 +49,24 @@
   align-items: center;
   justify-content: center;
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    color var(--app-motion-state) var(--rsd-ease-out),
-    border-color var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .toggleBtn:hover .toggleDot {
   background: var(--rsd-superficie);
   color: var(--rsd-tinta);
+  transform: scale(1.06);
+}
+
+.toggleBtn:active .toggleDot {
+  transform: scale(0.92);
 }
 
 .toggleIcon {
-  transition: transform var(--app-motion-reveal) var(--rsd-ease-out);
+  transition: transform var(--app-motion-sidebar) var(--rsd-ease-fluid);
 }
 
 .asideCollapsed .toggleIcon {
@@ -69,11 +79,24 @@
   min-height: 44px;
   margin: -7px 12px 25px;
   color: var(--rsd-sidebar-tinta);
+  transition: margin var(--app-motion-sidebar) var(--rsd-ease-fluid);
+}
+
+@keyframes logoSwap {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .brandFullSlot {
   display: block;
   width: 206px;
+  animation: logoSwap 0.3s var(--rsd-ease-fluid) both;
 }
 
 .brandFullSvg {
@@ -85,6 +108,7 @@
 .brandCompactSlot {
   display: none;
   width: 28px;
+  animation: logoSwap 0.3s var(--rsd-ease-fluid) both;
 }
 
 .brandCompactSvg {
@@ -123,10 +147,14 @@
   color: var(--rsd-sidebar-tinta-2);
   font-size: 15px;
   margin-bottom: 20px;
+  overflow: hidden;
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    border-color var(--app-motion-state) var(--rsd-ease-out),
-    color var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    padding var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    gap var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .searchBtn:hover {
@@ -134,8 +162,20 @@
   color: var(--rsd-sidebar-tinta);
 }
 
+.searchBtn:active {
+  transform: scale(0.98);
+}
+
 .searchText {
   white-space: nowrap;
+  overflow: hidden;
+  max-width: 120px;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.24s var(--rsd-ease-fluid),
+    max-width var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    transform 0.3s var(--rsd-ease-fluid);
 }
 
 .kbd {
@@ -144,27 +184,66 @@
   font-size: 13px;
   font-weight: 400;
   color: var(--rsd-sidebar-tinta-2);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 60px;
+  opacity: 1;
+  transition:
+    opacity 0.2s var(--rsd-ease-fluid),
+    max-width var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    margin var(--app-motion-sidebar) var(--rsd-ease-fluid);
 }
 
 .asideCollapsed .searchBtn {
-  justify-content: center;
-  padding: 0;
+  padding: 0 17px;
+  gap: 0;
 }
 
-.asideCollapsed .searchText,
+.asideCollapsed .searchText {
+  opacity: 0;
+  max-width: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+}
+
 .asideCollapsed .kbd {
-  display: none;
+  opacity: 0;
+  max-width: 0;
+  margin-left: 0;
+  pointer-events: none;
 }
 
 .nav {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
 
+/* Pílula ativa deslizante entre Painel, Caixa Rápido, Trilha e Agentes */
+.navIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  border-radius: 23px;
+  background: var(--rsd-nav-active-bg);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.34s var(--rsd-ease-fluid),
+    opacity 0.24s var(--rsd-ease-fluid),
+    background-color var(--app-motion-state) var(--rsd-ease-fluid);
+  will-change: transform, opacity;
+}
+
 .navLink {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
+  height: 46px;
   min-height: 46px;
   padding: 0 14px;
   border-radius: 23px;
@@ -172,24 +251,40 @@
   font-weight: 500;
   color: var(--rsd-sidebar-tinta);
   margin-bottom: 4px;
+  overflow: hidden;
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    color var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    padding var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    gap var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .navLink:hover:not(.on) {
   background: var(--rsd-sidebar-hover);
 }
 
+.navLink:active {
+  transform: scale(0.98);
+}
+
 .navIcon {
   flex: none;
   color: currentColor;
+  transition: color var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .navLabel {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 150px;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.24s var(--rsd-ease-fluid),
+    max-width var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    transform 0.32s var(--rsd-ease-fluid);
 }
 
 .navMeta {
@@ -198,11 +293,24 @@
   font-family: var(--rsd-fonte-mono);
   font-variant-numeric: tabular-nums;
   color: var(--rsd-sidebar-tinta-2);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 48px;
+  opacity: 1;
+  transition:
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    opacity 0.2s var(--rsd-ease-fluid),
+    max-width var(--app-motion-sidebar) var(--rsd-ease-fluid),
+    margin var(--app-motion-sidebar) var(--rsd-ease-fluid);
 }
 
 .on {
   background: var(--rsd-nav-active-bg);
   color: var(--rsd-nav-active-fg);
+}
+
+.mainNavLink.on {
+  background: transparent;
 }
 
 .on .navIcon {
@@ -214,13 +322,22 @@
 }
 
 .asideCollapsed .navLink {
-  justify-content: center;
-  padding: 0;
+  padding: 0 16px;
+  gap: 0;
 }
 
-.asideCollapsed .navLabel,
+.asideCollapsed .navLabel {
+  opacity: 0;
+  max-width: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+}
+
 .asideCollapsed .navMeta {
-  display: none;
+  opacity: 0;
+  max-width: 0;
+  margin-left: 0;
+  pointer-events: none;
 }
 
 .footer {
@@ -234,6 +351,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 10px;
+  transition: gap var(--app-motion-sidebar) var(--rsd-ease-fluid);
 }
 
 .userLinkWrap {
@@ -242,10 +360,10 @@
 }
 
 .userCard {
+  height: auto;
   min-height: 60px;
   border-radius: 30px;
-  padding-left: 8px;
-  padding-right: 10px;
+  padding: 8px 10px 8px 8px;
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -261,7 +379,8 @@
 
 .asideCollapsed .userCard {
   min-height: 52px;
-  padding: 0;
+  padding: 5px;
+  gap: 0;
 }
 
 .logoutBtn {
@@ -275,13 +394,18 @@
   background: transparent;
   flex: none;
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    color var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .logoutBtn:hover:not(:disabled) {
   background: var(--rsd-sidebar-hover);
   color: var(--rsd-sidebar-tinta);
+}
+
+.logoutBtn:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .logoutBtn:disabled {
@@ -305,8 +429,12 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
+  transform: translateY(4px);
   z-index: 60;
-  transition: opacity var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    opacity var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-state) var(--rsd-ease-fluid),
+    visibility var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .tooltipWrap:hover .logoutBalloon,
@@ -314,6 +442,7 @@
 .logoutBalloonVisible {
   opacity: 1;
   visibility: visible;
+  transform: translateY(0);
 }
 
 .asideCollapsed .logoutBalloon {
@@ -321,7 +450,13 @@
   right: auto;
   left: calc(100% + 12px);
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-4px, -50%);
+}
+
+.asideCollapsed .tooltipWrap:hover .logoutBalloon,
+.asideCollapsed .tooltipWrap:focus-within .logoutBalloon,
+.asideCollapsed .logoutBalloonVisible {
+  transform: translate(0, -50%);
 }
 
 .avatar {
@@ -336,6 +471,7 @@
   font-weight: 600;
   overflow: hidden;
   flex: none;
+  transition: background-color var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .on .avatar {
@@ -352,10 +488,18 @@
 .userMeta {
   min-width: 0;
   line-height: 1.25;
+  max-width: 140px;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    opacity 0.24s var(--rsd-ease-fluid),
+    max-width var(--app-motion-sidebar) var(--rsd-ease-fluid);
 }
 
 .asideCollapsed .userMeta {
-  display: none;
+  opacity: 0;
+  max-width: 0;
+  pointer-events: none;
 }
 
 .userName {
@@ -392,7 +536,7 @@
   position: absolute;
   left: calc(100% + 12px);
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-4px, -50%);
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--rsd-sidebar-balloon-bg);
@@ -404,13 +548,17 @@
   opacity: 0;
   visibility: hidden;
   z-index: 60;
-  transition: opacity var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    opacity var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-state) var(--rsd-ease-fluid),
+    visibility var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .asideCollapsed .tooltipWrap:hover .balloon,
 .asideCollapsed .tooltipWrap:focus-within .balloon {
   opacity: 1;
   visibility: visible;
+  transform: translate(0, -50%);
 }
 
 @media (max-width: 820px) {

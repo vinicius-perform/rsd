@@ -20,13 +20,18 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color var(--app-motion-state) var(--rsd-ease-out),
-    border-color var(--app-motion-state) var(--rsd-ease-out),
-    color var(--app-motion-state) var(--rsd-ease-out);
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .btn:hover:not(.on) {
   background: var(--rsd-realce);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .on {

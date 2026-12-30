@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import { hasDemoSession } from "@/lib/auth/session";
 import {
@@ -17,6 +18,7 @@ import { ToastStack } from "@/components/ui/ToastStack";
 import styles from "./AppShell.module.css";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const { state } = usePlatform();
   const [searchOpen, setSearchOpen] = useState(false);
   const [sessionBlocked, setSessionBlocked] = useState(false);
@@ -84,7 +86,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Sidebar onOpenSearch={() => setSearchOpen(true)} />
         <div className={styles.mainCol}>
           <Header />
-          <main className={styles.content}>{children}</main>
+          <main className={styles.content}>
+          <div
+            key={pathname}
+            className={styles.routeStage}
+            data-route-stage="true"
+          >
+            {children}
+          </div>
+        </main>
         </div>
         <MobileDock onOpenSearch={() => setSearchOpen(true)} />
         <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />

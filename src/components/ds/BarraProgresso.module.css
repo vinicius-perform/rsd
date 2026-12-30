@@ -12,5 +12,5 @@
   height: 100%;
   background: var(--rsd-cta);
   border-radius: 2px;
-  transition: width var(--app-motion-reveal) var(--rsd-ease-out);
+  transition: width 0.44s var(--rsd-ease-fluid);
 }

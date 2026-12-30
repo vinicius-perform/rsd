@@ -25,6 +25,13 @@
   font-weight: 500;
   color: var(--rsd-tinta-2);
   padding: 4px 0;
+  transition:
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
+}
+
+.item:active {
+  transform: scale(0.93);
 }
 
 .iconWrap {
@@ -32,6 +39,11 @@
   align-items: center;
   justify-content: center;
   border-radius: 6px;
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    box-shadow var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .on {
@@ -45,6 +57,26 @@
   color: var(--rsd-marca-inversa);
 }
 
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .scrim {
   position: fixed;
   inset: 0;
@@ -53,7 +85,7 @@
   display: flex;
   align-items: flex-end;
   padding: 12px;
-  animation: rsd-scrim-in var(--app-motion-state) var(--rsd-ease-out);
+  animation: scrimIn var(--app-motion-state) var(--rsd-ease-fluid) both;
 }
 
 .sheet {
@@ -64,7 +96,7 @@
   padding: 20px;
   display: grid;
   gap: 16px;
-  animation: rsd-drawer-bottom var(--app-motion-reveal) var(--rsd-ease-out);
+  animation: drawerUp var(--app-motion-reveal) var(--rsd-ease-fluid) both;
 }
 
 .sheetHead {
@@ -111,10 +143,17 @@
   font-weight: 500;
   color: var(--rsd-tinta);
   text-align: left;
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .sheetLink:hover {
   background: var(--rsd-superficie);
+}
+
+.sheetLink:active {
+  transform: scale(0.98);
 }
 
 .themeBlock {
@@ -145,6 +184,14 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--rsd-tinta);
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
+}
+
+.segBtn:active {
+  transform: scale(0.97);
 }
 
 .segOn {

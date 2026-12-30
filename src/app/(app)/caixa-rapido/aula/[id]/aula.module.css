@@ -50,11 +50,18 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .playBtn:hover {
   background: var(--rsd-marca-forte);
+  transform: scale(1.05);
+}
+
+.playBtn:active {
+  transform: scale(0.95);
 }
 
 .playBar {
@@ -122,8 +129,20 @@
   flex: none;
 }
 
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .tabPanel {
   min-width: 0;
+  animation: tabEnter 0.26s var(--rsd-ease-fluid) both;
 }
 
 .txt {
