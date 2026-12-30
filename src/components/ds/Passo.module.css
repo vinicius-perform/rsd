@@ -14,6 +14,7 @@
   width: 40px;
   flex: none;
   color: var(--rsd-tinta-3);
+  transition: color var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .on .num {
@@ -30,6 +31,25 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
+}
+
+.headBtn {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+  transition:
+    opacity var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
+}
+
+.headBtn:hover {
+  opacity: 0.78;
+}
+
+.headBtn:active {
+  transform: scale(0.992);
 }
 
 .headText {
@@ -50,11 +70,47 @@
   margin-top: 4px;
 }
 
+.metaWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding-top: 2px;
+}
+
 .meta {
   font-size: 14px;
   color: var(--rsd-tinta-2);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  color: var(--rsd-tinta-2);
+  transition: transform 0.34s var(--rsd-ease-fluid);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.bodyCollapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s var(--rsd-ease-fluid),
+    opacity 0.28s var(--rsd-ease-fluid);
+}
+
+.bodyOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.bodyInner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .body {

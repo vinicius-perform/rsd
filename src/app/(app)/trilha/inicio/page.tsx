@@ -1,55 +1,154 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import {
+  BarraProgresso,
+  Botao,
+  Card,
+  ListaAulas,
+  Passo,
+  type AulaListaItem,
+} from "@/components/ds";
 import { COURSE_MODULES, MENTORSHIP_RECORDINGS } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
-import { PhaseHub } from "@/components/ui/PhaseHub";
+import styles from "./trilha-inicio.module.css";
 
 export default function TrilhaInicioPage() {
   const { state } = usePlatform();
-  const allCourseLessons = COURSE_MODULES.flatMap((m) => m.lessons);
-  const totalLessons = allCourseLessons.length;
-  const doneCourseLessons = allCourseLessons.filter((l) =>
-    state.completedLessonIds.includes(l.id)
-  ).length;
-  const openSessions = state.mentorshipSessions.filter(
-    (s) => s.status === "aberta"
-  ).length;
+
+  const {
+    totalLessons,
+    doneLessons,
+    pct,
+    activeModuleSlug,
+    nextLesson,
+    openSessions,
+    recordingsCount,
+  } = useMemo(() => {
+    const completedSet = new Set(state.completedLessonIds);
+    const allLessons = COURSE_MODULES.flatMap((m) => m.lessons);
+    const total = allLessons.length;
+    const done = allLessons.filter((l) => completedSet.has(l.id)).length;
+    const percent = total ? Math.round((done / total) * 100) : 0;
+    const next = allLessons.find((l) => !completedSet.has(l.id)) ?? null;
+    const activeSlug = next?.moduleSlug ?? COURSE_MODULES[0]?.slug ?? "";
+    const open = state.mentorshipSessions.filter(
+      (s) => s.status === "aberta"
+    ).length;
+
+    return {
+      totalLessons: total,
+      doneLessons: done,
+      pct: percent,
+      activeModuleSlug: activeSlug,
+      nextLesson: next,
+      openSessions: open,
+      recordingsCount: MENTORSHIP_RECORDINGS.length,
+    };
+  }, [state.completedLessonIds, state.mentorshipSessions]);
+
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const currentExpanded = expandedSlug ?? activeModuleSlug;
+
+  const deliverableText =
+    nextLesson?.weeklyDeliverable ??
+    "Todas as entregas semanais da Trilha foram concluídas.";
+
+  const sessionsSummary = `${openSessions} ${
+    openSessions === 1 ? "aberto" : "abertos"
+  } para check-in e ${recordingsCount} ${
+    recordingsCount === 1 ? "gravação" : "gravações"
+  } para assistir.`;
 
   return (
-    <PhaseHub
-      phaseLabel="Fase 1 · 1 hora por dia"
-      firstName={state.profile.firstName}
-      phaseName="Trilha"
-      lead="Sem aulas teóricas infinitas: são 3 módulos distribuídos em 8 semanas com 1 entrega concreta por semana — e a venda começa em paralelo já na Semana 1."
-      sections={[
-        {
-          id: "modulos",
-          chipLabel: "Módulos e Aulas",
-          title: "3 Módulos (8 semanas · 1h/dia)",
-          description:
-            "Base de IA sem enrolação, Implementação dos 3 agentes validados e Primeira Venda para quem nunca abordou um empresário.",
-          statLabel: `${doneCourseLessons} de ${totalLessons} aulas concluídas`,
-          previewSummary:
-            "Cada aula traz entrega prática da semana + 1 micro-ação paralela para a Lista dos 20 negócios.",
-          ctaLabel: "Abrir Módulos",
-          href: "/trilha/modulos",
-        },
-        {
-          id: "encontros",
-          chipLabel: "Encontros ao vivo",
-          title: "Plantões semanais & correção de ligações",
-          description:
-            "Participe dos encontros da turma para destravar sua abordagem, revisar sua Lista dos 20 e assistir às gravações.",
-          statLabel: `${openSessions} encontros abertos · ${MENTORSHIP_RECORDINGS.length} gravações`,
-          previewSummary: `Você tem ${state.quotas.mentorshipCheckinsRemaining} check-ins disponíveis (${state.quotas.mentorshipCheckinsRollover} guardados de meses anteriores).`,
-          ctaLabel: "Ver Encontros",
-          href: "/trilha/encontros",
-        },
-      ]}
-      closingTitle="Pronto para ir direto à prática?"
-      closingText="Você não precisa terminar todas as aulas para olhar os 3 agentes validados ou começar sua Lista dos 20 no bairro."
-      closingCtaLabel="Ir para 3 Agentes Validados"
-      closingHref="/agentes"
-    />
+    <div>
+      <header className={styles.header}>
+        <div>
+          <h1>Trilha</h1>
+          <p>
+            {COURSE_MODULES.length} módulos em 8 semanas, com 1 hora por dia.
+          </p>
+        </div>
+
+        <div className={styles.pg}>
+          <b className={styles.pgNum}>{pct}%</b>
+          <span className={styles.pgInfo}>
+            {doneLessons} de {totalLessons} aulas
+            <BarraProgresso
+              valor={pct}
+              className={styles.pgBar}
+              ariaLabel="Progresso geral na Trilha"
+            />
+          </span>
+        </div>
+      </header>
+
+      <div className={styles.gTr}>
+        <div className={styles.mods}>
+          {COURSE_MODULES.map((mod) => {
+            const doneInMod = mod.lessons.filter((l) =>
+              state.completedLessonIds.includes(l.id)
+            ).length;
+            const isActive = mod.slug === activeModuleSlug;
+            const isExpanded = currentExpanded === mod.slug;
+
+            const lessonItems: AulaListaItem[] = mod.lessons.map(
+              (lesson, idx) => ({
+                id: lesson.id,
+                numero: idx + 1,
+                titulo: lesson.title,
+                href: `/trilha/modulos/${mod.slug}/aula/${lesson.id}`,
+                concluida: state.completedLessonIds.includes(lesson.id),
+                atual: lesson.id === nextLesson?.id,
+                ctaLabel: "Continuar",
+              })
+            );
+
+            return (
+              <Passo
+                key={mod.slug}
+                numero={mod.number}
+                titulo={mod.title}
+                descricao={mod.shortDesc}
+                meta={`${doneInMod} de ${mod.lessons.length}`}
+                ativo={isActive || isExpanded}
+                expandido={isExpanded}
+                onToggle={() =>
+                  setExpandedSlug((prev) => {
+                    const current = prev ?? activeModuleSlug;
+                    return current === mod.slug ? "" : mod.slug;
+                  })
+                }
+              >
+                <ListaAulas
+                  variant="surface"
+                  items={lessonItems}
+                  mostrarMarcaNoVazio={false}
+                />
+              </Passo>
+            );
+          })}
+        </div>
+
+        <aside className={styles.lat}>
+          <Card>
+            <h3>Entrega da semana</h3>
+            <p>{deliverableText}</p>
+          </Card>
+
+          <Card>
+            <h3>Encontros ao vivo</h3>
+            <p>{sessionsSummary}</p>
+            <Botao
+              variant="out"
+              href="/trilha/encontros"
+              className={styles.latBtn}
+            >
+              Ver encontros
+            </Botao>
+          </Card>
+        </aside>
+      </div>
+    </div>
   );
 }

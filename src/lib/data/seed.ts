@@ -28,7 +28,7 @@ export const COURSE_MODULES: CourseModule[] = [
         duration: "14:20",
         summary:
           "Entenda por que deixar a venda para o final faz a maioria desistir — e como organizar 1 hora por noite para aprender, montar e conversar com 1 negócio por dia.",
-        weeklyDeliverable: "Rotina de 1h/dia definida + primeiros 5 negócios na Lista dos 20.",
+        weeklyDeliverable: "Rotina de 1h/dia definida + primeiros 5 negócios mapeados no bairro.",
         parallelSalesAction: "Anote 5 negócios que você já conhece no bairro (sem vender nada ainda).",
         videoPreviewLabel: "Boas-vindas e ritmo de 1h/dia",
         topics: [
@@ -83,7 +83,7 @@ export const COURSE_MODULES: CourseModule[] = [
         summary:
           "Passo a passo em tela real criando um assistente de atendimento com regras claras, horário de funcionamento e transferência segura para humano.",
         weeklyDeliverable: "Primeiro agente de testes respondendo no seu WhatsApp.",
-        parallelSalesAction: "Complete os 20 negócios do bairro na aba Lista dos 20.",
+        parallelSalesAction: "Complete os 20 negócios do bairro no seu planejamento comercial.",
         videoPreviewLabel: "Montagem do zero em tela real",
         topics: [
           "Prompt estruturado: papel, limites e o que o agente nunca deve inventar",
@@ -106,7 +106,7 @@ export const COURSE_MODULES: CourseModule[] = [
     slug: "implementacao-agentes",
     number: 2,
     weeksLabel: "Semanas 3 a 5",
-    title: "Implementação dos 3 Agentes Validados",
+    title: "Implementação dos 3 agentes prontos",
     shortDesc:
       "Domine poucos agentes muito bem testados: Clínicas & Estética (com LGPD), SDR para anunciantes e Restaurante/Delivery.",
     outcome: "Demonstração pronta no celular para mostrar ao empresário em 2 minutos.",
@@ -121,7 +121,7 @@ export const COURSE_MODULES: CourseModule[] = [
         summary:
           "Nicho de maior valor percebido: aprenda a configurar triagem de horários, confirmação de consulta e a trava obrigatória de LGPD (somente agendamento, zero orientação médica).",
         weeklyDeliverable: "Demo do agente de clínica rodando no seu celular.",
-        parallelSalesAction: "Mostre a demo em vídeo de 60s para 2 clínicas da sua Lista dos 20.",
+        parallelSalesAction: "Mostre a demo em vídeo de 60s para 2 clínicas do seu bairro.",
         videoPreviewLabel: "Bastidor real: Clínica com agendamento",
         topics: [
           "Como lidar com dados sensíveis de saúde na LGPD",
@@ -161,7 +161,7 @@ export const COURSE_MODULES: CourseModule[] = [
             name: "Fluxo SDR de 3 Perguntas + Resumo de Passagem",
             type: "PDF",
             size: "390 KB",
-            summary: "Roteiro validado para negócios locais que anunciam.",
+            summary: "Roteiro pronto para negócios locais que anunciam.",
           },
         ],
       },
@@ -174,7 +174,7 @@ export const COURSE_MODULES: CourseModule[] = [
         duration: "24:05",
         summary:
           "Ótimo para ganhar confiança perto de casa: dúvidas de cardápio, horário, taxa de entrega e o checklist obrigatório de 8 testes antes de entregar qualquer projeto.",
-        weeklyDeliverable: "Checklist de aprovação pré-entrega validado em 100%.",
+        weeklyDeliverable: "Checklist de aprovação pré-entrega concluído em 100%.",
         parallelSalesAction: "Agende sua primeira demonstração prática de 15 minutos.",
         videoPreviewLabel: "Delivery no WhatsApp + Testes de Entrega",
         topics: [
@@ -213,7 +213,7 @@ export const COURSE_MODULES: CourseModule[] = [
         summary:
           "Esqueça scripts agressivos de telemarketing. Aprenda a abordagem de escuta no bairro que transforma conhecidos e comerciantes locais em reuniões de 15 minutos.",
         weeklyDeliverable: "5 conversas de escuta registradas + 2 convites de demonstração.",
-        parallelSalesAction: "Use o roteiro curto na aba Lista dos 20 com 2 contatos hoje.",
+        parallelSalesAction: "Use o roteiro curto de abordagem com 2 contatos do bairro hoje.",
         videoPreviewLabel: "Bastidor real: ligações, mensagens e os 'nãos'",
         topics: [
           "Por que começar ouvindo o problema tira o peso de 'estar vendendo'",
@@ -468,14 +468,14 @@ export const CAIXA_RAPIDO_LESSONS: CaixaRapidoLesson[] = [
 export const AGENT_TEMPLATES: AgentTemplate[] = [
   {
     slug: "clinicas-estetica",
-    badge: "Nicho Validado #1 · Saúde & Estética",
+    badge: "Agente pronto #1 · Saúde & Estética",
     title: "Atendimento e Agendamento para Clínicas",
     subtitle:
       "Responde dúvidas de procedimentos, consulta horários disponíveis e envia confirmação — com trava obrigatória de LGPD.",
     painSolved:
       "Recepção sobrecarregada deixa pacientes sem resposta no WhatsApp entre 18h e 22h e perde avaliações particulares para concorrentes.",
     realCaseSummary:
-      "Validado em clínica odontológica e estética local: assumiu triagem inicial, passou a responder em menos de 30 segundos à noite e liberou 11h/semana da recepcionista.",
+      "Exemplo em clínica odontológica e estética local: assumiu triagem inicial, passou a responder em menos de 30 segundos à noite e liberou 11h/semana da recepcionista.",
     realCaseMetric: "Resposta em 28s · 11h/semana economizadas na recepção",
     suggestedSetupRange: "R$ 1.200 a R$ 2.500",
     suggestedMonthlyRange: "R$ 400 a R$ 800/mês",
@@ -537,7 +537,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
   },
   {
     slug: "sdr-anunciantes",
-    badge: "Nicho Validado #2 · Tráfego & Vendas",
+    badge: "Agente pronto #2 · Tráfego & Vendas",
     title: "SDR Instantâneo para Negócios que Anunciam",
     subtitle:
       "Atende em menos de 30 segundos o lead que clica no anúncio de Instagram/Google, qualifica em 3 perguntas e agenda a conversa.",
@@ -600,7 +600,7 @@ export const AGENT_TEMPLATES: AgentTemplate[] = [
   },
   {
     slug: "restaurante-delivery",
-    badge: "Nicho Validado #3 · Porta de Entrada no Bairro",
+    badge: "Agente pronto #3 · Porta de Entrada no Bairro",
     title: "Atendimento para Restaurante e Delivery",
     subtitle:
       "Responde cardápio, taxa por bairro, tempo estimado e link de pedido nos horários de pico — ótimo para fechar sua primeira venda perto de casa.",
@@ -729,18 +729,18 @@ export const SUPPORT_GUIDES: SupportGuide[] = [
     steps: [
       "Escolha um horário fixo (ex.: 20h30 às 21h30) e deixe o celular no silencioso.",
       "Assista apenas 1 aula curta (máx. 25 min) e faça a entrega prática imediatamente.",
-      "Reserve os últimos 15 min para enviar 1 mensagem de escuta para um negócio da Lista dos 20.",
+      "Reserve os últimos 15 min para enviar 1 mensagem de escuta para um negócio do seu bairro.",
     ],
   },
   {
     slug: "lista-20-negocios",
     area: "Primeira Semana",
-    title: "Como preencher sua Lista dos 20 negócios sem travar",
+    title: "Como mapear os primeiros 20 negócios do bairro sem travar",
     readTime: "4 min",
     summary: "Comece por clínicas, restaurantes e lojas que você ou sua família já frequentam.",
     steps: [
-      "Abra a aba Primeira Venda → Lista dos 20 e clique em '+ Adicionar negócio'.",
-      "Liste primeiro lugares onde você já conhece o dono, gerente ou recepcionista.",
+      "Anote em uma lista simples 20 negócios locais onde você já conhece o dono, gerente ou recepcionista.",
+      "Separe por segmento (clínicas, negócios que anunciam e delivery) para escolher o agente ideal.",
       "Na primeira mensagem, não fale de preço nem de IA complexa: apenas pergunte sobre a rotina no WhatsApp.",
     ],
   },
@@ -753,7 +753,7 @@ export const SUPPORT_GUIDES: SupportGuide[] = [
     steps: [
       "Use a Calculadora de Custos dentro de cada Agente antes de enviar a proposta.",
       "Configure a conta da Meta diretamente com o cartão/CNPJ do cliente.",
-      "Mantenha marcada a cláusula de repasse de custos variáveis na aba Propostas.",
+      "Mantenha a cláusula de repasse de custos variáveis no plano e contrato gerados no Adaptador.",
     ],
   },
   {
@@ -787,8 +787,8 @@ export const SUPPORT_GUIDES: SupportGuide[] = [
     readTime: "3 min",
     summary: "Saiba quando o empresário abriu sua proposta e qual mensagem mandar depois.",
     steps: [
-      "Personalize seu nome/cores em Minha Conta para deixar a proposta com cara profissional.",
-      "Gere a proposta vinculada ao negócio do CRM e copie o link público (/proposta/...).",
+      "Personalize seu nome em Minha conta para deixar a proposta com a sua identidade.",
+      "Gere o plano e a proposta no Adaptador de Agentes e copie o link público (/proposta/...).",
       "Acompanhe aberturas e tempo de leitura para mandar um follow-up educado no momento certo.",
     ],
   },
@@ -826,16 +826,16 @@ export const SUPPORT_FAQS: SupportFaq[] = [
   {
     id: "faq-5",
     category: "Agentes e custos",
-    question: "Por que começar com apenas 3 agentes em vez de 25?",
+    question: "Por que começar com apenas 3 agentes prontos?",
     answer:
-      "Para quem nunca vendeu, excesso de opções paralisa. Dominar 3 agentes validados (Clínicas, SDR para anunciantes e Restaurante/Delivery) com demonstração pronta e prova real gera muito mais segurança na reunião.",
+      "Para quem está começando, excesso de opções paralisa. Dominar 3 agentes prontos (Clínicas, SDR para anunciantes e Restaurante/Delivery) com demonstração interativa gera muito mais segurança na reunião.",
   },
   {
     id: "faq-6",
     category: "Primeira venda",
     question: "Nunca vendi nada na vida. Como vou abordar um empresário?",
     answer:
-      "Você começa na Semana 1 pela Lista dos 20 negócios conhecidos do seu bairro, fazendo 1 conversa curta por dia apenas para ouvir problemas — sem pressão de empurrar venda — e treina antes no Simulador de Reunião.",
+      "Você começa mapeando negócios conhecidos do seu bairro, fazendo conversas curtas para ouvir problemas reais de atendimento — sem pressão de empurrar venda.",
   },
   {
     id: "faq-7",
@@ -849,7 +849,7 @@ export const SUPPORT_FAQS: SupportFaq[] = [
     category: "LGPD e conta",
     question: "Posso gravar a ligação com o cliente para pedir correção?",
     answer:
-      "Somente com autorização prévia e explícita do cliente. Na aba Reuniões, o envio para correção exige confirmar que houve consentimento.",
+      "Somente com autorização prévia e explícita do cliente, respeitando a LGPD e informando o objetivo da gravação.",
   },
 ];
 
