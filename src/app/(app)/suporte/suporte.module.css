@@ -1,0 +1,150 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.header p {
+  font-size: 16px;
+  margin-top: 6px;
+  color: var(--rsd-tinta-2);
+}
+
+.searchWrap {
+  position: relative;
+  width: min(320px, 100%);
+  flex: none;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rsd-tinta-2);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--rsd-borda-campo);
+  border-radius: 24px;
+  padding: 0 18px 0 44px;
+  background: var(--rsd-campo-bg);
+  color: var(--rsd-tinta);
+  font-size: 15px;
+  transition: border-color var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.searchInput:hover {
+  border-color: var(--rsd-tinta-2);
+}
+
+.searchInput::placeholder {
+  color: var(--rsd-tinta-2);
+}
+
+/* Faixa principal de chamada para o WhatsApp */
+.waBanner {
+  background: var(--rsd-palco);
+  color: var(--rsd-tinta-sobre-escuro);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.waCopy {
+  position: relative;
+  max-width: 560px;
+}
+
+.waCopy h2 {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--rsd-tinta-sobre-escuro);
+  margin-bottom: 8px;
+}
+
+.waCopy p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rsd-tinta-apoio-escuro);
+}
+
+.waCta {
+  position: relative;
+  flex: none;
+}
+
+.section {
+  max-width: 920px;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sectionHead h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--rsd-tinta);
+}
+
+.sectionCount {
+  font-size: 14px;
+  color: var(--rsd-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.faqList {
+  border-top: 1px solid var(--rsd-linha);
+}
+
+@media (max-width: 820px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .searchWrap {
+    width: 100%;
+  }
+
+  .waBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 26px 24px;
+  }
+}

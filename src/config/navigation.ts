@@ -158,18 +158,11 @@ export const ALL_SEARCHABLE_ROUTES: SearchableRoute[] = [
     }))
   ),
   {
-    label: "Mentor IA",
-    section: "Assistente",
-    href: "/mentor",
-    description: "Tire dúvidas de aula, ajuste roteiros e treine objeções",
-    keywords: ["mentor", "consultor", "ia", "chat", "ajuda", "duvida"],
-  },
-  {
-    label: "Central de Ajuda",
-    section: "Ajuda",
+    label: "Suporte",
+    section: "Suporte",
     href: "/suporte",
-    description: "Guias passo a passo, perguntas frequentes e chamados",
-    keywords: ["ajuda", "suporte", "faq", "guias", "chamado", "lgpd", "whatsapp"],
+    description: "Atendimento no WhatsApp e perguntas frequentes",
+    keywords: ["suporte", "ajuda", "whatsapp", "faq", "duvidas"],
   },
   {
     label: "Minha conta",

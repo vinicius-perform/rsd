@@ -10,7 +10,6 @@ import {
   Home,
   LogOut,
   Menu,
-  MessageSquareText,
   Search,
   User,
   X,
@@ -41,9 +40,7 @@ export function MobileDock({
   const isTrilha = pathname.startsWith("/trilha");
   const isAgentes = pathname.startsWith("/agentes");
   const isMaisRoute =
-    pathname.startsWith("/mentor") ||
-    pathname.startsWith("/suporte") ||
-    pathname.startsWith("/conta");
+    pathname.startsWith("/suporte") || pathname.startsWith("/conta");
 
   useEffect(() => {
     setMoreOpen(false);
@@ -144,13 +141,9 @@ export function MobileDock({
             </div>
 
             <div className={styles.linkList}>
-              <Link href="/mentor" className={styles.sheetLink}>
-                <MessageSquareText size={20} strokeWidth={1.75} aria-hidden="true" />
-                <span>Mentor IA</span>
-              </Link>
               <Link href="/suporte" className={styles.sheetLink}>
                 <Headphones size={20} strokeWidth={1.75} aria-hidden="true" />
-                <span>Ajuda</span>
+                <span>Suporte</span>
               </Link>
               <Link href="/conta" className={styles.sheetLink}>
                 <User size={20} strokeWidth={1.75} aria-hidden="true" />

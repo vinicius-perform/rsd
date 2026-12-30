@@ -9,7 +9,6 @@ import {
   Headphones,
   Home,
   LogOut,
-  MessageSquareText,
   Search,
   Zap,
 } from "lucide-react";
@@ -81,8 +80,9 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
     },
   ];
 
+  const activeMainIndex = mainItems.findIndex((item) => item.active);
+
   const planShort = state.profile.planLabel.split("·")[0]?.trim() || state.profile.planLabel;
-  const isMentor = pathname.startsWith("/mentor");
   const isSuporte = pathname.startsWith("/suporte");
   const isConta = pathname.startsWith("/conta");
 
@@ -134,13 +134,21 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       </div>
 
       <nav className={styles.nav} aria-label="Áreas principais">
+        <span
+          className={styles.navIndicator}
+          aria-hidden="true"
+          style={{
+            opacity: activeMainIndex >= 0 ? 1 : 0,
+            transform: `translateY(${Math.max(0, activeMainIndex) * 50}px)`,
+          }}
+        />
         {mainItems.map((item) => {
           const Icon = item.icon;
           return (
             <div key={item.id} className={styles.tooltipWrap}>
               <Link
                 href={item.href}
-                className={`${styles.navLink} ${item.active ? styles.on : ""}`}
+                className={`${styles.navLink} ${styles.mainNavLink} ${item.active ? styles.on : ""}`}
                 aria-current={item.active ? "page" : undefined}
               >
                 <Icon size={20} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
@@ -158,29 +166,15 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       <div className={styles.footer}>
         <div className={styles.tooltipWrap}>
           <Link
-            href="/mentor"
-            className={`${styles.navLink} ${isMentor ? styles.on : ""}`}
-            aria-current={isMentor ? "page" : undefined}
-          >
-            <MessageSquareText size={20} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
-            <span className={styles.navLabel}>Mentor IA</span>
-          </Link>
-          <span className={styles.balloon} role="tooltip">
-            Mentor IA
-          </span>
-        </div>
-
-        <div className={styles.tooltipWrap}>
-          <Link
             href="/suporte"
             className={`${styles.navLink} ${isSuporte ? styles.on : ""}`}
             aria-current={isSuporte ? "page" : undefined}
           >
             <Headphones size={20} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
-            <span className={styles.navLabel}>Ajuda</span>
+            <span className={styles.navLabel}>Suporte</span>
           </Link>
           <span className={styles.balloon} role="tooltip">
-            Ajuda
+            Suporte
           </span>
         </div>
 
