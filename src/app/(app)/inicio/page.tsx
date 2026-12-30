@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calendar, Pause, Play, X } from "lucide-react";
+import { ArrowRight, Calendar, Pause, Play } from "lucide-react";
 import { BarraProgresso, Botao, Card, MarcaD } from "@/components/ds";
 import { CAIXA_RAPIDO_LESSONS, COURSE_MODULES } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./inicio.module.css";
 
 type OrientationVideoId = "boas-vindas" | "como-usar";
+type HeroStage = "proxima" | OrientationVideoId;
 
 const ORIENTATION_VIDEOS: Record<
   OrientationVideoId,
   {
+    eyebrow: string;
     title: string;
     desc: string;
     duration: string;
@@ -20,14 +22,16 @@ const ORIENTATION_VIDEOS: Record<
   }
 > = {
   "boas-vindas": {
+    eyebrow: "Orientação inicial · 12:40",
     title: "Boas-vindas",
     desc: "Entenda como a plataforma RSD organiza Caixa Rápido, Trilha e Agentes prontos para o seu dia a dia.",
     duration: "12:40",
     progressDemo: 28,
   },
   "como-usar": {
+    eyebrow: "Tour da plataforma · 08:15",
     title: "Como usar a plataforma",
-    desc: "Veja como acompanhar aulas, testar agentes prontos, tirar dúvidas no Mentor IA e participar dos encontros.",
+    desc: "Veja como acompanhar aulas, testar agentes prontos e participar dos encontros.",
     duration: "08:15",
     progressDemo: 54,
   },
@@ -57,25 +61,12 @@ export default function InicioPage() {
   const [dateLabel, setDateLabel] = useState<string>(() =>
     formatDatePtBr("America/Sao_Paulo")
   );
-  const [activeVideoId, setActiveVideoId] =
-    useState<OrientationVideoId | null>(null);
+  const [stage, setStage] = useState<HeroStage>("proxima");
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     setDateLabel(formatDatePtBr(state.profile.timezone));
   }, [state.profile.timezone]);
-
-  useEffect(() => {
-    if (!activeVideoId) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveVideoId(null);
-        setPlaying(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeVideoId]);
 
   const metrics = useMemo(() => {
     const completedSet = new Set(state.completedLessonIds);
@@ -131,17 +122,13 @@ export default function InicioPage() {
     state.quotas.mentorshipCheckinsRemaining,
   ]);
 
-  const activeVideo = activeVideoId ? ORIENTATION_VIDEOS[activeVideoId] : null;
-
-  const openVideo = (id: OrientationVideoId) => {
-    setActiveVideoId(id);
+  const toggleOrientationVideo = (id: OrientationVideoId) => {
     setPlaying(false);
+    setStage((current) => (current === id ? "proxima" : id));
   };
 
-  const closeVideo = () => {
-    setActiveVideoId(null);
-    setPlaying(false);
-  };
+  const activeOrientation =
+    stage === "proxima" ? null : ORIENTATION_VIDEOS[stage];
 
   const planosLabel =
     metrics.planosCount === 1
@@ -168,35 +155,87 @@ export default function InicioPage() {
       </header>
 
       <div className={styles.gPainel}>
-        <section className={styles.hero}>
+        <section className={styles.hero} aria-live="polite">
           <MarcaD variant="hero" />
-          <div className={styles.heroContent}>
-            <span className={styles.heroEyebrow}>
-              {metrics.allCaixaDone
-                ? `Caixa Rápido, ${metrics.caixaTotal} de ${metrics.caixaTotal} concluídas`
-                : `Caixa Rápido, aula ${metrics.targetIdx + 1} de ${metrics.caixaTotal}`}
-            </span>
-            <h2 className={styles.heroTitle}>
-              {metrics.nextCaixaLesson.title}
-            </h2>
-            <p className={styles.heroDesc}>
-              {metrics.nextCaixaLesson.subtitle}
-            </p>
-            <Botao
-              variant="lime"
-              href={`/caixa-rapido/aula/${metrics.nextCaixaLesson.id}`}
-            >
-              <Play
-                size={17}
-                fill="currentColor"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>
-                {metrics.allCaixaDone ? "Revisar aula" : "Assistir aula"}
+
+          {activeOrientation ? (
+            <div key={stage} className={styles.heroContent}>
+              <span className={styles.heroEyebrow}>
+                {activeOrientation.eyebrow}
               </span>
-            </Botao>
-          </div>
+              <h2 className={styles.heroTitle}>{activeOrientation.title}</h2>
+              <p className={styles.heroDesc}>{activeOrientation.desc}</p>
+
+              <div className={styles.heroActions}>
+                <Botao
+                  variant="lime"
+                  onClick={() => setPlaying((p) => !p)}
+                >
+                  {playing ? (
+                    <Pause
+                      size={17}
+                      fill="currentColor"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Play
+                      size={17}
+                      fill="currentColor"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{playing ? "Pausar vídeo" : "Assistir vídeo"}</span>
+                </Botao>
+              </div>
+
+              {playing && (
+                <div className={styles.heroPlayerBar}>
+                  <span>Reproduzindo</span>
+                  <div className={styles.heroScrubber}>
+                    <div
+                      className={styles.heroScrubberFill}
+                      style={{
+                        width: `${Math.min(96, activeOrientation.progressDemo + 18)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className={styles.heroDuration}>
+                    {activeOrientation.duration}
+                  </span>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div key="proxima" className={styles.heroContent}>
+              <span className={styles.heroEyebrow}>
+                {metrics.allCaixaDone
+                  ? `Caixa Rápido, ${metrics.caixaTotal} de ${metrics.caixaTotal} concluídas`
+                  : `Caixa Rápido, aula ${metrics.targetIdx + 1} de ${metrics.caixaTotal}`}
+              </span>
+              <h2 className={styles.heroTitle}>
+                {metrics.nextCaixaLesson.title}
+              </h2>
+              <p className={styles.heroDesc}>
+                {metrics.nextCaixaLesson.subtitle}
+              </p>
+              <Botao
+                variant="lime"
+                href={`/caixa-rapido/aula/${metrics.nextCaixaLesson.id}`}
+              >
+                <Play
+                  size={17}
+                  fill="currentColor"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>
+                  {metrics.allCaixaDone ? "Revisar aula" : "Assistir aula"}
+                </span>
+              </Botao>
+            </div>
+          )}
         </section>
 
         <Card className={styles.cam}>
@@ -236,8 +275,11 @@ export default function InicioPage() {
       <div className={styles.g3}>
         <button
           type="button"
-          className={styles.mini}
-          onClick={() => openVideo("boas-vindas")}
+          className={`${styles.mini} ${
+            stage === "boas-vindas" ? styles.miniActive : ""
+          }`}
+          aria-pressed={stage === "boas-vindas"}
+          onClick={() => toggleOrientationVideo("boas-vindas")}
         >
           <span className={styles.th} aria-hidden="true">
             <Play size={20} fill="currentColor" strokeWidth={1.75} />
@@ -250,8 +292,11 @@ export default function InicioPage() {
 
         <button
           type="button"
-          className={styles.mini}
-          onClick={() => openVideo("como-usar")}
+          className={`${styles.mini} ${
+            stage === "como-usar" ? styles.miniActive : ""
+          }`}
+          aria-pressed={stage === "como-usar"}
+          onClick={() => toggleOrientationVideo("como-usar")}
         >
           <span className={styles.th} aria-hidden="true">
             <Play size={20} fill="currentColor" strokeWidth={1.75} />
@@ -278,73 +323,6 @@ export default function InicioPage() {
           />
         </Link>
       </div>
-
-      {activeVideo && (
-        <div
-          className={styles.modalScrim}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeVideo();
-          }}
-        >
-          <div
-            className={styles.modalDialog}
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeVideo.title}
-          >
-            <div className={styles.modalHeader}>
-              <div>
-                <h2 className={styles.modalTitle}>{activeVideo.title}</h2>
-                <p className={styles.modalDesc}>{activeVideo.desc}</p>
-              </div>
-              <Botao
-                variant="icon"
-                onClick={closeVideo}
-                aria-label="Fechar vídeo"
-              >
-                <X size={18} strokeWidth={1.75} />
-              </Botao>
-            </div>
-
-            <div className={styles.modalStage}>
-              <div className={styles.modalStageTop}>
-                <span>Orientação RSD</span>
-                <span className={styles.modalDuration}>
-                  {activeVideo.duration}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                className={styles.modalPlayBtn}
-                onClick={() => setPlaying((p) => !p)}
-                aria-label={playing ? "Pausar vídeo" : "Reproduzir vídeo"}
-              >
-                {playing ? (
-                  <Pause size={26} fill="currentColor" strokeWidth={1.75} />
-                ) : (
-                  <Play size={26} fill="currentColor" strokeWidth={1.75} />
-                )}
-              </button>
-
-              <div className={styles.modalBar}>
-                <span>{playing ? "Reproduzindo" : "Pronto para assistir"}</span>
-                <div className={styles.modalScrubber}>
-                  <div
-                    className={styles.modalScrubberFill}
-                    style={{
-                      width: `${playing ? Math.min(96, activeVideo.progressDemo + 18) : activeVideo.progressDemo}%`,
-                    }}
-                  />
-                </div>
-                <span className={styles.modalDuration}>
-                  {activeVideo.duration}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

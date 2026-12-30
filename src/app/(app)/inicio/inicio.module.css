@@ -25,6 +25,17 @@
   gap: 20px;
 }
 
+@keyframes stageSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero {
   background: var(--rsd-palco);
   color: var(--rsd-tinta-sobre-escuro);
@@ -34,18 +45,22 @@
   min-height: 452px;
   padding: 44px;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .heroContent {
   position: relative;
-  max-width: 390px;
+  z-index: 1;
+  max-width: 410px;
+  animation: stageSwap 0.28s var(--rsd-ease-fluid) both;
 }
 
 .heroEyebrow {
   display: block;
   font-size: 15px;
   color: var(--rsd-tinta-apoio-escuro);
+  font-variant-numeric: tabular-nums;
 }
 
 .heroTitle {
@@ -63,7 +78,45 @@
   line-height: 1.5;
   color: var(--rsd-tinta-apoio-escuro);
   margin-bottom: 28px;
-  max-width: 360px;
+  max-width: 380px;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heroPlayerBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--rsd-tinta-apoio-escuro);
+  animation: stageSwap 0.24s var(--rsd-ease-fluid) both;
+}
+
+.heroScrubber {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.heroScrubberFill {
+  height: 100%;
+  background: var(--rsd-marca);
+  border-radius: 2px;
+  transition: width 0.36s var(--rsd-ease-fluid);
+}
+
+.heroDuration {
+  font-family: var(--rsd-fonte-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .cam {
@@ -88,7 +141,9 @@
   gap: 14px 8px;
   border-top: 1px solid var(--rsd-linha);
   min-height: 44px;
-  transition: opacity var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    opacity var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .camRow:first-of-type {
@@ -97,6 +152,10 @@
 
 .camRow:hover {
   opacity: 0.78;
+}
+
+.camRow:active {
+  transform: scale(0.99);
 }
 
 .camRow b {
@@ -136,11 +195,33 @@
   width: 100%;
   min-height: 44px;
   cursor: pointer;
-  transition: background-color var(--app-motion-state) var(--rsd-ease-out);
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-fluid),
+    border-color var(--app-motion-state) var(--rsd-ease-fluid),
+    transform var(--app-motion-touch) var(--rsd-ease-fluid);
 }
 
 .mini:hover {
   background: var(--rsd-realce);
+  border-color: var(--rsd-linha-forte);
+}
+
+.mini:active {
+  transform: scale(0.985);
+}
+
+.miniActive {
+  background: var(--rsd-superficie);
+  border-color: var(--rsd-tinta);
+}
+
+.miniActive:hover {
+  background: var(--rsd-superficie);
+  border-color: var(--rsd-tinta);
+}
+
+.mini:hover .miniArrow {
+  transform: translateX(3px);
 }
 
 .miniText {
@@ -167,6 +248,7 @@
 .miniArrow {
   color: var(--rsd-tinta);
   flex: none;
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
 }
 
 .th {
@@ -178,116 +260,16 @@
   display: grid;
   place-items: center;
   flex: none;
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.mini:hover .th {
+  transform: scale(1.02);
 }
 
 .thCl {
   background: var(--rsd-th-cl-bg);
   color: var(--rsd-th-cl-fg);
-}
-
-/* Modal dos vídeos de orientação */
-.modalScrim {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: var(--rsd-scrim);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
-.modalDialog {
-  width: min(760px, 100%);
-  background: var(--rsd-flutuante);
-  border: 1px solid var(--rsd-linha);
-  border-radius: 20px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.modalHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.modalTitle {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--rsd-tinta);
-}
-
-.modalDesc {
-  font-size: 14px;
-  color: var(--rsd-tinta-2);
-  margin-top: 4px;
-}
-
-.modalStage {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--rsd-palco);
-  color: var(--rsd-tinta-sobre-escuro);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 20px;
-}
-
-.modalStageTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  color: var(--rsd-tinta-apoio-escuro);
-}
-
-.modalDuration {
-  font-family: var(--rsd-fonte-mono);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.modalPlayBtn {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--rsd-marca);
-  color: var(--rsd-marca-inversa);
-  display: grid;
-  place-items: center;
-  margin: auto;
-  cursor: pointer;
-}
-
-.modalBar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--rsd-tinta-apoio-escuro);
-}
-
-.modalScrubber {
-  flex: 1;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.2);
-  overflow: hidden;
-}
-
-.modalScrubberFill {
-  height: 100%;
-  background: var(--rsd-marca);
-  border-radius: 2px;
-  transition: width 200ms var(--rsd-ease-out);
 }
 
 @media (max-width: 1180px) {
@@ -320,14 +302,5 @@
 
   .camRow {
     padding: 18px 0;
-  }
-
-  .modalDialog {
-    padding: 18px;
-  }
-
-  .modalPlayBtn {
-    width: 64px;
-    height: 64px;
   }
 }
