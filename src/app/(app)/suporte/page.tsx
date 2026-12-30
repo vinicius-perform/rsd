@@ -8,8 +8,9 @@ import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./suporte.module.css";
 
 const SUPPORT_WHATSAPP_NUMBER = (
-  process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || "5511999999999"
+  process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || ""
 ).replace(/\D/g, "");
+const HAS_WHATSAPP = SUPPORT_WHATSAPP_NUMBER.length >= 10;
 
 export default function SuportePage() {
   const { state } = usePlatform();
@@ -26,6 +27,7 @@ export default function SuportePage() {
   }, [query]);
 
   const whatsappHref = useMemo(() => {
+    if (!HAS_WHATSAPP) return "";
     const msg = `Olá, equipe de suporte RSD! Sou ${state.profile.name} (${state.profile.email}) e preciso de ajuda com a plataforma.`;
     return `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [state.profile.name, state.profile.email]);
@@ -59,7 +61,7 @@ export default function SuportePage() {
         </div>
       </header>
 
-      {/* Chamada principal: Suporte do sistema no WhatsApp */}
+      {/* Chamada principal: Suporte do sistema no WhatsApp (exibe botão apenas quando NEXT_PUBLIC_SUPPORT_WHATSAPP estiver configurado) */}
       <section className={styles.waBanner}>
         <MarcaD variant="faixa" />
         <div className={styles.waCopy}>
@@ -69,16 +71,18 @@ export default function SuportePage() {
             plataforma, aulas ou configurações da sua conta.
           </p>
         </div>
-        <Botao
-          variant="lime"
-          href={whatsappHref}
-          external
-          className={styles.waCta}
-        >
-          <MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />
-          <span>Chamar no WhatsApp</span>
-          <ArrowUpRight size={17} strokeWidth={1.75} aria-hidden="true" />
-        </Botao>
+        {HAS_WHATSAPP && (
+          <Botao
+            variant="lime"
+            href={whatsappHref}
+            external
+            className={styles.waCta}
+          >
+            <MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span>Chamar no WhatsApp</span>
+            <ArrowUpRight size={17} strokeWidth={1.75} aria-hidden="true" />
+          </Botao>
+        )}
       </section>
 
       {/* Perguntas frequentes */}

@@ -188,7 +188,7 @@ export default function ContaPage() {
       <form onSubmit={handleSave} noValidate className={styles.cfg}>
         <section className={styles.section}>
           <div className={styles.sectionInfo}>
-            <h3>Foto</h3>
+            <h2>Foto</h2>
             <p>PNG, JPG ou WEBP de até 5 MB.</p>
           </div>
 
@@ -237,7 +237,7 @@ export default function ContaPage() {
 
         <section className={styles.section}>
           <div className={styles.sectionInfo}>
-            <h3>Dados pessoais</h3>
+            <h2>Dados pessoais</h2>
             <p>O nome aparece nas suas propostas.</p>
           </div>
 
@@ -283,7 +283,7 @@ export default function ContaPage() {
 
         <section className={styles.section}>
           <div className={styles.sectionInfo}>
-            <h3>Preferências</h3>
+            <h2>Preferências</h2>
             <p>Usadas nos horários dos encontros.</p>
           </div>
 

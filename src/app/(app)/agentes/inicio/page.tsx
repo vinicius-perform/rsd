@@ -65,7 +65,7 @@ export default function AgentesInicioPage() {
               />
 
               <div className={styles.agb}>
-                <h3>{agent.title}</h3>
+                <h2>{agent.title}</h2>
                 <p>{agent.subtitle}</p>
                 <div className={styles.agActions}>
                   <Botao

@@ -48,7 +48,7 @@ export function ListaAulas({
   if (carregando) {
     return (
       <section className={`${styles.wrap} ${className ?? ""}`} aria-busy="true">
-        {titulo && <h3 className={styles.title}>{titulo}</h3>}
+        {titulo && <h2 className={styles.title}>{titulo}</h2>}
         <div className={styles.skeletonList}>
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className={styles.skeletonRow} />
@@ -72,7 +72,7 @@ export function ListaAulas({
 
   return (
     <section className={`${styles.wrap} ${className ?? ""}`}>
-      {titulo && <h3 className={styles.title}>{titulo}</h3>}
+      {titulo && <h2 className={styles.title}>{titulo}</h2>}
       {resumo && <p className={styles.summary}>{resumo}</p>}
       {progressoPct !== undefined && (
         <BarraProgresso valor={progressoPct} ariaLabel={resumo ?? titulo} />

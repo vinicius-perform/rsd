@@ -135,11 +135,13 @@ export const Sidebar = memo(function Sidebar({
           type="button"
           className={styles.searchBtn}
           onClick={onOpenSearch}
-          aria-label="Buscar (Ctrl K)"
+          aria-label={collapsed ? "Buscar" : undefined}
         >
           <Search size={17} strokeWidth={1.75} aria-hidden="true" />
           <span className={styles.searchText}>Buscar</span>
-          <kbd className={styles.kbd}>Ctrl K</kbd>
+          <kbd className={styles.kbd} aria-hidden="true">
+            Ctrl K
+          </kbd>
         </button>
         <span className={styles.balloon} role="tooltip">
           Buscar

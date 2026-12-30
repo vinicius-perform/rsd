@@ -25,7 +25,7 @@
   border-bottom: 1px solid var(--rsd-linha);
 }
 
-.sectionInfo h3 {
+.sectionInfo h2 {
   font-size: 18px;
   line-height: 1.3;
   letter-spacing: -0.015em;

@@ -26,11 +26,11 @@ export const Header = memo(function Header() {
         className={styles.avatarBtn}
         aria-label={`Minha conta (${state.profile.name})`}
       >
-        <span className={styles.avatarCircle}>
+        <span className={styles.avatarCircle} aria-hidden="true">
           {state.profile.avatarUrl ? (
             <img
               src={state.profile.avatarUrl}
-              alt={state.profile.name}
+              alt=""
               className={styles.avatarImg}
             />
           ) : (

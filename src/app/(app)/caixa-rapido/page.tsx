@@ -224,8 +224,8 @@ export default function CaixaRapidoPage() {
                       <div
                         className="rsd-mono"
                         style={{
-                          fontSize: "0.72rem",
-                          color: "var(--rsd-tinta-3)",
+                          fontSize: "13px",
+                          color: "var(--rsd-tinta-2)",
                           marginBottom: 2,
                         }}
                       >
