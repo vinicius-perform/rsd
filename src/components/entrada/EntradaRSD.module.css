@@ -1,0 +1,63 @@
+.appRoot {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+}
+
+/* Quando o painel real está sendo revelado pelo clip-path triangular (entre #lime e #logo) */
+.appRootReveal {
+  position: fixed;
+  inset: 0;
+  z-index: 9994;
+  overflow: hidden;
+  background: var(--rsd-canvas);
+  transform: translate3d(0, 0, 0);
+}
+
+.full {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cover {
+  background: #ffffff;
+  z-index: 9992;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.lime {
+  background: #cef52a;
+  z-index: 9993;
+  visibility: hidden;
+}
+
+.logo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9996;
+  transform-origin: 0 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logoSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.triPath {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.corner {
+  transform-box: fill-box;
+  transform-origin: 100% 0;
+}

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BRAND_PRESETS, getDefaultBrandPreset } from "@/config/brand";
 import { PlatformProvider } from "@/lib/store/PlatformProvider";
+import { EntradaRSD } from "@/components/entrada/EntradaRSD";
 import "@/styles/tokens.css";
 import "@/styles/motion.css";
 import "@/styles/globals.css";
@@ -92,7 +93,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <PlatformProvider>{children}</PlatformProvider>
+        <PlatformProvider>
+          <EntradaRSD>{children}</EntradaRSD>
+        </PlatformProvider>
       </body>
     </html>
   );
