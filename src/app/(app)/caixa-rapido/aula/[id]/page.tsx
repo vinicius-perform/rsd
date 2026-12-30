@@ -34,7 +34,6 @@ export default function CaixaRapidoAulaPage() {
     state,
     toggleLessonCompleted,
     toggleLessonSaved,
-    addMentorConversation,
     notify,
   } = usePlatform();
 
@@ -79,14 +78,6 @@ export default function CaixaRapidoAulaPage() {
       listItems: items,
     };
   }, [state.completedLessonIds, lesson.id]);
-
-  const handleAskMentor = () => {
-    addMentorConversation(
-      `Aula ${displayNumber}: ${lesson.title}`,
-      `Caixa Rápido — Aula ${displayNumber}: ${lesson.title}`
-    );
-    router.push("/mentor");
-  };
 
   const handleCompleteAction = () => {
     if (!isDone) {
@@ -170,7 +161,7 @@ export default function CaixaRapidoAulaPage() {
             <Botao
               variant="out"
               className={styles.askAction}
-              onClick={handleAskMentor}
+              href="/suporte"
             >
               <MessageSquareText
                 size={17}
@@ -201,7 +192,7 @@ export default function CaixaRapidoAulaPage() {
             ]}
           />
 
-          <div className={styles.tabPanel} role="tabpanel">
+          <div key={activeTab} className={styles.tabPanel} role="tabpanel">
             {activeTab === "sobre" && (
               <p className={styles.txt}>{lesson.summary}</p>
             )}

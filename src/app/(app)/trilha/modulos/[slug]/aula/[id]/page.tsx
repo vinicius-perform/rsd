@@ -26,7 +26,6 @@ export default function AulaPage() {
     state,
     toggleLessonCompleted,
     toggleLessonSaved,
-    openMentorWithContext,
     notify,
   } = usePlatform();
 
@@ -173,16 +172,13 @@ export default function AulaPage() {
                 {isSaved ? "Salva" : "Salvar"}
               </button>
 
-              <button
-                type="button"
+              <Link
+                href="/suporte"
                 className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                onClick={() =>
-                  openMentorWithContext(`Aula: ${lesson.title}`)
-                }
               >
                 <MessageSquareText size={15} />
                 Tirar dúvida
-              </button>
+              </Link>
             </div>
           </div>
 
