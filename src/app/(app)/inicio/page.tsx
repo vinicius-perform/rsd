@@ -164,7 +164,7 @@ export default function InicioPage() {
               src={DEMO_VIDEO_THUMB}
               alt=""
               fill
-              sizes="(max-width: 1180px) 100vw, 960px"
+              sizes="(max-width: 1180px) 100vw, 720px"
               className={styles.heroMedia}
               priority
             />
@@ -298,7 +298,7 @@ export default function InicioPage() {
               src={DEMO_VIDEO_THUMB}
               alt=""
               fill
-              sizes="120px"
+              sizes="100px"
               className={styles.thImg}
             />
             <span className={styles.thPlay}>
@@ -324,7 +324,7 @@ export default function InicioPage() {
               src={DEMO_VIDEO_THUMB}
               alt=""
               fill
-              sizes="120px"
+              sizes="100px"
               className={styles.thImg}
             />
             <span className={styles.thPlay}>

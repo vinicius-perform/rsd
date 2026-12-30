@@ -32,7 +32,7 @@ const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
     displayDesc: "Do que é uma IA até criar os seus próprios agentes.",
     courseSlug: "base-de-ia",
     featured: true,
-    photoSrc: "/especialistas/especialista-ia.jpg",
+    photoSrc: "/especialistas/especialista-ia.webp",
     photoAlt: "Especialista do módulo Entenda IA de verdade",
   },
   {
@@ -41,14 +41,14 @@ const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
     displayDesc: "Crie anúncios, suba campanhas e ache os criativos campeões.",
     courseSlug: null,
     featured: true,
-    photoSrc: "/especialistas/especialista-trafego.png",
+    photoSrc: "/especialistas/especialista-trafego.webp",
     photoAlt: "Especialista do módulo Tráfego pago com IA",
   },
   {
     displayNumber: 3,
     displayTitle: "Monte seus agentes",
     courseSlug: "implementacao-agentes",
-    photoSrc: "/especialistas/especialista-agentes.jpg",
+    photoSrc: "/especialistas/especialista-agentes.webp",
     photoAlt: "Especialista do módulo Monte seus agentes",
     coverTone: "mod3",
   },
@@ -56,7 +56,7 @@ const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
     displayNumber: 4,
     displayTitle: "Sua primeira venda",
     courseSlug: "primeira-venda",
-    photoSrc: "/especialistas/especialista-vendas.jpg",
+    photoSrc: "/especialistas/especialista-vendas.webp",
     photoAlt: "Especialista do módulo Sua primeira venda",
     coverTone: "mod4",
   },
@@ -64,7 +64,7 @@ const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
     displayNumber: 5,
     displayTitle: "WhatsApp com IA",
     courseSlug: null,
-    photoSrc: "/especialistas/especialista-whatsapp.jpg",
+    photoSrc: "/especialistas/especialista-whatsapp.webp",
     photoAlt: "Especialista do módulo WhatsApp com IA",
     coverTone: "mod5",
   },
@@ -72,7 +72,7 @@ const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
     displayNumber: 6,
     displayTitle: "Imagem e vídeo com IA",
     courseSlug: null,
-    photoSrc: "/especialistas/especialista-imagem-video.jpg",
+    photoSrc: "/especialistas/especialista-imagem-video.webp",
     photoAlt: "Especialista do módulo Imagem e vídeo com IA",
     coverTone: "mod6",
   },
@@ -255,8 +255,8 @@ export default function AprendizadoPage() {
                       src={mod.photoSrc}
                       alt={mod.photoAlt ?? mod.displayTitle}
                       fill
-                      sizes="(max-width: 820px) 100vw, (max-width: 1180px) 50vw, 25vw"
-                      priority
+                      sizes="(max-width: 820px) 92vw, (max-width: 1180px) 46vw, 320px"
+                      priority={mod.displayNumber === 1}
                       className={styles.photo}
                     />
                   ) : (
@@ -413,7 +413,7 @@ export default function AprendizadoPage() {
                       src={mod.photoSrc}
                       alt={mod.photoAlt ?? mod.displayTitle}
                       fill
-                      sizes="(max-width: 820px) 50vw, (max-width: 1180px) 50vw, 240px"
+                      sizes="(max-width: 820px) 46vw, 220px"
                       className={styles.imPhoto}
                     />
                   </div>

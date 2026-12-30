@@ -124,7 +124,7 @@ export default function CaixaRapidoAulaPage() {
                   src={lessonThumb}
                   alt={lesson.title}
                   fill
-                  sizes="(max-width: 1180px) 100vw, 960px"
+                  sizes="(max-width: 1180px) 100vw, 900px"
                   className={styles.videoThumb}
                   priority
                 />

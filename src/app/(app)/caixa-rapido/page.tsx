@@ -174,7 +174,7 @@ export default function CaixaRapidoPage() {
           </div>
         ) : (
           <div className={styles.lessonList}>
-            {filteredLessons.map((lesson) => {
+            {filteredLessons.map((lesson, idx) => {
               const isDone = state.completedLessonIds.includes(lesson.id);
               const isSaved = state.savedLessonIds.includes(lesson.id);
               const thumbSrc = CAIXA_RAPIDO_THUMBS[lesson.id];
@@ -190,7 +190,8 @@ export default function CaixaRapidoPage() {
                           src={thumbSrc}
                           alt=""
                           fill
-                          sizes="160px"
+                          sizes="132px"
+                          priority={idx === 0}
                           className={styles.lessonThumbImg}
                         />
                         <span
