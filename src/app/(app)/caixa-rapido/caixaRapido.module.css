@@ -50,7 +50,6 @@
 
 .mainCard {
   padding: 24px;
-  animation: rsd-escala 0.36s var(--rsd-ease-out);
 }
 
 .cardHead {
