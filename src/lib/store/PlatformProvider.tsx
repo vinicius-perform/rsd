@@ -154,12 +154,6 @@ interface PlatformContextValue {
     content: string
   ) => void;
   toggleSaveMentorConversation: (conversationId: string) => void;
-
-  // Widget Mentor IA aberto/fechado
-  mentorWidgetOpen: boolean;
-  setMentorWidgetOpen: (open: boolean) => void;
-  openMentorWithContext: (contextRef?: string) => void;
-  mentorDraftContext: string | undefined;
   resetDemoData: () => void;
 }
 
@@ -184,8 +178,6 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<PlatformState>(INITIAL_PLATFORM_STATE);
   const [hydrated, setHydrated] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const [mentorWidgetOpen, setMentorWidgetOpenState] = useState(false);
-  const [mentorDraftContext, setMentorDraftContext] = useState<string | undefined>();
 
   useEffect(() => {
     try {
@@ -1037,19 +1029,6 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const setMentorWidgetOpen = useCallback((open: boolean) => {
-    startSmartTransition(() => {
-      setMentorWidgetOpenState(open);
-    });
-  }, []);
-
-  const openMentorWithContext = useCallback((contextRef?: string) => {
-    setMentorDraftContext(contextRef);
-    startSmartTransition(() => {
-      setMentorWidgetOpenState(true);
-    });
-  }, []);
-
   const resetDemoData = useCallback(() => {
     window.localStorage.removeItem(STORAGE_KEY);
     setState(INITIAL_PLATFORM_STATE);
@@ -1100,10 +1079,6 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       addMentorConversation,
       appendMentorMessage,
       toggleSaveMentorConversation,
-      mentorWidgetOpen,
-      setMentorWidgetOpen,
-      openMentorWithContext,
-      mentorDraftContext,
       resetDemoData,
     }),
     [
@@ -1144,10 +1119,6 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       addMentorConversation,
       appendMentorMessage,
       toggleSaveMentorConversation,
-      mentorWidgetOpen,
-      setMentorWidgetOpen,
-      openMentorWithContext,
-      mentorDraftContext,
       resetDemoData,
     ]
   );
