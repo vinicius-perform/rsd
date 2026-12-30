@@ -1,12 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Calendar, Pause, Play } from "lucide-react";
-import { BarraProgresso, Botao, Card, MarcaD } from "@/components/ds";
+import { BarraProgresso, Botao, Card } from "@/components/ds";
 import { CAIXA_RAPIDO_LESSONS, COURSE_MODULES } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./inicio.module.css";
+
+const DEMO_VIDEO_THUMB = "/videos/mt.webp";
 
 type OrientationVideoId = "boas-vindas" | "como-usar";
 type HeroStage = "proxima" | OrientationVideoId;
@@ -156,7 +159,16 @@ export default function InicioPage() {
 
       <div className={styles.gPainel}>
         <section className={styles.hero} aria-live="polite">
-          <MarcaD variant="hero" />
+          <div className={styles.heroMediaWrap} aria-hidden="true">
+            <Image
+              src={DEMO_VIDEO_THUMB}
+              alt=""
+              fill
+              sizes="(max-width: 1180px) 100vw, 960px"
+              className={styles.heroMedia}
+              priority
+            />
+          </div>
 
           {activeOrientation ? (
             <div key={stage} className={styles.heroContent}>
@@ -281,8 +293,17 @@ export default function InicioPage() {
           aria-pressed={stage === "boas-vindas"}
           onClick={() => toggleOrientationVideo("boas-vindas")}
         >
-          <span className={styles.th} aria-hidden="true">
-            <Play size={20} fill="currentColor" strokeWidth={1.75} />
+          <span className={`${styles.th} ${styles.thVideo}`} aria-hidden="true">
+            <Image
+              src={DEMO_VIDEO_THUMB}
+              alt=""
+              fill
+              sizes="120px"
+              className={styles.thImg}
+            />
+            <span className={styles.thPlay}>
+              <Play size={11} fill="currentColor" strokeWidth={1.75} />
+            </span>
           </span>
           <span className={styles.miniText}>
             <b>Boas-vindas</b>
@@ -298,8 +319,17 @@ export default function InicioPage() {
           aria-pressed={stage === "como-usar"}
           onClick={() => toggleOrientationVideo("como-usar")}
         >
-          <span className={styles.th} aria-hidden="true">
-            <Play size={20} fill="currentColor" strokeWidth={1.75} />
+          <span className={`${styles.th} ${styles.thVideo}`} aria-hidden="true">
+            <Image
+              src={DEMO_VIDEO_THUMB}
+              alt=""
+              fill
+              sizes="120px"
+              className={styles.thImg}
+            />
+            <span className={styles.thPlay}>
+              <Play size={11} fill="currentColor" strokeWidth={1.75} />
+            </span>
           </span>
           <span className={styles.miniText}>
             <b>Como usar a plataforma</b>

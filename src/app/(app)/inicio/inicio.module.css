@@ -49,9 +49,44 @@
   justify-content: flex-end;
 }
 
+.heroMediaWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroMediaWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(14, 14, 17, 0.92) 0%,
+      rgba(14, 14, 17, 0.66) 34%,
+      rgba(14, 14, 17, 0.14) 64%,
+      rgba(14, 14, 17, 0.2) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(14, 14, 17, 0.08) 0%,
+      rgba(14, 14, 17, 0.14) 44%,
+      rgba(14, 14, 17, 0.78) 80%,
+      rgba(14, 14, 17, 0.95) 100%
+    );
+}
+
+.heroMedia {
+  object-fit: cover;
+  object-position: 18% 18%;
+}
+
 .heroContent {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 410px;
   animation: stageSwap 0.28s var(--rsd-ease-fluid) both;
 }
@@ -252,8 +287,10 @@
 }
 
 .th {
-  width: 92px;
-  height: 68px;
+  position: relative;
+  overflow: hidden;
+  width: 100px;
+  height: 64px;
   border-radius: 12px;
   background: var(--rsd-th-bg);
   color: var(--rsd-th-fg);
@@ -261,6 +298,56 @@
   place-items: center;
   flex: none;
   transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.thVideo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 17, 0.04) 0%,
+    rgba(14, 14, 17, 0.28) 100%
+  );
+  transition: opacity var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.mini:hover .thVideo::after {
+  opacity: 0.72;
+}
+
+.thImg {
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.mini:hover .thImg {
+  transform: scale(1.04);
+}
+
+.thPlay {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(14, 14, 17, 0.88);
+  color: var(--rsd-marca);
+  display: grid;
+  place-items: center;
+  padding-left: 1px;
+  transition:
+    transform var(--app-motion-state) var(--rsd-ease-fluid),
+    background-color var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.mini:hover .thPlay {
+  transform: scale(1.06);
+  background: #0e0e11;
 }
 
 .mini:hover .th {
@@ -292,8 +379,26 @@
   }
 
   .hero {
-    min-height: 420px;
+    min-height: 444px;
     padding: 24px;
+  }
+
+  .heroDesc {
+    margin-bottom: 20px;
+  }
+
+  .heroMedia {
+    object-position: 50% 18%;
+  }
+
+  .heroMediaWrap::after {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 14, 17, 0.08) 0%,
+      rgba(14, 14, 17, 0.22) 38%,
+      rgba(14, 14, 17, 0.84) 72%,
+      rgba(14, 14, 17, 0.96) 100%
+    );
   }
 
   .heroTitle {
