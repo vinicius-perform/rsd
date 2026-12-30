@@ -162,7 +162,18 @@
   min-height: 46px;
   border-radius: 23px;
   border: 1px solid var(--rsd-linha-forte);
-  font-size: 14px;
+  background: var(--rsd-campo-bg);
+  font-size: 15px;
   font-weight: 600;
   color: var(--rsd-tinta);
+  transition: background-color var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.logoutBtn:hover:not(:disabled) {
+  background: var(--rsd-superficie);
+}
+
+.logoutBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

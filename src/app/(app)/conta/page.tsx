@@ -5,10 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import {
   Camera,
   ChevronDown,
+  LogOut,
   Save,
   Trash2,
   Upload,
 } from "lucide-react";
+import { Botao } from "@/components/ds";
+import { useSignOut } from "@/components/auth/SignOutProvider";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./conta.module.css";
 
@@ -49,7 +52,9 @@ function resizeImageToDataUrl(file: File): Promise<string> {
 }
 
 export default function ContaPage() {
-  const { state, updateProfile, notify } = usePlatform();
+  const { state, hydrated, updateProfile, notify } = usePlatform();
+  const { signingOut, requestSignOut, setHasUnsavedAccountChanges } =
+    useSignOut();
 
   const [name, setName] = useState(state.profile.name);
   const [email, setEmail] = useState(state.profile.email);
@@ -58,8 +63,35 @@ export default function ContaPage() {
   const [photoMenuOpen, setPhotoMenuOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
 
+  const syncedRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!hydrated || syncedRef.current) return;
+    syncedRef.current = true;
+    setName(state.profile.name);
+    setEmail(state.profile.email);
+    setWhatsapp(state.profile.commercialWhatsapp);
+    setTimezone(state.profile.timezone);
+  }, [
+    hydrated,
+    state.profile.name,
+    state.profile.email,
+    state.profile.commercialWhatsapp,
+    state.profile.timezone,
+  ]);
+
+  const isDirty =
+    name.trim() !== state.profile.name.trim() ||
+    email.trim() !== state.profile.email.trim() ||
+    whatsapp.trim() !== state.profile.commercialWhatsapp.trim() ||
+    timezone !== state.profile.timezone;
+
+  useEffect(() => {
+    setHasUnsavedAccountChanges(isDirty);
+    return () => setHasUnsavedAccountChanges(false);
+  }, [isDirty, setHasUnsavedAccountChanges]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
@@ -286,6 +318,14 @@ export default function ContaPage() {
         </div>
 
         <div className={styles.actions}>
+          <Botao
+            variant="out"
+            disabled={signingOut}
+            onClick={requestSignOut}
+          >
+            <LogOut size={16} strokeWidth={1.75} aria-hidden="true" />
+            <span>{signingOut ? "Saindo..." : "Sair da conta"}</span>
+          </Botao>
           <button type="submit" className="rsd-btn rsd-btn-brand">
             <Save size={15} />
             Salvar alterações

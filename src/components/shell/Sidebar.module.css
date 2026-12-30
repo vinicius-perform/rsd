@@ -229,18 +229,99 @@
   flex-direction: column;
 }
 
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.userLinkWrap {
+  flex: 1;
+  min-width: 0;
+}
+
 .userCard {
   min-height: 60px;
   border-radius: 30px;
   padding-left: 8px;
-  padding-right: 12px;
-  margin-top: 10px;
+  padding-right: 10px;
+  margin-top: 0;
   margin-bottom: 0;
+}
+
+.asideCollapsed .userRow {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.asideCollapsed .userLinkWrap {
+  width: 100%;
 }
 
 .asideCollapsed .userCard {
   min-height: 52px;
   padding: 0;
+}
+
+.logoutBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rsd-sidebar-tinta-2);
+  background: transparent;
+  flex: none;
+  transition:
+    background-color var(--app-motion-state) var(--rsd-ease-out),
+    color var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.logoutBtn:hover:not(:disabled) {
+  background: var(--rsd-sidebar-hover);
+  color: var(--rsd-sidebar-tinta);
+}
+
+.logoutBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.logoutBalloon {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--rsd-sidebar-balloon-bg);
+  color: var(--rsd-sidebar-balloon-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 60;
+  transition: opacity var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.tooltipWrap:hover .logoutBalloon,
+.tooltipWrap:focus-within .logoutBalloon,
+.logoutBalloonVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.asideCollapsed .logoutBalloon {
+  bottom: auto;
+  right: auto;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .avatar {

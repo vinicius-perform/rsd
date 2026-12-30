@@ -15,11 +15,11 @@ interface BotaoBaseProps {
 type BotaoAsLink = BotaoBaseProps & {
   href: string;
   external?: boolean;
-} & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "children">;
+} & Omit<React.ComponentPropsWithRef<"a">, "className" | "children">;
 
 type BotaoAsButton = BotaoBaseProps & {
   href?: undefined;
-} & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
+} & Omit<React.ComponentPropsWithRef<"button">, "className" | "children">;
 
 export type BotaoProps = BotaoAsLink | BotaoAsButton;
 

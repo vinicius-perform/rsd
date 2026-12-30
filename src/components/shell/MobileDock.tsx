@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BookOpen,
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { CAIXA_RAPIDO_LESSONS } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
+import { useSignOut } from "@/components/auth/SignOutProvider";
 import styles from "./MobileDock.module.css";
 
 export function MobileDock({
@@ -26,8 +27,8 @@ export function MobileDock({
   onOpenSearch: () => void;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const { state, setTheme } = usePlatform();
+  const { signingOut, requestSignOut } = useSignOut();
   const [moreOpen, setMoreOpen] = useState(false);
 
   const nextCaixa =
@@ -197,13 +198,14 @@ export function MobileDock({
             <button
               type="button"
               className={styles.logoutBtn}
+              disabled={signingOut}
               onClick={() => {
                 setMoreOpen(false);
-                router.push("/entrar");
+                requestSignOut();
               }}
             >
               <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
-              <span>Ir para tela de login</span>
+              <span>{signingOut ? "Saindo..." : "Sair"}</span>
             </button>
           </div>
         </div>

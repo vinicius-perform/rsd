@@ -7,6 +7,7 @@ import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
 } from "@/lib/supabase/client";
+import { setDemoSessionActive } from "@/lib/auth/session";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import { useEntradaRSD } from "@/components/entrada/EntradaRSD";
 import { CookieBanner } from "@/components/ui/CookieBanner";
@@ -60,6 +61,8 @@ export default function EntrarPage() {
         submittingRef.current = false;
         setLoading(false);
         return;
+      } else {
+        setDemoSessionActive();
       }
 
       // Login confirmado: mede a posição real do triângulo verde no botão e dispara EntradaRSD
@@ -97,6 +100,7 @@ export default function EntrarPage() {
         <header className={styles.top}>
           <Link
             href="/inicio"
+            prefetch={false}
             className={styles.brand}
             aria-label="RSD — Rico Sem Diploma"
           >
@@ -111,7 +115,12 @@ export default function EntrarPage() {
             />
           </Link>
 
-          <Link href="/suporte" className={styles.helpLink} data-gesto="link">
+          <Link
+            href="/suporte"
+            prefetch={false}
+            className={styles.helpLink}
+            data-gesto="link"
+          >
             Preciso de ajuda
           </Link>
         </header>

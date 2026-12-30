@@ -180,9 +180,10 @@
 .actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  padding-top: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--rsd-linha);
 }
 

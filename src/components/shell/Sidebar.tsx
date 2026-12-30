@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   Headphones,
   Home,
+  LogOut,
   MessageSquareText,
   Search,
   Zap,
@@ -18,6 +19,7 @@ import {
   COURSE_MODULES,
 } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
+import { useSignOut } from "@/components/auth/SignOutProvider";
 import {
   RsdHorizontalSvg,
   RsdSymbolSvg,
@@ -27,6 +29,7 @@ import styles from "./Sidebar.module.css";
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const pathname = usePathname();
   const { state, toggleSidebar } = usePlatform();
+  const { signingOut, requestSignOut } = useSignOut();
   const collapsed = state.sidebarCollapsed;
 
   const allCourseLessons = COURSE_MODULES.flatMap((m) => m.lessons);
@@ -181,31 +184,56 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
           </span>
         </div>
 
-        <div className={styles.tooltipWrap}>
-          <Link
-            href="/conta"
-            className={`${styles.navLink} ${styles.userCard} ${isConta ? styles.on : ""}`}
-            aria-current={isConta ? "page" : undefined}
-          >
-            <span className={styles.avatar}>
-              {state.profile.avatarUrl ? (
-                <img
-                  src={state.profile.avatarUrl}
-                  alt={state.profile.name}
-                  className={styles.avatarImg}
-                />
-              ) : (
-                state.profile.initials
-              )}
+        <div className={styles.userRow}>
+          <div className={`${styles.tooltipWrap} ${styles.userLinkWrap}`}>
+            <Link
+              href="/conta"
+              className={`${styles.navLink} ${styles.userCard} ${isConta ? styles.on : ""}`}
+              aria-current={isConta ? "page" : undefined}
+            >
+              <span className={styles.avatar}>
+                {state.profile.avatarUrl ? (
+                  <img
+                    src={state.profile.avatarUrl}
+                    alt={state.profile.name}
+                    className={styles.avatarImg}
+                  />
+                ) : (
+                  state.profile.initials
+                )}
+              </span>
+              <span className={styles.userMeta}>
+                <span className={styles.userName}>{state.profile.name}</span>
+                <small className={styles.userPlan}>
+                  {signingOut ? "Saindo..." : planShort}
+                </small>
+              </span>
+            </Link>
+            <span className={styles.balloon} role="tooltip">
+              Minha conta
             </span>
-            <span className={styles.userMeta}>
-              <span className={styles.userName}>{state.profile.name}</span>
-              <small className={styles.userPlan}>{planShort}</small>
+          </div>
+
+          <div className={styles.tooltipWrap}>
+            <button
+              type="button"
+              className={styles.logoutBtn}
+              onClick={requestSignOut}
+              disabled={signingOut}
+              aria-label={signingOut ? "Saindo..." : "Sair"}
+              title={signingOut ? "Saindo..." : "Sair"}
+            >
+              <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
+            </button>
+            <span
+              className={`${styles.logoutBalloon} ${
+                signingOut ? styles.logoutBalloonVisible : ""
+              }`}
+              role="tooltip"
+            >
+              {signingOut ? "Saindo..." : "Sair"}
             </span>
-          </Link>
-          <span className={styles.balloon} role="tooltip">
-            Minha conta
-          </span>
+          </div>
         </div>
       </div>
     </aside>
