@@ -24,7 +24,7 @@ const ORIENTATION_VIDEOS: Record<
   "boas-vindas": {
     eyebrow: "Orientação inicial · 12:40",
     title: "Boas-vindas",
-    desc: "Entenda como a plataforma RSD organiza Caixa Rápido, Trilha e Agentes prontos para o seu dia a dia.",
+    desc: "Entenda como a plataforma RSD organiza Caixa Rápido, Aprendizado e Agentes prontos para o seu dia a dia.",
     duration: "12:40",
     progressDemo: 28,
   },
@@ -254,14 +254,14 @@ export default function InicioPage() {
           </Link>
 
           <Link href="/trilha/inicio" className={styles.camRow}>
-            <b>Trilha</b>
+            <b>Aprendizado</b>
             <em>
               {metrics.trilhaDone} de {metrics.trilhaTotal} aulas
             </em>
             <BarraProgresso
               valor={metrics.trilhaPct}
               className={styles.camBar}
-              ariaLabel="Progresso na Trilha"
+              ariaLabel="Progresso em Aprendizado"
             />
           </Link>
 

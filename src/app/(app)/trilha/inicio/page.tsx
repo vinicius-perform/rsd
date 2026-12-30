@@ -1,154 +1,473 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useMemo } from "react";
 import {
-  BarraProgresso,
-  Botao,
-  Card,
-  ListaAulas,
-  Passo,
-  type AulaListaItem,
-} from "@/components/ds";
+  ArrowRight,
+  Calendar,
+  Check,
+  ChevronRight,
+  Play,
+} from "lucide-react";
+import { BarraProgresso, Botao } from "@/components/ds";
 import { COURSE_MODULES, MENTORSHIP_RECORDINGS } from "@/lib/data/seed";
+import type { CourseModule } from "@/lib/data/types";
+
+type CourseLesson = CourseModule["lessons"][number];
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./trilha-inicio.module.css";
 
-export default function TrilhaInicioPage() {
+type CoverTone = "mod3" | "mod4" | "mod5" | "mod6";
+
+interface AprendizadoSlot {
+  displayNumber: number;
+  displayTitle: string;
+  displayDesc?: string;
+  courseSlug: string | null;
+  featured?: boolean;
+  photoSrc?: string;
+  photoAlt?: string;
+  coverTone?: CoverTone;
+}
+
+const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
+  {
+    displayNumber: 1,
+    displayTitle: "Entenda IA de\u00A0verdade",
+    displayDesc: "Do que é uma IA até criar os seus próprios agentes.",
+    courseSlug: "base-de-ia",
+    featured: true,
+    photoSrc: "/especialistas/especialista-ia.jpg",
+    photoAlt: "Especialista do módulo Entenda IA de verdade",
+  },
+  {
+    displayNumber: 2,
+    displayTitle: "Tráfego pago com\u00A0IA",
+    displayDesc: "Crie anúncios, suba campanhas e ache os criativos campeões.",
+    courseSlug: null,
+    featured: true,
+    photoSrc: "/especialistas/especialista-trafego.jpg",
+    photoAlt: "Especialista do módulo Tráfego pago com IA",
+  },
+  {
+    displayNumber: 3,
+    displayTitle: "Monte seus agentes",
+    courseSlug: "implementacao-agentes",
+    coverTone: "mod3",
+  },
+  {
+    displayNumber: 4,
+    displayTitle: "Sua primeira venda",
+    courseSlug: "primeira-venda",
+    coverTone: "mod4",
+  },
+  {
+    displayNumber: 5,
+    displayTitle: "WhatsApp com IA",
+    courseSlug: null,
+    coverTone: "mod5",
+  },
+  {
+    displayNumber: 6,
+    displayTitle: "Imagem e vídeo com IA",
+    courseSlug: null,
+    coverTone: "mod6",
+  },
+];
+
+const SILHOUETTE_PATH =
+  "M200 40c52 0 84 38 84 92 0 40-16 76-40 96v34c0 14 10 22 26 28l64 24c38 14 58 44 62 92l6 74H-2l6-74c4-48 24-78 62-92l64-24c16-6 26-14 26-28v-34c-24-20-40-56-40-96 0-54 32-92 84-92Z";
+
+const COVER_STYLES: Record<
+  CoverTone,
+  { bgClass: string; silFill: string }
+> = {
+  mod3: { bgClass: styles.imMod3, silFill: "var(--rsd-ap-sil-escuro)" },
+  mod4: { bgClass: styles.imMod4, silFill: "var(--rsd-ap-sil-claro)" },
+  mod5: { bgClass: styles.imMod5, silFill: "var(--rsd-ap-sil-lime)" },
+  mod6: { bgClass: styles.imMod6, silFill: "var(--rsd-ap-sil-grafite)" },
+};
+
+function SpecialistSilhouette({ fill }: { fill: string }) {
+  return (
+    <div className={styles.silWrap} aria-hidden="true">
+      <svg
+        className={styles.silSvg}
+        viewBox="0 0 400 480"
+        preserveAspectRatio="xMidYMax meet"
+      >
+        <path fill={fill} d={SILHOUETTE_PATH} />
+      </svg>
+    </div>
+  );
+}
+
+interface ResolvedModule extends AprendizadoSlot {
+  lessons: CourseLesson[];
+  doneCount: number;
+  firstUncompletedLesson: CourseLesson | null;
+  firstUncompletedIndex: number;
+}
+
+export default function AprendizadoPage() {
   const { state } = usePlatform();
 
   const {
+    featuredModules,
+    upcomingModules,
+    upcomingReadyCount,
     totalLessons,
     doneLessons,
     pct,
-    activeModuleSlug,
-    nextLesson,
+    primaryFeaturedNumber,
     openSessions,
     recordingsCount,
   } = useMemo(() => {
     const completedSet = new Set(state.completedLessonIds);
-    const allLessons = COURSE_MODULES.flatMap((m) => m.lessons);
-    const total = allLessons.length;
-    const done = allLessons.filter((l) => completedSet.has(l.id)).length;
+    const bySlug = new Map(COURSE_MODULES.map((m) => [m.slug, m]));
+
+    const resolved: ResolvedModule[] = APRENDIZADO_SLOTS.map((slot) => {
+      const realMod = slot.courseSlug ? bySlug.get(slot.courseSlug) : undefined;
+      const lessons = realMod?.lessons ?? [];
+      const doneCount = lessons.filter((l) => completedSet.has(l.id)).length;
+      const firstUncompletedIndex = lessons.findIndex(
+        (l) => !completedSet.has(l.id)
+      );
+      const firstUncompletedLesson =
+        firstUncompletedIndex >= 0
+          ? lessons[firstUncompletedIndex]
+          : (lessons[0] ?? null);
+
+      return {
+        ...slot,
+        lessons,
+        doneCount,
+        firstUncompletedLesson,
+        firstUncompletedIndex,
+      };
+    });
+
+    // Só módulos que já possuem aulas entram na contagem de progresso
+    const activeLessons = resolved.flatMap((m) => m.lessons);
+    const total = activeLessons.length;
+    const done = activeLessons.filter((l) => completedSet.has(l.id)).length;
     const percent = total ? Math.round((done / total) * 100) : 0;
-    const next = allLessons.find((l) => !completedSet.has(l.id)) ?? null;
-    const activeSlug = next?.moduleSlug ?? COURSE_MODULES[0]?.slug ?? "";
+
+    const featured = resolved.filter((m) => m.featured);
+    const upcoming = resolved.filter((m) => !m.featured);
+    const readyUpcoming = upcoming.filter((m) => m.lessons.length > 0).length;
+
+    // Define qual card em destaque recebe o único botão verde da tela
+    const firstWithPending = featured.find(
+      (m) => m.lessons.length > 0 && m.doneCount < m.lessons.length
+    );
+    const firstWithLessons = featured.find((m) => m.lessons.length > 0);
+    const primaryNum =
+      firstWithPending?.displayNumber ??
+      firstWithLessons?.displayNumber ??
+      null;
+
     const open = state.mentorshipSessions.filter(
       (s) => s.status === "aberta"
     ).length;
 
     return {
+      featuredModules: featured,
+      upcomingModules: upcoming,
+      upcomingReadyCount: readyUpcoming,
       totalLessons: total,
       doneLessons: done,
       pct: percent,
-      activeModuleSlug: activeSlug,
-      nextLesson: next,
+      primaryFeaturedNumber: primaryNum,
       openSessions: open,
       recordingsCount: MENTORSHIP_RECORDINGS.length,
     };
   }, [state.completedLessonIds, state.mentorshipSessions]);
 
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
-  const currentExpanded = expandedSlug ?? activeModuleSlug;
-
-  const deliverableText =
-    nextLesson?.weeklyDeliverable ??
-    "Todas as entregas semanais da Trilha foram concluídas.";
+  const completedSet = useMemo(
+    () => new Set(state.completedLessonIds),
+    [state.completedLessonIds]
+  );
 
   const sessionsSummary = `${openSessions} ${
     openSessions === 1 ? "aberto" : "abertos"
   } para check-in e ${recordingsCount} ${
     recordingsCount === 1 ? "gravação" : "gravações"
-  } para assistir.`;
+  }`;
 
   return (
     <div>
       <header className={styles.header}>
         <div>
-          <h1>Trilha</h1>
+          <h1>Aprendizado</h1>
           <p>
-            {COURSE_MODULES.length} módulos em 8 semanas, com 1 hora por dia.
+            Aqui você aprende a fundo, do básico ao avançado e no seu ritmo.
           </p>
         </div>
 
         <div className={styles.pg}>
           <b className={styles.pgNum}>{pct}%</b>
           <span className={styles.pgInfo}>
-            {doneLessons} de {totalLessons} aulas
+            {doneLessons} de {totalLessons}{" "}
+            {totalLessons === 1 ? "aula" : "aulas"}
             <BarraProgresso
               valor={pct}
               className={styles.pgBar}
-              ariaLabel="Progresso geral na Trilha"
+              ariaLabel="Progresso em Aprendizado"
             />
           </span>
         </div>
       </header>
 
-      <div className={styles.gTr}>
-        <div className={styles.mods}>
-          {COURSE_MODULES.map((mod) => {
-            const doneInMod = mod.lessons.filter((l) =>
-              state.completedLessonIds.includes(l.id)
-            ).length;
-            const isActive = mod.slug === activeModuleSlug;
-            const isExpanded = currentExpanded === mod.slug;
+      {/* 2 módulos de destaque */}
+      <div className={styles.dd}>
+        {featuredModules.map((mod) => {
+          const hasLessons = mod.lessons.length > 0;
+          const totalInMod = mod.lessons.length;
+          const allDoneInMod = hasLessons && mod.doneCount === totalInMod;
+          const isPrimary = mod.displayNumber === primaryFeaturedNumber;
 
-            const lessonItems: AulaListaItem[] = mod.lessons.map(
-              (lesson, idx) => ({
-                id: lesson.id,
-                numero: idx + 1,
-                titulo: lesson.title,
-                href: `/trilha/modulos/${mod.slug}/aula/${lesson.id}`,
-                concluida: state.completedLessonIds.includes(lesson.id),
-                atual: lesson.id === nextLesson?.id,
-                ctaLabel: "Continuar",
-              })
-            );
+          const statusLabel = !hasLessons
+            ? "Em breve"
+            : mod.doneCount === 0
+              ? "Não iniciado"
+              : allDoneInMod
+                ? "Concluído"
+                : `${mod.doneCount} de ${totalInMod} aulas`;
 
-            return (
-              <Passo
-                key={mod.slug}
-                numero={mod.number}
-                titulo={mod.title}
-                descricao={mod.shortDesc}
-                meta={`${doneInMod} de ${mod.lessons.length}`}
-                ativo={isActive || isExpanded}
-                expandido={isExpanded}
-                onToggle={() =>
-                  setExpandedSlug((prev) => {
-                    const current = prev ?? activeModuleSlug;
-                    return current === mod.slug ? "" : mod.slug;
-                  })
-                }
-              >
-                <ListaAulas
-                  variant="surface"
-                  items={lessonItems}
-                  mostrarMarcaNoVazio={false}
-                />
-              </Passo>
-            );
-          })}
+          const targetLesson = mod.firstUncompletedLesson;
+          const targetHref =
+            targetLesson && mod.courseSlug
+              ? `/trilha/modulos/${mod.courseSlug}/aula/${targetLesson.id}`
+              : "/trilha/inicio";
+
+          const ctaLabel = !hasLessons
+            ? "Em breve"
+            : mod.doneCount === 0
+              ? "Começar módulo"
+              : allDoneInMod
+                ? "Revisar módulo"
+                : `Continuar aula ${mod.firstUncompletedIndex + 1}`;
+
+          const ctaMetaLabel = !hasLessons
+            ? "Status"
+            : mod.doneCount === 0
+              ? "Primeira aula"
+              : allDoneInMod
+                ? "Módulo concluído"
+                : "Você parou em";
+
+          return (
+            <section key={mod.displayNumber} className={styles.cd}>
+              <div className={styles.fot}>
+                <div className={styles.ft2}>
+                  {mod.photoSrc ? (
+                    <Image
+                      src={mod.photoSrc}
+                      alt={mod.photoAlt ?? mod.displayTitle}
+                      fill
+                      sizes="(max-width: 820px) 100vw, (max-width: 1180px) 50vw, 25vw"
+                      priority
+                      className={styles.photo}
+                    />
+                  ) : (
+                    <SpecialistSilhouette fill="var(--rsd-ap-sil-escuro)" />
+                  )}
+                </div>
+                <b className={styles.tr} aria-hidden="true" />
+              </div>
+
+              <div className={styles.cx}>
+                <div className={styles.mm}>
+                  <span>Módulo {mod.displayNumber}</span>
+                  <em className={styles.statusPill}>{statusLabel}</em>
+                </div>
+
+                <h2>{mod.displayTitle}</h2>
+                {mod.displayDesc && (
+                  <p className={styles.cxDesc}>{mod.displayDesc}</p>
+                )}
+
+                <div className={styles.au}>
+                  <small className={styles.smallLabel}>Aulas do módulo</small>
+
+                  {hasLessons ? (
+                    <ol className={styles.lessonList}>
+                      {mod.lessons.map((lesson) => {
+                        const isDone = completedSet.has(lesson.id);
+                        const isCurrent =
+                          !isDone && targetLesson?.id === lesson.id;
+                        const lessonHref = `/trilha/modulos/${lesson.moduleSlug}/aula/${lesson.id}`;
+
+                        return (
+                          <li
+                            key={lesson.id}
+                            className={
+                              isDone
+                                ? styles.lessonOk
+                                : isCurrent
+                                  ? styles.lessonOn
+                                  : undefined
+                            }
+                          >
+                            <Link
+                              href={lessonHref}
+                              className={styles.lessonLink}
+                              title={lesson.title}
+                            >
+                              <span
+                                className={styles.lessonIcon}
+                                aria-hidden="true"
+                              >
+                                {isDone ? (
+                                  <Check size={13} strokeWidth={2.2} />
+                                ) : isCurrent ? (
+                                  <Play
+                                    size={11}
+                                    fill="currentColor"
+                                    strokeWidth={1.75}
+                                  />
+                                ) : null}
+                              </span>
+                              <span className={styles.lessonTitle}>
+                                {lesson.title}
+                              </span>
+                              <ChevronRight
+                                size={17}
+                                strokeWidth={1.75}
+                                className={styles.lessonChevron}
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  ) : (
+                    <div className={styles.soonBox}>
+                      <strong>Aulas em preparação</strong>
+                      <span>
+                        Este módulo fica disponível assim que as aulas forem
+                        publicadas.
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className={styles.ac}>
+                  {hasLessons ? (
+                    <Botao
+                      variant={isPrimary ? "lime" : "blk"}
+                      fullWidth
+                      href={targetHref}
+                    >
+                      {ctaLabel}
+                    </Botao>
+                  ) : (
+                    <Botao variant="blk" fullWidth disabled>
+                      Em breve
+                    </Botao>
+                  )}
+
+                  <div className={styles.acMeta}>
+                    <small className={styles.smallLabel}>{ctaMetaLabel}</small>
+                    <b
+                      className={styles.acLessonTitle}
+                      title={targetLesson?.title}
+                    >
+                      {hasLessons && targetLesson
+                        ? targetLesson.title
+                        : "Aulas em preparação"}
+                    </b>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Próximos módulos (3 a 6) */}
+      <section className={styles.mais} aria-label="Próximos módulos">
+        <div className={styles.tt2}>
+          <h2>Próximos módulos</h2>
+          <p>Continue por aqui depois dos dois primeiros.</p>
+          <strong>
+            {upcomingModules.length}{" "}
+            {upcomingModules.length === 1 ? "módulo" : "módulos"}
+          </strong>
+          <em>
+            {upcomingReadyCount}{" "}
+            {upcomingReadyCount === 1 ? "já com aulas" : "já com aulas"}
+          </em>
         </div>
 
-        <aside className={styles.lat}>
-          <Card>
-            <h3>Entrega da semana</h3>
-            <p>{deliverableText}</p>
-          </Card>
+        {upcomingModules.map((mod) => {
+          const tone = COVER_STYLES[mod.coverTone ?? "mod3"];
+          const hasLessons = mod.lessons.length > 0;
+          const totalInMod = mod.lessons.length;
 
-          <Card>
-            <h3>Encontros ao vivo</h3>
-            <p>{sessionsSummary}</p>
-            <Botao
-              variant="out"
-              href="/trilha/encontros"
-              className={styles.latBtn}
+          const subLabel = !hasLessons
+            ? "Em breve"
+            : mod.doneCount === totalInMod
+              ? "Concluído"
+              : mod.doneCount > 0
+                ? `${mod.doneCount} de ${totalInMod} aulas`
+                : `${totalInMod} ${totalInMod === 1 ? "aula" : "aulas"}`;
+
+          const coverInner = (
+            <>
+              <div className={`${styles.im} ${tone.bgClass}`}>
+                <span className={styles.imKicker}>
+                  Módulo {mod.displayNumber}
+                </span>
+                <h3 className={styles.imTitle}>{mod.displayTitle}</h3>
+                <SpecialistSilhouette fill={tone.silFill} />
+              </div>
+              <b className={styles.cpName}>{mod.displayTitle}</b>
+              <em className={styles.cpMeta}>{subLabel}</em>
+            </>
+          );
+
+          if (hasLessons && mod.firstUncompletedLesson && mod.courseSlug) {
+            return (
+              <Link
+                key={mod.displayNumber}
+                href={`/trilha/modulos/${mod.courseSlug}/aula/${mod.firstUncompletedLesson.id}`}
+                className={`${styles.cp} ${styles.cpInteractive}`}
+              >
+                {coverInner}
+              </Link>
+            );
+          }
+
+          return (
+            <div
+              key={mod.displayNumber}
+              className={`${styles.cp} ${styles.cpSoon}`}
+              aria-disabled="true"
             >
-              Ver encontros
-            </Botao>
-          </Card>
-        </aside>
-      </div>
+              {coverInner}
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Faixa Encontros ao vivo */}
+      <Link href="/trilha/encontros" className={styles.vivo}>
+        <Calendar size={22} strokeWidth={1.75} aria-hidden="true" />
+        <span className={styles.vivoText}>
+          <b>Encontros ao vivo</b>
+          <em>{sessionsSummary}</em>
+        </span>
+        <ArrowRight
+          size={18}
+          strokeWidth={1.75}
+          className={styles.vivoArrow}
+          aria-hidden="true"
+        />
+      </Link>
     </div>
   );
 }

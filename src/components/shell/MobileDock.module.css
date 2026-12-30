@@ -16,6 +16,7 @@
 
 .item {
   flex: 1;
+  min-width: 0;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -24,7 +25,8 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--rsd-tinta-2);
-  padding: 4px 0;
+  padding: 4px 2px;
+  white-space: nowrap;
   transition:
     color var(--app-motion-state) var(--rsd-ease-fluid),
     transform var(--app-motion-touch) var(--rsd-ease-fluid);

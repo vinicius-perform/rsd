@@ -64,7 +64,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
     },
     {
       id: "trilha",
-      label: "Trilha",
+      label: "Aprendizado",
       href: "/trilha/inicio",
       icon: BookOpen,
       active: pathname.startsWith("/trilha"),

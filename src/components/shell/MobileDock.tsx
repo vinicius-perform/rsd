@@ -88,7 +88,7 @@ export function MobileDock({
           <span className={styles.iconWrap} aria-hidden="true">
             <BookOpen size={21} strokeWidth={1.75} />
           </span>
-          <span>Trilha</span>
+          <span>Aprendizado</span>
         </Link>
 
         <Link

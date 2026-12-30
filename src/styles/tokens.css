@@ -12,6 +12,7 @@
 
   /* Bordas e divisórias (1 px) */
   --rsd-linha: #e7e7ec;
+  --rsd-borda-ap: #e3e3e9;
   --rsd-linha-forte: #d6d6dc;
   --rsd-linha-busca: #e0e0e6;
   --rsd-borda-campo: #d6d6dc;
@@ -119,7 +120,17 @@
   --rsd-sidebar-painel: 264px;
   --rsd-sidebar-trilho: 76px;
   --rsd-topo: 64px;
-  --rsd-conteudo-max: 1400px;
+  --rsd-conteudo-max: 1440px;
+
+  /* Capas de Aprendizado */
+  --rsd-ap-mod3-bg: #0e0e11;
+  --rsd-ap-mod4-bg: #e3e3e9;
+  --rsd-ap-mod5-bg: #cef52a;
+  --rsd-ap-mod6-bg: #26262c;
+  --rsd-ap-sil-escuro: #2c2c34;
+  --rsd-ap-sil-claro: #c6c6d0;
+  --rsd-ap-sil-lime: #a9cc17;
+  --rsd-ap-sil-grafite: #44444e;
 }
 
 :root[data-tema="escuro"],
@@ -135,6 +146,7 @@
   --rsd-realce: #17171b;
 
   --rsd-linha: #2a2a31;
+  --rsd-borda-ap: #2a2a31;
   --rsd-linha-forte: #3a3a43;
   --rsd-linha-busca: #3a3a43;
   --rsd-borda-campo: #3a3a43;
@@ -203,4 +215,6 @@
   --rsd-sombra-acao: none;
   --rsd-anel: 0 0 0 2px #0e0e11, 0 0 0 4px #f5f5f8;
   --rsd-anel-campo: 0 0 0 2px #f5f5f8;
+
+  --rsd-ap-mod3-bg: #17171b;
 }

@@ -104,7 +104,7 @@ export function CommandPalette({
               <p>Nenhuma área encontrada para &ldquo;{query}&rdquo;.</p>
               <p className={styles.emptyHint}>
                 Esta busca encontra áreas, aulas e páginas da plataforma. Tente
-                pesquisar por Trilha, Agentes ou Caixa Rápido.
+                pesquisar por Aprendizado, Agentes ou Caixa Rápido.
               </p>
             </div>
           ) : (

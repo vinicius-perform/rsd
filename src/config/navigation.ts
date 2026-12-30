@@ -73,21 +73,15 @@ export const NAV_PHASES: NavPhase[] = [
   },
   {
     id: "trilha",
-    label: "Trilha",
+    label: "Aprendizado",
     href: "/trilha/inicio",
-    directHref: "/trilha/modulos",
+    directHref: "/trilha/inicio",
     subItems: [
       {
-        label: "Início da Trilha",
+        label: "Aprendizado",
         href: "/trilha/inicio",
-        description: "Visão geral dos módulos e da rotina de 1 hora por dia",
-        keywords: ["trilha", "aprender", "inicio", "semanas", "1h"],
-      },
-      {
-        label: "Módulos e Aulas",
-        href: "/trilha/modulos",
-        description: "Os 3 módulos: Base de IA, Implementação dos 3 Agentes e Primeira Venda",
-        keywords: ["modulos", "aulas", "curso", "formacao", "base", "vendas"],
+        description: "Módulos, aulas e seu progresso do básico ao avançado",
+        keywords: ["aprendizado", "trilha", "modulos", "aulas", "entenda ia", "trafego", "venda"],
       },
       {
         label: "Encontros ao vivo",
