@@ -379,9 +379,37 @@
   padding: 20px;
 }
 
+.imPhotoWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.imPhoto {
+  object-fit: cover;
+  object-position: 50% 8%;
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.cpInteractive:hover .imPhoto {
+  transform: scale(1.035);
+}
+
 .imMod3 {
   background: var(--rsd-ap-mod3-bg);
   color: #ffffff;
+}
+
+.imMod3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  pointer-events: none;
 }
 
 .imMod4 {
@@ -402,7 +430,7 @@
 .imKicker {
   display: block;
   font-size: 14px;
-  opacity: 0.75;
+  opacity: 0.78;
   position: relative;
   z-index: 1;
 }
@@ -444,63 +472,6 @@
   font-style: normal;
   color: var(--rsd-tinta-2);
   font-variant-numeric: tabular-nums;
-}
-
-/* Faixa Encontros ao vivo */
-.vivo {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  border: 1px solid var(--rsd-borda-ap);
-  border-radius: 20px;
-  padding: 18px 26px;
-  margin-top: 20px;
-  min-height: 44px;
-  background: var(--rsd-canvas);
-  color: var(--rsd-tinta);
-  transition:
-    background-color var(--app-motion-state) var(--rsd-ease-fluid),
-    border-color var(--app-motion-state) var(--rsd-ease-fluid),
-    transform var(--app-motion-touch) var(--rsd-ease-fluid);
-}
-
-.vivo:hover {
-  background: var(--rsd-realce);
-  border-color: var(--rsd-linha-forte);
-}
-
-.vivo:active {
-  transform: scale(0.99);
-}
-
-.vivoText {
-  flex: 1;
-  min-width: 0;
-}
-
-.vivoText b {
-  display: block;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--rsd-tinta);
-}
-
-.vivoText em {
-  display: block;
-  font-size: 14px;
-  font-style: normal;
-  color: var(--rsd-tinta-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.vivoArrow {
-  flex: none;
-  color: var(--rsd-tinta);
-  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
-}
-
-.vivo:hover .vivoArrow {
-  transform: translateX(3px);
 }
 
 @media (max-width: 1540px) {
@@ -611,9 +582,5 @@
 
   .silWrap {
     inset: 92px 0 0;
-  }
-
-  .vivo {
-    padding: 16px 18px;
   }
 }

@@ -3,15 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
-import {
-  ArrowRight,
-  Calendar,
-  Check,
-  ChevronRight,
-  Play,
-} from "lucide-react";
+import { Check, ChevronRight, Play } from "lucide-react";
 import { BarraProgresso, Botao } from "@/components/ds";
-import { COURSE_MODULES, MENTORSHIP_RECORDINGS } from "@/lib/data/seed";
+import { COURSE_MODULES } from "@/lib/data/seed";
 import type { CourseModule } from "@/lib/data/types";
 
 type CourseLesson = CourseModule["lessons"][number];
@@ -47,31 +41,39 @@ const APRENDIZADO_SLOTS: AprendizadoSlot[] = [
     displayDesc: "Crie anúncios, suba campanhas e ache os criativos campeões.",
     courseSlug: null,
     featured: true,
-    photoSrc: "/especialistas/especialista-trafego.jpg",
+    photoSrc: "/especialistas/especialista-trafego.png",
     photoAlt: "Especialista do módulo Tráfego pago com IA",
   },
   {
     displayNumber: 3,
     displayTitle: "Monte seus agentes",
     courseSlug: "implementacao-agentes",
+    photoSrc: "/especialistas/especialista-agentes.jpg",
+    photoAlt: "Especialista do módulo Monte seus agentes",
     coverTone: "mod3",
   },
   {
     displayNumber: 4,
     displayTitle: "Sua primeira venda",
     courseSlug: "primeira-venda",
+    photoSrc: "/especialistas/especialista-vendas.jpg",
+    photoAlt: "Especialista do módulo Sua primeira venda",
     coverTone: "mod4",
   },
   {
     displayNumber: 5,
     displayTitle: "WhatsApp com IA",
     courseSlug: null,
+    photoSrc: "/especialistas/especialista-whatsapp.jpg",
+    photoAlt: "Especialista do módulo WhatsApp com IA",
     coverTone: "mod5",
   },
   {
     displayNumber: 6,
     displayTitle: "Imagem e vídeo com IA",
     courseSlug: null,
+    photoSrc: "/especialistas/especialista-imagem-video.jpg",
+    photoAlt: "Especialista do módulo Imagem e vídeo com IA",
     coverTone: "mod6",
   },
 ];
@@ -121,8 +123,6 @@ export default function AprendizadoPage() {
     doneLessons,
     pct,
     primaryFeaturedNumber,
-    openSessions,
-    recordingsCount,
   } = useMemo(() => {
     const completedSet = new Set(state.completedLessonIds);
     const bySlug = new Map(COURSE_MODULES.map((m) => [m.slug, m]));
@@ -168,10 +168,6 @@ export default function AprendizadoPage() {
       firstWithLessons?.displayNumber ??
       null;
 
-    const open = state.mentorshipSessions.filter(
-      (s) => s.status === "aberta"
-    ).length;
-
     return {
       featuredModules: featured,
       upcomingModules: upcoming,
@@ -180,21 +176,13 @@ export default function AprendizadoPage() {
       doneLessons: done,
       pct: percent,
       primaryFeaturedNumber: primaryNum,
-      openSessions: open,
-      recordingsCount: MENTORSHIP_RECORDINGS.length,
     };
-  }, [state.completedLessonIds, state.mentorshipSessions]);
+  }, [state.completedLessonIds]);
 
   const completedSet = useMemo(
     () => new Set(state.completedLessonIds),
     [state.completedLessonIds]
   );
-
-  const sessionsSummary = `${openSessions} ${
-    openSessions === 1 ? "aberto" : "abertos"
-  } para check-in e ${recordingsCount} ${
-    recordingsCount === 1 ? "gravação" : "gravações"
-  }`;
 
   return (
     <div>
@@ -419,11 +407,23 @@ export default function AprendizadoPage() {
           const coverInner = (
             <>
               <div className={`${styles.im} ${tone.bgClass}`}>
+                {mod.photoSrc ? (
+                  <div className={styles.imPhotoWrap} aria-hidden="true">
+                    <Image
+                      src={mod.photoSrc}
+                      alt={mod.photoAlt ?? mod.displayTitle}
+                      fill
+                      sizes="(max-width: 820px) 50vw, (max-width: 1180px) 50vw, 240px"
+                      className={styles.imPhoto}
+                    />
+                  </div>
+                ) : (
+                  <SpecialistSilhouette fill={tone.silFill} />
+                )}
                 <span className={styles.imKicker}>
                   Módulo {mod.displayNumber}
                 </span>
                 <h3 className={styles.imTitle}>{mod.displayTitle}</h3>
-                <SpecialistSilhouette fill={tone.silFill} />
               </div>
               <b className={styles.cpName}>{mod.displayTitle}</b>
               <em className={styles.cpMeta}>{subLabel}</em>
@@ -453,21 +453,6 @@ export default function AprendizadoPage() {
           );
         })}
       </section>
-
-      {/* Faixa Encontros ao vivo */}
-      <Link href="/trilha/encontros" className={styles.vivo}>
-        <Calendar size={22} strokeWidth={1.75} aria-hidden="true" />
-        <span className={styles.vivoText}>
-          <b>Encontros ao vivo</b>
-          <em>{sessionsSummary}</em>
-        </span>
-        <ArrowRight
-          size={18}
-          strokeWidth={1.75}
-          className={styles.vivoArrow}
-          aria-hidden="true"
-        />
-      </Link>
     </div>
   );
 }
