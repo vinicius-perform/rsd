@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import {
   BookOpen,
   Bot,
@@ -20,7 +20,7 @@ import { usePlatform } from "@/lib/store/PlatformProvider";
 import { useSignOut } from "@/components/auth/SignOutProvider";
 import styles from "./MobileDock.module.css";
 
-export function MobileDock({
+export const MobileDock = memo(function MobileDock({
   onOpenSearch,
 }: {
   onOpenSearch: () => void;
@@ -205,4 +205,4 @@ export function MobileDock({
       )}
     </>
   );
-}
+});

@@ -1,11 +1,12 @@
 "use client";
 
+import { memo } from "react";
 import Link from "next/link";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import { RsdHorizontalSvg } from "@/components/brand/RsdWordmarkSvg";
 import styles from "./Header.module.css";
 
-export function Header() {
+export const Header = memo(function Header() {
   const { state } = usePlatform();
 
   return (
@@ -39,4 +40,4 @@ export function Header() {
       </Link>
     </header>
   );
-}
+});

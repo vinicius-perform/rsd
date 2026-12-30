@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -28,6 +29,11 @@ import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./aula.module.css";
 
 type LessonTab = "sobre" | "conteudo" | "materiais";
+
+const LessonPlayerBar = dynamic(
+  () => import("./LessonPlayerBar").then((m) => m.LessonPlayerBar),
+  { ssr: false }
+);
 
 export default function CaixaRapidoAulaPage() {
   const params = useParams<{ id: string }>();
@@ -146,15 +152,11 @@ export default function CaixaRapidoAulaPage() {
             </button>
 
             {playing && (
-              <div className={styles.playBar}>
-                <span>
-                  Aula {displayNumber} de {caixaTotal}
-                </span>
-                <div className={styles.playScrubber}>
-                  <div className={styles.playScrubberFill} />
-                </div>
-                <span className={styles.playTime}>{lesson.duration}</span>
-              </div>
+              <LessonPlayerBar
+                displayNumber={displayNumber}
+                total={caixaTotal}
+                duration={lesson.duration}
+              />
             )}
           </div>
 

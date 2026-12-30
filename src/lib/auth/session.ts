@@ -1,6 +1,6 @@
 import {
-  createSupabaseBrowserClient,
   isSupabaseConfigured,
+  loadSupabaseBrowserClient,
 } from "@/lib/supabase/client";
 
 export const DEMO_SESSION_COOKIE = "rsd_demo_session";
@@ -47,7 +47,7 @@ export type SignOutResult =
 export async function performSignOut(): Promise<SignOutResult> {
   try {
     if (isSupabaseConfigured()) {
-      const supabase = createSupabaseBrowserClient();
+      const supabase = await loadSupabaseBrowserClient();
       if (!supabase) {
         return {
           ok: false,

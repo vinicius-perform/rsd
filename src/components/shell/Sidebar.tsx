@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -25,25 +26,37 @@ import {
 } from "@/components/brand/RsdWordmarkSvg";
 import styles from "./Sidebar.module.css";
 
-export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
+const ALL_COURSE_LESSONS = COURSE_MODULES.flatMap((m) => m.lessons);
+const COURSE_LESSON_IDS = new Set(ALL_COURSE_LESSONS.map((l) => l.id));
+
+export const Sidebar = memo(function Sidebar({
+  onOpenSearch,
+}: {
+  onOpenSearch: () => void;
+}) {
   const pathname = usePathname();
   const { state, toggleSidebar } = usePlatform();
   const { signingOut, requestSignOut } = useSignOut();
   const collapsed = state.sidebarCollapsed;
 
-  const allCourseLessons = COURSE_MODULES.flatMap((m) => m.lessons);
-  const courseIds = new Set(allCourseLessons.map((l) => l.id));
-  const completedCourseCount = state.completedLessonIds.filter((id) =>
-    courseIds.has(id)
-  ).length;
-
-  const caixaCompletedCount = CAIXA_RAPIDO_LESSONS.filter((l) =>
-    state.completedLessonIds.includes(l.id)
-  ).length;
-  const nextCaixaLesson =
-    CAIXA_RAPIDO_LESSONS.find(
-      (l) => !state.completedLessonIds.includes(l.id)
-    ) ?? CAIXA_RAPIDO_LESSONS[0];
+  const { completedCourseCount, caixaCompletedCount, nextCaixaLesson } =
+    useMemo(() => {
+      const completedSet = new Set(state.completedLessonIds);
+      const courseDone = state.completedLessonIds.filter((id) =>
+        COURSE_LESSON_IDS.has(id)
+      ).length;
+      const caixaDone = CAIXA_RAPIDO_LESSONS.filter((l) =>
+        completedSet.has(l.id)
+      ).length;
+      const nextCaixa =
+        CAIXA_RAPIDO_LESSONS.find((l) => !completedSet.has(l.id)) ??
+        CAIXA_RAPIDO_LESSONS[0];
+      return {
+        completedCourseCount: courseDone,
+        caixaCompletedCount: caixaDone,
+        nextCaixaLesson: nextCaixa,
+      };
+    }, [state.completedLessonIds]);
 
   const mainItems = [
     {
@@ -68,7 +81,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       href: "/trilha/inicio",
       icon: BookOpen,
       active: pathname.startsWith("/trilha"),
-      meta: `${completedCourseCount}/${allCourseLessons.length}`,
+      meta: `${completedCourseCount}/${ALL_COURSE_LESSONS.length}`,
     },
     {
       id: "agentes",
@@ -232,4 +245,4 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       </div>
     </aside>
   );
-}
+});

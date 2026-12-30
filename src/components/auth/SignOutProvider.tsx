@@ -11,7 +11,7 @@ import React, {
 } from "react";
 import { Botao } from "@/components/ds";
 import { performSignOut } from "@/lib/auth/session";
-import { usePlatform } from "@/lib/store/PlatformProvider";
+import { usePlatformNotify } from "@/lib/store/PlatformProvider";
 import styles from "./SignOutProvider.module.css";
 
 interface SignOutContextValue {
@@ -24,7 +24,7 @@ interface SignOutContextValue {
 const SignOutContext = createContext<SignOutContextValue | null>(null);
 
 export function SignOutProvider({ children }: { children: React.ReactNode }) {
-  const { notify } = usePlatform();
+  const notify = usePlatformNotify();
   const [signingOut, setSigningOut] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [hasUnsavedAccountChanges, setHasUnsavedAccountChanges] =

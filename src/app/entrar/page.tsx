@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import {
-  createSupabaseBrowserClient,
   isSupabaseConfigured,
+  loadSupabaseBrowserClient,
 } from "@/lib/supabase/client";
 import { setDemoSessionActive } from "@/lib/auth/session";
 import { usePlatform } from "@/lib/store/PlatformProvider";
@@ -43,7 +43,7 @@ export default function EntrarPage() {
 
     try {
       if (hasSupabase) {
-        const supabase = createSupabaseBrowserClient();
+        const supabase = await loadSupabaseBrowserClient();
         if (supabase) {
           const { error: authErr } = await supabase.auth.signInWithPassword({
             email,
