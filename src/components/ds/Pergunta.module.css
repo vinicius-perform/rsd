@@ -1,0 +1,39 @@
+.details {
+  border-bottom: 1px solid var(--rsd-linha);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 54px;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rsd-tinta);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.icon {
+  flex: none;
+  color: var(--rsd-tinta-2);
+  transition: transform var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.details[open] .icon {
+  transform: rotate(180deg);
+}
+
+.body {
+  padding-bottom: 18px;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--rsd-tinta-2);
+}

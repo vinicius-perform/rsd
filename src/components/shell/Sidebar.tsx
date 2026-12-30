@@ -8,41 +8,80 @@ import {
   ChevronLeft,
   Headphones,
   Home,
+  MessageSquareText,
   Search,
   Zap,
 } from "lucide-react";
-import { getActivePhaseId, NAV_PHASES } from "@/config/navigation";
-import { CAIXA_RAPIDO_LESSONS, COURSE_MODULES } from "@/lib/data/seed";
+import {
+  AGENT_TEMPLATES,
+  CAIXA_RAPIDO_LESSONS,
+  COURSE_MODULES,
+} from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
+import {
+  RsdHorizontalSvg,
+  RsdSymbolSvg,
+} from "@/components/brand/RsdWordmarkSvg";
 import styles from "./Sidebar.module.css";
-
-const PHASE_ICONS = {
-  painel: Home,
-  trilha: BookOpen,
-  agentes: Bot,
-  "caixa-rapido": Zap,
-} as const;
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const pathname = usePathname();
-  const { state, brand, toggleSidebar } = usePlatform();
+  const { state, toggleSidebar } = usePlatform();
   const collapsed = state.sidebarCollapsed;
-  const activePhase = getActivePhaseId(pathname);
 
-  const courseLessonIds = new Set(
-    COURSE_MODULES.flatMap((m) => m.lessons.map((l) => l.id))
-  );
+  const allCourseLessons = COURSE_MODULES.flatMap((m) => m.lessons);
+  const courseIds = new Set(allCourseLessons.map((l) => l.id));
   const completedCourseCount = state.completedLessonIds.filter((id) =>
-    courseLessonIds.has(id)
+    courseIds.has(id)
   ).length;
-  const progressPct = Math.round(
-    (completedCourseCount / Math.max(1, courseLessonIds.size)) * 100
-  );
+
   const caixaCompletedCount = CAIXA_RAPIDO_LESSONS.filter((l) =>
     state.completedLessonIds.includes(l.id)
   ).length;
-  const phaseOrder = ["painel", "caixa-rapido", "trilha", "agentes"];
-  const activePhaseIndex = activePhase ? phaseOrder.indexOf(activePhase) : -1;
+  const nextCaixaLesson =
+    CAIXA_RAPIDO_LESSONS.find(
+      (l) => !state.completedLessonIds.includes(l.id)
+    ) ?? CAIXA_RAPIDO_LESSONS[0];
+
+  const mainItems = [
+    {
+      id: "painel",
+      label: "Painel",
+      href: "/inicio",
+      icon: Home,
+      active: pathname === "/inicio",
+      meta: "",
+    },
+    {
+      id: "caixa-rapido",
+      label: "Caixa Rápido",
+      href: `/caixa-rapido/aula/${nextCaixaLesson.id}`,
+      icon: Zap,
+      active: pathname.startsWith("/caixa-rapido"),
+      meta: `${caixaCompletedCount}/${CAIXA_RAPIDO_LESSONS.length}`,
+    },
+    {
+      id: "trilha",
+      label: "Trilha",
+      href: "/trilha/inicio",
+      icon: BookOpen,
+      active: pathname.startsWith("/trilha"),
+      meta: `${completedCourseCount}/${allCourseLessons.length}`,
+    },
+    {
+      id: "agentes",
+      label: "Agentes",
+      href: "/agentes/inicio",
+      icon: Bot,
+      active: pathname.startsWith("/agentes"),
+      meta: `${AGENT_TEMPLATES.length}`,
+    },
+  ];
+
+  const planShort = state.profile.planLabel.split("·")[0]?.trim() || state.profile.planLabel;
+  const isMentor = pathname.startsWith("/mentor");
+  const isSuporte = pathname.startsWith("/suporte");
+  const isConta = pathname.startsWith("/conta");
 
   return (
     <aside
@@ -50,163 +89,123 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       className={`${styles.aside} ${collapsed ? styles.asideCollapsed : ""}`}
       data-jn-recolhido={collapsed ? "true" : "false"}
     >
-      <div className={styles.panel}>
+      <button
+        type="button"
+        className={styles.toggleBtn}
+        onClick={toggleSidebar}
+        aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
+        title={collapsed ? "Expandir menu" : "Recolher menu"}
+      >
+        <span className={styles.toggleDot} aria-hidden="true">
+          <ChevronLeft size={16} strokeWidth={1.75} className={styles.toggleIcon} />
+        </span>
+      </button>
+
+      <Link
+        href="/inicio"
+        className={styles.brandLink}
+        aria-label="RSD — Rico Sem Diploma"
+      >
+        <span className={styles.brandFullSlot} data-logo-destino="true">
+          <RsdHorizontalSvg className={styles.brandFullSvg} />
+        </span>
+        <span className={styles.brandCompactSlot} data-logo-destino="true">
+          <RsdSymbolSvg className={styles.brandCompactSvg} />
+        </span>
+      </Link>
+
+      <div className={styles.tooltipWrap}>
         <button
           type="button"
-          className={styles.toggleBtn}
-          onClick={toggleSidebar}
-          aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
-          title={collapsed ? "Expandir menu" : "Recolher menu"}
+          className={styles.searchBtn}
+          onClick={onOpenSearch}
+          aria-label="Buscar (Ctrl K)"
         >
-          <ChevronLeft size={15} className={styles.toggleIcon} />
+          <Search size={17} strokeWidth={1.75} aria-hidden="true" />
+          <span className={styles.searchText}>Buscar</span>
+          <kbd className={styles.kbd}>Ctrl K</kbd>
         </button>
+        <span className={styles.balloon} role="tooltip">
+          Buscar
+        </span>
+      </div>
 
-        <Link href="/inicio" className={styles.brandLink} aria-label={brand.name}>
-          <span className={styles.brandMark}>
-            <span className={styles.wordPrimary}>{brand.wordmarkPrimary}</span>
-            <span className={styles.wordAccent}>{brand.wordmarkAccent}</span>
-          </span>
-        </Link>
+      <nav className={styles.nav} aria-label="Áreas principais">
+        {mainItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div key={item.id} className={styles.tooltipWrap}>
+              <Link
+                href={item.href}
+                className={`${styles.navLink} ${item.active ? styles.on : ""}`}
+                aria-current={item.active ? "page" : undefined}
+              >
+                <Icon size={20} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
+                <span className={styles.navLabel}>{item.label}</span>
+                {item.meta && <em className={styles.navMeta}>{item.meta}</em>}
+              </Link>
+              <span className={styles.balloon} role="tooltip">
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </nav>
 
+      <div className={styles.footer}>
         <div className={styles.tooltipWrap}>
-          <button
-            type="button"
-            className={styles.searchTrigger}
-            onClick={onOpenSearch}
-            aria-label="Buscar área (Ctrl K)"
+          <Link
+            href="/mentor"
+            className={`${styles.navLink} ${isMentor ? styles.on : ""}`}
+            aria-current={isMentor ? "page" : undefined}
           >
-            <Search size={16} />
-            <span className={styles.searchText}>Buscar área</span>
-            <kbd className={styles.kbd}>Ctrl K</kbd>
-          </button>
+            <MessageSquareText size={20} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
+            <span className={styles.navLabel}>Mentor IA</span>
+          </Link>
           <span className={styles.balloon} role="tooltip">
-            Buscar área
+            Mentor IA
           </span>
         </div>
 
-        <nav className={styles.journeyNav} aria-label="Jornada">
-          <div className={styles.journeyList}>
-            {NAV_PHASES.map((phase, idx) => {
-              const Icon = PHASE_ICONS[phase.id];
-              const isActive = activePhase === phase.id;
-              const isPast = activePhaseIndex > idx;
+        <div className={styles.tooltipWrap}>
+          <Link
+            href="/suporte"
+            className={`${styles.navLink} ${isSuporte ? styles.on : ""}`}
+            aria-current={isSuporte ? "page" : undefined}
+          >
+            <Headphones size={20} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
+            <span className={styles.navLabel}>Ajuda</span>
+          </Link>
+          <span className={styles.balloon} role="tooltip">
+            Ajuda
+          </span>
+        </div>
 
-              let subLabel: string | null = null;
-              if (phase.id === "trilha") {
-                subLabel = `Trilha 8 sem · ${progressPct}%`;
-              } else if (phase.id === "agentes") {
-                subLabel = "3 validados";
-              } else if (phase.id === "caixa-rapido") {
-                subLabel = `${caixaCompletedCount}/${CAIXA_RAPIDO_LESSONS.length} aulas`;
-              }
-
-              return (
-                <div key={phase.id} className={styles.phaseWrap}>
-                  <Link
-                    href={phase.href}
-                    className={`${styles.phaseRow} ${isActive ? styles.phaseRowActive : ""}`}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    <span
-                      className={`${styles.nodeCircle} ${
-                        isActive
-                          ? styles.nodeActive
-                          : isPast
-                            ? styles.nodePast
-                            : ""
-                      }`}
-                    >
-                      <Icon size={16} strokeWidth={1.9} />
-                    </span>
-
-                    <span className={styles.phaseMeta}>
-                      <span className={styles.phaseLabel}>{phase.label}</span>
-                      {subLabel && (
-                        <span
-                          className={`${styles.phaseSub} ${
-                            isActive ? styles.phaseSubHighlight : ""
-                          }`}
-                        >
-                          {subLabel}
-                        </span>
-                      )}
-                    </span>
-                  </Link>
-
-                  {/* Sub-itens expandidos quando a fase está ativa */}
-                  {isActive && phase.subItems.length > 0 && (
-                    <div className={styles.subList}>
-                      {phase.subItems.map((sub) => {
-                        const subActive =
-                          pathname === sub.href ||
-                          (sub.href !== "/agentes" &&
-                            sub.href !== "/trilha/inicio" &&
-                            sub.href !== "/caixa-rapido" &&
-                            pathname.startsWith(`${sub.href}/`));
-                        return (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            className={`${styles.subLink} ${
-                              subActive ? styles.subLinkActive : ""
-                            }`}
-                          >
-                            <span className={styles.subDot} aria-hidden="true" />
-                            <span>{sub.label}</span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {/* Balãozinho fluido com o nome da seção no modo recolhido */}
-                  <span className={styles.balloon} role="tooltip">
-                    {phase.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </nav>
-
-        <div className={styles.footer}>
-          <div className={styles.tooltipWrap}>
-            <Link
-              href="/suporte"
-              className={`${styles.footerLink} ${
-                pathname === "/suporte" ? styles.footerLinkActive : ""
-              }`}
-            >
-              <Headphones size={17} strokeWidth={1.75} />
-              <span className={styles.footerLabel}>Ajuda</span>
-            </Link>
-            <span className={styles.balloon} role="tooltip">
-              Ajuda
+        <div className={styles.tooltipWrap}>
+          <Link
+            href="/conta"
+            className={`${styles.navLink} ${styles.userCard} ${isConta ? styles.on : ""}`}
+            aria-current={isConta ? "page" : undefined}
+          >
+            <span className={styles.avatar}>
+              {state.profile.avatarUrl ? (
+                <img
+                  src={state.profile.avatarUrl}
+                  alt={state.profile.name}
+                  className={styles.avatarImg}
+                />
+              ) : (
+                state.profile.initials
+              )}
             </span>
-          </div>
-
-          <div className={styles.tooltipWrap}>
-            <Link href="/conta" className={styles.userCard}>
-              <span className={styles.avatar}>
-                {state.profile.avatarUrl ? (
-                  <img
-                    src={state.profile.avatarUrl}
-                    alt={state.profile.name}
-                    className={styles.avatarImg}
-                  />
-                ) : (
-                  state.profile.initials
-                )}
-              </span>
-              <span className={styles.userMeta}>
-                <span className={styles.userName}>{state.profile.name}</span>
-                <span className={styles.userPlan}>{state.profile.planLabel}</span>
-              </span>
-            </Link>
-            <span className={styles.balloon} role="tooltip">
-              {state.profile.firstName}
+            <span className={styles.userMeta}>
+              <span className={styles.userName}>{state.profile.name}</span>
+              <small className={styles.userPlan}>{planShort}</small>
             </span>
-          </div>
+          </Link>
+          <span className={styles.balloon} role="tooltip">
+            Minha conta
+          </span>
         </div>
       </div>
     </aside>

@@ -1,0 +1,94 @@
+.label {
+  display: block;
+  min-width: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.labelText {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rsd-tinta);
+  margin-bottom: 8px;
+}
+
+.input,
+.select {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--rsd-borda-campo);
+  border-radius: 24px;
+  padding: 0 18px;
+  background: var(--rsd-campo-bg);
+  color: var(--rsd-tinta);
+  font-weight: 400;
+  font-size: 15px;
+  transition: border-color var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rsd-tinta-2);
+  pointer-events: none;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 108px;
+  border: 1px solid var(--rsd-borda-campo);
+  border-radius: 20px;
+  padding: 14px 18px;
+  background: var(--rsd-campo-bg);
+  color: var(--rsd-tinta);
+  font-weight: 400;
+  font-size: 15px;
+  resize: vertical;
+  transition: border-color var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--rsd-tinta-2);
+}
+
+.erro {
+  border-color: var(--rsd-erro) !important;
+}
+
+.msgErro {
+  display: block;
+  color: var(--rsd-erro);
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.msgAjuda {
+  display: block;
+  color: var(--rsd-tinta-2);
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 6px;
+}

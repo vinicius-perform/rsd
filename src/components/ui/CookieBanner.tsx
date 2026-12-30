@@ -4,7 +4,11 @@ import Link from "next/link";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./CookieBanner.module.css";
 
-export function CookieBanner() {
+export function CookieBanner({
+  placement = "right",
+}: {
+  placement?: "right" | "left";
+} = {}) {
   const { state, hydrated, setCookieConsent } = usePlatform();
 
   if (!hydrated || state.profile.cookieConsent !== null) {
@@ -13,7 +17,7 @@ export function CookieBanner() {
 
   return (
     <section
-      className={styles.banner}
+      className={`${styles.banner} ${placement === "left" ? styles.bannerLeft : ""}`}
       aria-label="Aviso de cookies"
       role="region"
     >

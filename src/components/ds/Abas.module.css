@@ -1,0 +1,30 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  border-bottom: 1px solid var(--rsd-linha);
+  margin-bottom: 20px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-bottom: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--rsd-tinta-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--app-motion-state) var(--rsd-ease-out);
+}
+
+.tab:hover {
+  color: var(--rsd-tinta);
+}
+
+.active {
+  color: var(--rsd-tinta);
+  font-weight: 600;
+  box-shadow: 0 2px var(--rsd-tab-underline);
+}

@@ -6,7 +6,6 @@ import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
 import { MobileDock } from "./MobileDock";
 import { CommandPalette } from "./CommandPalette";
-import { MentorWidget } from "@/components/mentor/MentorWidget";
 import { CookieBanner } from "@/components/ui/CookieBanner";
 import { ToastStack } from "@/components/ui/ToastStack";
 import styles from "./AppShell.module.css";
@@ -34,12 +33,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     >
       <Sidebar onOpenSearch={() => setSearchOpen(true)} />
       <div className={styles.mainCol}>
-        <Header onOpenSearch={() => setSearchOpen(true)} />
+        <Header />
         <main className={styles.content}>{children}</main>
       </div>
-      <MobileDock />
+      <MobileDock onOpenSearch={() => setSearchOpen(true)} />
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <MentorWidget />
       <CookieBanner />
       <ToastStack />
     </div>

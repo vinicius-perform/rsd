@@ -1,0 +1,32 @@
+.aviso {
+  display: flex;
+  gap: 14px;
+  background: var(--rsd-superficie);
+  border-radius: 20px;
+  padding: 18px 22px;
+  align-items: center;
+  color: var(--rsd-tinta);
+}
+
+.erro {
+  background: var(--rsd-erro-bg);
+  border: 1px solid var(--rsd-erro-borda);
+  color: var(--rsd-erro);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.strong {
+  font-weight: 600;
+}
