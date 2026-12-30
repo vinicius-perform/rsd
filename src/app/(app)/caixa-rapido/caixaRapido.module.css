@@ -115,10 +115,63 @@
 
 .lessonLeft {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  align-items: center;
+  gap: 16px;
   min-width: 0;
   flex: 1;
+}
+
+.lessonThumb {
+  position: relative;
+  width: 132px;
+  height: 74px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--rsd-palco);
+  flex-shrink: 0;
+}
+
+.lessonThumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 17, 0.04) 0%,
+    rgba(14, 14, 17, 0.32) 100%
+  );
+}
+
+.lessonThumbImg {
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform var(--app-motion-state) var(--rsd-ease-fluid);
+}
+
+.lessonRow:hover .lessonThumbImg {
+  transform: scale(1.04);
+}
+
+.lessonThumbBadge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(14, 14, 17, 0.88);
+  color: var(--rsd-marca);
+  display: grid;
+  place-items: center;
+  padding-left: 1px;
+}
+
+.lessonThumbBadgeDone {
+  background: var(--rsd-marca);
+  color: var(--rsd-marca-inversa);
+  padding-left: 0;
 }
 
 .lessonDot {
@@ -201,6 +254,14 @@
   .lessonRow {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .lessonLeft {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .lessonThumb {
+    width: 104px;
+    height: 60px;
   }
   .lessonRight {
     width: 100%;

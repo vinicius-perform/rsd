@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -21,6 +22,7 @@ import {
   TelaVazia,
   type AulaListaItem,
 } from "@/components/ds";
+import { CAIXA_RAPIDO_THUMBS } from "@/lib/data/caixaRapidoThumbs";
 import { CAIXA_RAPIDO_LESSONS } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./aula.module.css";
@@ -53,6 +55,7 @@ export default function CaixaRapidoAulaPage() {
 
   const isDone = state.completedLessonIds.includes(lesson.id);
   const isSaved = state.savedLessonIds.includes(lesson.id);
+  const lessonThumb = CAIXA_RAPIDO_THUMBS[lesson.id];
 
   const { caixaDone, caixaTotal, caixaPct, listItems } = useMemo(() => {
     const completedSet = new Set(state.completedLessonIds);
@@ -108,8 +111,27 @@ export default function CaixaRapidoAulaPage() {
 
       <div className={styles.gAula}>
         <div className={styles.mainCol}>
-          <div className={styles.video}>
-            <MarcaD variant="video" />
+          <div
+            className={`${styles.video} ${playing ? styles.videoPlaying : ""}`}
+          >
+            {lessonThumb ? (
+              <div
+                key={lesson.id}
+                className={styles.videoThumbWrap}
+                aria-hidden="true"
+              >
+                <Image
+                  src={lessonThumb}
+                  alt={lesson.title}
+                  fill
+                  sizes="(max-width: 1180px) 100vw, 960px"
+                  className={styles.videoThumb}
+                  priority
+                />
+              </div>
+            ) : (
+              <MarcaD variant="video" />
+            )}
             <button
               type="button"
               className={styles.playBtn}

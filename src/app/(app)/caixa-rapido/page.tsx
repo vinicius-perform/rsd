@@ -1,14 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
   Bookmark,
   Check,
+  Play,
   Search,
   Zap,
 } from "lucide-react";
+import { CAIXA_RAPIDO_THUMBS } from "@/lib/data/caixaRapidoThumbs";
 import { CAIXA_RAPIDO_LESSONS } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
@@ -174,23 +177,47 @@ export default function CaixaRapidoPage() {
             {filteredLessons.map((lesson) => {
               const isDone = state.completedLessonIds.includes(lesson.id);
               const isSaved = state.savedLessonIds.includes(lesson.id);
+              const thumbSrc = CAIXA_RAPIDO_THUMBS[lesson.id];
               return (
                 <div key={lesson.id} className={styles.lessonRow}>
                   <Link
                     href={`/caixa-rapido/aula/${lesson.id}`}
                     className={styles.lessonLeft}
                   >
-                    <span
-                      className={`${styles.lessonDot} ${
-                        isDone ? styles.lessonDotDone : ""
-                      }`}
-                    >
-                      {isDone ? (
-                        <Check size={14} strokeWidth={3} />
-                      ) : (
-                        lesson.number
-                      )}
-                    </span>
+                    {thumbSrc ? (
+                      <span className={styles.lessonThumb} aria-hidden="true">
+                        <Image
+                          src={thumbSrc}
+                          alt=""
+                          fill
+                          sizes="160px"
+                          className={styles.lessonThumbImg}
+                        />
+                        <span
+                          className={`${styles.lessonThumbBadge} ${
+                            isDone ? styles.lessonThumbBadgeDone : ""
+                          }`}
+                        >
+                          {isDone ? (
+                            <Check size={12} strokeWidth={2.6} />
+                          ) : (
+                            <Play size={11} fill="currentColor" strokeWidth={1.75} />
+                          )}
+                        </span>
+                      </span>
+                    ) : (
+                      <span
+                        className={`${styles.lessonDot} ${
+                          isDone ? styles.lessonDotDone : ""
+                        }`}
+                      >
+                        {isDone ? (
+                          <Check size={14} strokeWidth={3} />
+                        ) : (
+                          lesson.number
+                        )}
+                      </span>
+                    )}
 
                     <div style={{ minWidth: 0 }}>
                       <div
