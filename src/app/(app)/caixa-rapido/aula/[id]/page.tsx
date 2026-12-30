@@ -1,45 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import {
   ArrowLeft,
-  ArrowRight,
   Bookmark,
   Check,
   Download,
   FileText,
-  List,
   MessageSquareText,
   Pause,
   Play,
-  X,
 } from "lucide-react";
+import {
+  Abas,
+  Botao,
+  ListaAulas,
+  MarcaD,
+  TelaVazia,
+  type AulaListaItem,
+} from "@/components/ds";
 import { CAIXA_RAPIDO_LESSONS } from "@/lib/data/seed";
 import { usePlatform } from "@/lib/store/PlatformProvider";
 import styles from "./aula.module.css";
 
+type LessonTab = "sobre" | "conteudo" | "materiais";
+
 export default function CaixaRapidoAulaPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const {
     state,
     toggleLessonCompleted,
     toggleLessonSaved,
-    openMentorWithContext,
+    addMentorConversation,
     notify,
   } = usePlatform();
 
   const [playing, setPlaying] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<LessonTab>("sobre");
 
   const currentIndex = Math.max(
     0,
     CAIXA_RAPIDO_LESSONS.findIndex((l) => l.id === params.id)
   );
   const lesson = CAIXA_RAPIDO_LESSONS[currentIndex] ?? CAIXA_RAPIDO_LESSONS[0];
-  const prevLesson =
-    currentIndex > 0 ? CAIXA_RAPIDO_LESSONS[currentIndex - 1] : null;
+  const displayNumber = currentIndex + 1;
   const nextLesson =
     currentIndex < CAIXA_RAPIDO_LESSONS.length - 1
       ? CAIXA_RAPIDO_LESSONS[currentIndex + 1]
@@ -48,323 +55,237 @@ export default function CaixaRapidoAulaPage() {
   const isDone = state.completedLessonIds.includes(lesson.id);
   const isSaved = state.savedLessonIds.includes(lesson.id);
 
-  const indexContent = (
-    <div>
-      <div style={{ marginBottom: 14 }}>
-        <div
-          style={{
-            fontSize: "var(--rsd-fs-micro)",
-            color: "var(--rsd-tinta-3)",
-            fontWeight: 600,
-          }}
-        >
-          CAIXA RÁPIDO
-        </div>
-        <strong style={{ fontSize: "1rem" }}>
-          Aulas 0 a {CAIXA_RAPIDO_LESSONS.length - 1}
-        </strong>
-      </div>
+  const { caixaDone, caixaTotal, caixaPct, listItems } = useMemo(() => {
+    const completedSet = new Set(state.completedLessonIds);
+    const total = CAIXA_RAPIDO_LESSONS.length;
+    const done = CAIXA_RAPIDO_LESSONS.filter((l) =>
+      completedSet.has(l.id)
+    ).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
 
-      <div style={{ display: "grid", gap: 4 }}>
-        {CAIXA_RAPIDO_LESSONS.map((item) => {
-          const done = state.completedLessonIds.includes(item.id);
-          const active = item.id === lesson.id;
-          return (
-            <Link
-              key={item.id}
-              href={`/caixa-rapido/aula/${item.id}`}
-              className={`${styles.sideLesson} ${
-                active ? styles.sideLessonActive : ""
-              }`}
-              onClick={() => setDrawerOpen(false)}
-            >
-              <span
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: 999,
-                  border: `1.5px solid ${
-                    done ? "var(--rsd-marca)" : "var(--rsd-linha-forte)"
-                  }`,
-                  background: done ? "var(--rsd-marca)" : "transparent",
-                  color: done ? "var(--rsd-marca-inversa)" : "inherit",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "0.7rem",
-                  fontWeight: 700,
-                  flexShrink: 0,
-                  marginTop: 1,
-                }}
-                className="rsd-mono"
-              >
-                {done ? <Check size={12} strokeWidth={3} /> : item.number}
-              </span>
+    const items: AulaListaItem[] = CAIXA_RAPIDO_LESSONS.map((item, idx) => ({
+      id: item.id,
+      numero: idx + 1,
+      titulo: item.title,
+      href: `/caixa-rapido/aula/${item.id}`,
+      concluida: completedSet.has(item.id),
+      atual: item.id === lesson.id,
+    }));
 
-              <div style={{ minWidth: 0 }}>
-                <div
-                  style={{
-                    fontSize: "0.7rem",
-                    opacity: 0.72,
-                    marginBottom: 2,
-                  }}
-                  className="rsd-mono"
-                >
-                  Aula {item.number}
-                </div>
-                <div>
-                  {item.title}
-                  {item.instructor ? ` (${item.instructor})` : ""}
-                </div>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </div>
-  );
+    return {
+      caixaDone: done,
+      caixaTotal: total,
+      caixaPct: pct,
+      listItems: items,
+    };
+  }, [state.completedLessonIds, lesson.id]);
+
+  const handleAskMentor = () => {
+    addMentorConversation(
+      `Aula ${displayNumber}: ${lesson.title}`,
+      `Caixa Rápido — Aula ${displayNumber}: ${lesson.title}`
+    );
+    router.push("/mentor");
+  };
+
+  const handleCompleteAction = () => {
+    if (!isDone) {
+      toggleLessonCompleted(lesson.id);
+      if (nextLesson) {
+        router.push(`/caixa-rapido/aula/${nextLesson.id}`);
+      }
+      return;
+    }
+
+    toggleLessonCompleted(lesson.id);
+  };
+
+  const primaryLabel = isDone
+    ? "Aula concluída"
+    : nextLesson
+      ? "Concluir e avançar"
+      : "Concluir aula";
 
   return (
     <div>
-      <button
-        type="button"
-        className={`rsd-btn rsd-btn-outline rsd-btn-sm ${styles.mobileIndexBtn}`}
-        onClick={() => setDrawerOpen(true)}
-      >
-        <List size={15} />
-        Todas as aulas
-      </button>
+      <div className={styles.volta}>
+        <Link href="/caixa-rapido" className={styles.voltaLink}>
+          <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>Caixa Rápido</span>
+        </Link>
+      </div>
 
-      <div className={styles.layout}>
-        <article className={`rsd-card ${styles.mainCard}`}>
-          <div className={styles.playerStage}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                fontSize: "0.75rem",
-                opacity: 0.85,
-              }}
-            >
-              <span>{lesson.videoPreviewLabel}</span>
-            </div>
-
+      <div className={styles.gAula}>
+        <div className={styles.mainCol}>
+          <div className={styles.video}>
+            <MarcaD variant="video" />
             <button
               type="button"
               className={styles.playBtn}
               onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pausar aula" : "Assistir aula"}
+              aria-label={playing ? "Pausar aula" : "Assistir"}
             >
               {playing ? (
-                <Pause size={26} fill="currentColor" />
+                <Pause size={28} fill="currentColor" strokeWidth={1.75} />
               ) : (
-                <Play size={26} fill="currentColor" style={{ marginLeft: 3 }} />
+                <Play size={30} fill="currentColor" strokeWidth={1.75} />
               )}
             </button>
 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                fontSize: "0.75rem",
-                opacity: 0.85,
-              }}
-            >
-              <span>
-                {playing
-                  ? "Aula em reprodução (embed pronto para PandaVideo/YouTube)"
-                  : "Clique para iniciar a aula"}
-              </span>
-              <span className="rsd-mono">
-                Aula {lesson.number}
-                {lesson.instructor ? ` · ${lesson.instructor}` : ""}
-              </span>
-            </div>
+            {playing && (
+              <div className={styles.playBar}>
+                <span>
+                  Aula {displayNumber} de {caixaTotal}
+                </span>
+                <div className={styles.playScrubber}>
+                  <div className={styles.playScrubberFill} />
+                </div>
+                <span className={styles.playTime}>{lesson.duration}</span>
+              </div>
+            )}
           </div>
 
-          <div className={styles.headRow}>
-            <div>
-              <h1 className={styles.title}>
+          <div className={styles.tit}>
+            <div className={styles.titInfo}>
+              <h1>
                 {lesson.title}
                 {lesson.instructor ? ` (${lesson.instructor})` : ""}
               </h1>
-              <p className={styles.subtitle}>{lesson.subtitle}</p>
+              <p>{lesson.subtitle}</p>
             </div>
 
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                onClick={() => toggleLessonSaved(lesson.id)}
-              >
-                <Bookmark
-                  size={15}
-                  fill={isSaved ? "var(--rsd-marca)" : "none"}
-                  color={isSaved ? "var(--rsd-marca)" : "currentColor"}
+            <Botao
+              variant="icon"
+              onClick={() => toggleLessonSaved(lesson.id)}
+              aria-label={isSaved ? "Remover dos salvos" : "Salvar aula"}
+              aria-pressed={isSaved}
+            >
+              <Bookmark
+                size={19}
+                strokeWidth={1.75}
+                fill={isSaved ? "currentColor" : "none"}
+              />
+            </Botao>
+
+            <Botao
+              variant="out"
+              className={styles.askAction}
+              onClick={handleAskMentor}
+            >
+              <MessageSquareText
+                size={17}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span>Tirar dúvida</span>
+            </Botao>
+
+            <Botao
+              variant={isDone ? "out" : "lime"}
+              className={styles.primaryAction}
+              onClick={handleCompleteAction}
+            >
+              <Check size={18} strokeWidth={1.75} aria-hidden="true" />
+              <span>{primaryLabel}</span>
+            </Botao>
+          </div>
+
+          <Abas<LessonTab>
+            ariaLabel="Detalhes da aula"
+            value={activeTab}
+            onChange={setActiveTab}
+            items={[
+              { id: "sobre", label: "Sobre a aula" },
+              { id: "conteudo", label: "Conteúdo" },
+              { id: "materiais", label: "Materiais" },
+            ]}
+          />
+
+          <div className={styles.tabPanel} role="tabpanel">
+            {activeTab === "sobre" && (
+              <p className={styles.txt}>{lesson.summary}</p>
+            )}
+
+            {activeTab === "conteudo" &&
+              (lesson.topics.length === 0 ? (
+                <TelaVazia
+                  titulo="Nenhum tópico listado"
+                  descricao="O resumo desta aula está disponível na aba Sobre a aula."
+                  mostrarMarca={false}
                 />
-                {isSaved ? "Salva" : "Salvar"}
-              </button>
-
-              <button
-                type="button"
-                className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                onClick={() =>
-                  openMentorWithContext(
-                    `Caixa Rápido — Aula ${lesson.number}: ${lesson.title}`
-                  )
-                }
-              >
-                <MessageSquareText size={15} />
-                Tirar dúvida
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.actionBar}>
-            <button
-              type="button"
-              className={`rsd-btn ${isDone ? "rsd-btn-outline" : "rsd-btn-brand"}`}
-              onClick={() => toggleLessonCompleted(lesson.id)}
-            >
-              <Check size={16} />
-              {isDone ? "Aula concluída (desmarcar)" : "Concluir aula"}
-            </button>
-
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {prevLesson && (
-                <Link
-                  href={`/caixa-rapido/aula/${prevLesson.id}`}
-                  className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                >
-                  <ArrowLeft size={14} />
-                  Aula {prevLesson.number}
-                </Link>
-              )}
-              {nextLesson ? (
-                <Link
-                  href={`/caixa-rapido/aula/${nextLesson.id}`}
-                  className="rsd-btn rsd-btn-primary rsd-btn-sm"
-                  data-gesto="linha"
-                >
-                  Próxima aula ({nextLesson.number})
-                  <span data-seta>
-                    <ArrowRight size={14} />
-                  </span>
-                </Link>
               ) : (
-                <Link
-                  href="/caixa-rapido"
-                  className="rsd-btn rsd-btn-primary rsd-btn-sm"
-                >
-                  Voltar ao Caixa Rápido
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <div className={styles.section}>
-            <h2 className={styles.secTitle}>Sobre esta aula</h2>
-            <p
-              style={{
-                color: "var(--rsd-tinta-2)",
-                fontSize: "var(--rsd-fs-apoio)",
-              }}
-            >
-              {lesson.summary}
-            </p>
-          </div>
-
-          <div className={styles.section}>
-            <h2 className={styles.secTitle}>Conteúdo abordado</h2>
-            <div style={{ display: "grid", gap: 8 }}>
-              {lesson.topics.map((topic, idx) => (
-                <div key={topic} className={styles.topicItem}>
-                  <span className={styles.topicNum}>0{idx + 1}</span>
-                  <span>{topic}</span>
-                </div>
+                <ol className={styles.topicList}>
+                  {lesson.topics.map((topic, idx) => (
+                    <li key={topic} className={styles.topicItem}>
+                      <span className={styles.topicNum}>
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ol>
               ))}
-            </div>
-          </div>
 
-          <div className={styles.section}>
-            <h2 className={styles.secTitle}>Materiais da aula</h2>
-            <div style={{ display: "grid", gap: 10 }}>
-              {lesson.materials.map((mat) => (
-                <div key={mat.id} className={styles.matCard}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <FileText size={20} color="var(--rsd-marca)" />
-                    <div>
-                      <div
-                        style={{
-                          fontWeight: 600,
-                          fontSize: "var(--rsd-fs-apoio)",
-                        }}
-                      >
-                        {mat.name}
+            {activeTab === "materiais" &&
+              (lesson.materials.length === 0 ? (
+                <TelaVazia
+                  titulo="Nenhum material anexo"
+                  descricao="Esta aula não possui arquivos extras para baixar."
+                  mostrarMarca={false}
+                />
+              ) : (
+                <div className={styles.matList}>
+                  {lesson.materials.map((mat) => (
+                    <div key={mat.id} className={styles.matRow}>
+                      <div className={styles.matInfo}>
+                        <FileText
+                          size={20}
+                          strokeWidth={1.75}
+                          className={styles.matIcon}
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <div className={styles.matTitle}>{mat.name}</div>
+                          <div className={styles.matMeta}>
+                            {mat.type} · {mat.size} — {mat.summary}
+                          </div>
+                        </div>
                       </div>
-                      <div
-                        style={{
-                          fontSize: "var(--rsd-fs-micro)",
-                          color: "var(--rsd-tinta-2)",
-                        }}
+                      <Botao
+                        variant="out"
+                        compact
+                        onClick={() =>
+                          notify(
+                            `Material "${mat.name}" preparado para download.`,
+                            "neutral"
+                          )
+                        }
                       >
-                        {mat.type} · {mat.size} — {mat.summary}
-                      </div>
+                        <Download
+                          size={15}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>Baixar</span>
+                      </Botao>
                     </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="rsd-btn rsd-btn-outline rsd-btn-sm"
-                    onClick={() =>
-                      notify(
-                        `Material "${mat.name}" preparado para download.`,
-                        "neutral"
-                      )
-                    }
-                  >
-                    <Download size={14} />
-                    Baixar
-                  </button>
+                  ))}
                 </div>
               ))}
-            </div>
-          </div>
-        </article>
-
-        <aside className={`rsd-card ${styles.sidebarCard}`}>
-          {indexContent}
-        </aside>
-      </div>
-
-      {drawerOpen && (
-        <div
-          className={styles.drawerScrim}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setDrawerOpen(false);
-          }}
-        >
-          <div className={styles.drawer}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                marginBottom: 12,
-              }}
-            >
-              <strong>Aulas do Caixa Rápido</strong>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Fechar"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            {indexContent}
           </div>
         </div>
-      )}
+
+        <aside className={styles.sideCol}>
+          <ListaAulas
+            variant="compact"
+            titulo="Aulas"
+            resumo={`${caixaDone} de ${caixaTotal} concluídas`}
+            progressoPct={caixaPct}
+            items={listItems}
+            mostrarMarcaNoVazio={false}
+          />
+        </aside>
+      </div>
     </div>
   );
 }
